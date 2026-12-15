@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landau IV · 布局与学习记录回归</title>
+<style>
+body{margin:24px auto;padding:0 16px;max-width:1050px;color:#d7e8ee;background:#081420;font:16px/1.7 system-ui}
+button{background:#91e0cf;color:#08222a;padding:10px 20px;border-radius:24px;border:0;font:inherit}
+li{padding:4px}strong{color:#95e7cf}iframe{height:820px;display:block;border:0}#viewport{overflow:auto;border:1px solid #335461}
+</style>
+<h1>布局与学习记录回归</h1>
+<p>只在本页的临时内存副本中运行。测试不读写你的学习记录。宽度来自浏览器内嵌视口，不代表已在真机上测试。</p>
+<button id="run">开始检查</button>　<strong id="state" role="status">等待运行</strong>
+<ol id="log"></ol><div id="viewport"></div>
+<script>
+'use strict';
+const ui=id=>document.getElementById(id);
+const base=new URL('../',location.href);
+const waitFrame=win=>new Promise(resolve=>win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>resolve())));
+function assert(value,message){if(!value)throw Error(message)}
+function describe(text){
+ const li=document.createElement('li');li.textContent=text;ui('log').append(li);
+}
+async function openFrame(html,width){
+ const frame=document.createElement('iframe');
+ frame.title='测试副本';frame.width=width;
+ // Bind the app factory to a fresh in-memory store before the first view renders.
+ const init='<script>const make=LandauLearning.create,cache=new Map(); LandauLearning.create=(courses)=>make(courses,()=>({getItem:k=>cache.get(k)??null,setItem:(k,v)=>cache.set(k,v)}));<\/script>';
+ const page=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><base href="'+base.href+'">')
+   .replace('<script src="v4/studio.js',init+'<script src="v4/studio.js');
+ assert(page.includes(init)&&page.indexOf(init)<page.indexOf('<script src="v4/studio.js'),'测试副本初始化失败');
+ // Do not execute production storage if the fixture script fails.
+ const isolated=page.replace('<script src="v4/studio.js','<script type="text/plain" data-source="v4/studio.js');
+ const loaded=new Promise(resolve=>frame.onload=resolve);
+ frame.srcdoc=isolated;ui('viewport').replaceChildren(frame);
+ await loaded;
+ const win=frame.contentWindow,doc=frame.contentDocument;
+ assert(win.LandauLearning?.create.toString().includes('cache.get'),'未启用临时数据，终止测试');
+ const script=doc.createElement('script');
+ script.src=doc.querySelector('[data-source]').dataset.source;
+ // srcdoc hash links use the parent URL as base. Keep navigation inside the fixture.
+ doc.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;
+  e.preventDefault();const dest=a.getAttribute('href');
+  if(dest.startsWith('#'))win.location.hash=dest;
+ });
+ await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=()=>reject(Error('课堂脚本未加载'));doc.body.append(script)});
+ await waitFrame(win);
+ return {doc,win}
+}
+async function runCase(html,width){
+ const {doc,win}=await openFrame(html,width),id=k=>doc.getElementById(k);
+ const check=name=>{
+  assert(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+1,name+' 整页横向溢出');
+  for(const key of ['paper','left','right','me','books']){
+   const el=id(key);
+   if(el?.clientWidth)assert(el.scrollWidth<=el.clientWidth+2,name+' '+key+' 横向溢出');
+  }
+ };
+ async function nav(hash){
+  win.location.hash=hash;
+  await waitFrame(win);check(hash);
+ }
+ assert(id('matches').textContent.includes('178'),'目录加载');
+ check('首页');
+ for(const p of [0,180,360]){
+  id('phase').value=p;id('phase').dispatchEvent(new win.Event('input'));
+  assert(id('amp').textContent===(p===180?'0.00 A':'2.00 A'),'合成波 '+p);
+ }
+ await nav('me');assert(!id('me').hidden&&id('me').textContent.includes('第一课'),'空状态');
+ for(const [key,answer,limit,expect] of [['L0-01',0,0,'距离 0 m'],['L1-03',1,1,'2.01'],['L4-01',2,99,'1.99c']]){
+  await nav(key);assert(!id('desk').hidden,'未进入 '+key);
+  id('pre').children[0].click();
+  id('slider').value=limit;id('slider').dispatchEvent(new win.Event('input'));
+  assert(id('reading').textContent.includes(expect),'实验读数 '+key);
+  id('post').children[(answer+1)%3].click();assert(id('finish').hidden,'错误反馈');
+  id('post').children[answer].click();assert(!id('finish').hidden,'正确反馈');
+  id('derive').click();assert(id('right').clientWidth>0,'推导工具未打开');
+  check('推导');
+  id('notes').click();id('note').value='示例 '+key;
+  id('note').dispatchEvent(new win.Event('input'));id('close').click();
+  assert(doc.activeElement===id('tools'),'工具栏关闭回焦');
+  if(width<=1050){id('toc').click();assert(!id('right').clientWidth&&id('left').clientWidth,'侧栏互斥')}
+  else{id('focusMode').click();assert(!id('left').clientWidth&&!id('right').clientWidth,'专注');id('focusMode').click()}
+  await nav('me');
+  await nav(key);
+  assert(id('note')===null&&+id('slider').value===limit&&!id('finish').hidden,'恢复进度');
+  id('notes').click();assert(id('note').value==='示例 '+key,'笔记串课');
+ }
+ await nav('me/notes');assert(doc.querySelectorAll('.myText').length===3,'笔记数量');
+ await nav('me/backup');
+ const data={format:'landau-iv',version:1,lessons:{'L0-01':{note:'回归测试'}},last:'L0-01',goal:4};
+ async function feed(content){
+  const dt=new win.DataTransfer();
+  dt.items.add(new win.File([content],'sample.json',{type:'application/json'}));
+  id('loadData').files=dt.files;await id('loadData').onchange();
+ }
+ await feed('{');assert(id('backupActions').hidden,'无效文件不能确认');
+ await feed(JSON.stringify(data));assert(id('backupResult').textContent.includes('移除 2 节'),'预览移除数量');
+ id('rejectData').click();assert(id('backupActions').hidden,'取消');
+ await feed(JSON.stringify(data));id('acceptData').click();
+ assert(id('goal').value==='4','替换未生效');
+ id('restoreLast').click();id('acceptData').click();assert(id('goal').value==='2','撤销恢复目标');
+ await nav('me/notes');assert(doc.querySelectorAll('.myText').length===3,'撤销恢复三条笔记');
+}
+ui('run').onclick=async()=>{
+ ui('run').disabled=true;ui('log').replaceChildren();let pass=0;
+ try{
+  const response=await fetch(new URL('index.html',base),{cache:'no-store'});
+  assert(response.ok,'读取入口失败');const html=await response.text();
+  for(const width of [320,390,768,1280,1440]){
+   ui('state').textContent='检查 '+width+' px';
+   try{await runCase(html,width);describe(width+' px · 通过首页、三课、续学、笔记及备份恢复');pass++}
+   catch(e){describe(width+' px · 未通过：'+e.message)}
+  }
+  ui('state').textContent=pass+' / 5 通过';
+ }catch(e){ui('state').textContent=e.message}
+ finally{ui('run').disabled=false}
+};
+</script></html>

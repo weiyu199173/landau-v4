@@ -60,5 +60,13 @@
   "book": "第四卷",
   "url": "vol4",
   "formulaId": "L3-02/core",
-  "questionVersion": 1
+  "questionVersion": 1,
+  "guide": {
+    "english": "Complex derivative",
+    "example": "f(z) = 2z 的差商始终为 2，从所有方向靠近都得到同一结果。",
+    "symbols": "Δz 是非零复增量，Δf 是函数增量，θ 是增量辐角，指数中用弧度。",
+    "condition": "此处 f(z) = z̄。滑块按度显示，计算时先转为弧度。",
+    "pitfall": "仅有两条路径给出相同极限不足以保证复可导。共轭映射沿实轴和虚轴已经给出不同答案。",
+    "related": "L3-01"
+  }
 }

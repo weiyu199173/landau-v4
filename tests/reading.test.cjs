@@ -31,3 +31,18 @@ test('八卷开场的教材及短课入口同时存在，章目录可定位',()=
   assert.ok(LandauCourses.some(c=>c.key==='L'+i+'-01'));
  }
 });
+test('全书 178 节可以在课堂按第一段定位，八卷目录只用有效课号',()=>{
+ const ids=new Set();
+ for(let i=0;i<8;i++){
+  const dir=i?'vol'+(i+1):'sample';
+  const html=read(dir+'/index.html');
+  for(const [,id] of html.matchAll(/class="toc-item" href="(L[0-7]-\d{2})\.html"/g)){
+   assert.ok(read(dir+'/'+id+'.html').includes('<h2 id="s-'+id+'-01"'),id);
+   ids.add(id);
+  }
+ }
+ assert.equal(ids.size,178);
+ const studio=read('v4/studio.js');
+ assert.ok(studio.includes("link.href='#'+d.id"));
+ assert.ok(!studio.includes('link.href=d.path'));
+});

@@ -260,3 +260,34 @@ html.gloss-open .gloss-panel{
 @media (prefers-reduced-motion:reduce){
   main.wrap, .gloss-panel, .gloss-scrim{ transition:none !important; }
 }
+
+
+/* IV · Shared by all 178 reader pages. Keep paper tokens outside tools intact. */
+:is(.gloss-panel,.fc-panel,.sym-card,.gloss-item){
+  --page:#f5f9fc; --term:#e6eff5; --ink:#102338; --ink-2:#233b50;
+  --rule:#b7cbd9; --rule-soft:#d3e0e9; --muted:#455f74;
+  --accent:#00695e; --accent-soft:#d7f5ed;
+  --warm:#774b13; --warm-soft:#e6eff5; --red:#a42f41; --red-soft:#fce8eb;
+  color:var(--ink-2); color-scheme:light;
+  box-sizing:border-box; max-width:100vw; overflow-wrap:anywhere;
+}
+html[data-mode="night"] :is(.gloss-panel,.fc-panel,.sym-card,.gloss-item){
+  --page:#14223a; --term:#1e334d; --ink:#f4f9ff; --ink-2:#d9e7f6;
+  --rule:#476581; --rule-soft:#314a64; --muted:#aec4d9;
+  --accent:#55d6c2; --accent-soft:#123e42; --warm:#d9b879; --warm-soft:#243851;
+  --red:#ffadb7; --red-soft:#502737; color-scheme:dark;
+}
+:is(.gloss-panel,.fc-panel,.sym-card){box-shadow:0 10px 40px rgba(8,13,24,.18)}
+:is(.gloss-item,.sym-card){border-radius:12px}
+:is(.gloss-panel,.fc-panel,.gloss-item,.sym-card) :is(button,a):focus-visible{
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+:is(.gloss-panel,.fc-panel,.gloss-item,.sym-card) :is(.fc-tex,.katex-display){
+  overflow-x:auto; max-width:100%; padding-block:4px;
+}
+:is(.gloss-panel,.fc-panel) :is(.fc-close,.gloss-close){
+  border-radius:9px; min-width:36px; min-height:36px;
+}
+@media print{
+  .gloss-item{--page:white!important;--ink:black!important;--ink-2:black!important;color:black}
+}

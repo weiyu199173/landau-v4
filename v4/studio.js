@@ -62,8 +62,18 @@ function reportSave(){
  $('saveAlert').hidden=status.saved&&!status.notice;
  $('saveAlert').textContent=$('saveAlert').hidden?'':status.message
 }
+let expanded=false;
 function cards(){
- $('cards').innerHTML=courses.slice(0,3).map((c,i)=>'<a class="card" href="#'+c.key+'"><small>'+c.book+'　/　'+c.key+'</small><svg viewBox="0 0 600 250" aria-hidden="true">'+graph(i,c.init)[0]+'</svg><h3>'+c.title+'</h3><p>'+c.q+'</p><span>'+(get(c.key)?.post===c.right?'已通过 · 回顾':get(c.key)?'继续学习':'进入课程')+'　→</span></a>').join('');
+ $('cards').innerHTML=courses.slice(0,expanded?courses.length:3).map((c,i)=>'<a class="card" href="#'+c.key+'"><small>'+c.book+'　/　'+c.key+'</small><svg viewBox="0 0 600 250" aria-hidden="true">'+graph(i,c.init)[0]+'</svg><h3>'+c.title+'</h3><p>'+c.q+'</p><span>'+(get(c.key)?.post===c.right?'已通过 · 回顾':get(c.key)?'继续学习':'进入课程')+'　→</span></a>').join('');
+ const more=$('moreLessons');
+ if(more){
+  more.hidden=courses.length<=3;
+  more.textContent=expanded?'收起其他短课 ↑':'查看全部 '+courses.length+' 节互动短课 ↓';
+  more.setAttribute('aria-expanded',expanded);
+  more.onclick=()=>{expanded=!expanded;cards();
+   if(expanded)$('cards').children[3]?.focus();else $('lessons').scrollIntoView()
+  };
+ }
  $('resume').href='#L0-01';$('resume').textContent='开始学习 ↗';const c=courses.find(c=>get('last')===c.key);if(c){$('resume').href='#'+c.key;$('resume').textContent='继续学习 ↗'}
 }
 let c,s,tool='解释',compact=matchMedia('(max-width:1050px)');

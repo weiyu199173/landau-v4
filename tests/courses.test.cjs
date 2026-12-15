@@ -29,3 +29,19 @@ test('亚光速范围内光速保持不变',()=>{
   assert.equal(read('L4-01',n),'经典 '+((100+n)/100).toFixed(2)+'c　·　相对论 1.00c');
  }
 });
+test('平移方向及重合位置',()=>{
+ assert.match(read('L0-07',20),/最低点 \(2, 0\).*向右/);
+ assert.match(read('L0-07',-20),/最低点 \(-2, 0\).*向左/);
+ assert.match(read('L0-07',0),/重合/);
+});
+test('极限误差边界严格排除等号',()=>{
+ for(let p=5;p<=50;p++){
+  let k=1;while(k*p<=100)k++;
+  assert.ok(read('L1-01',p).includes('第 '+k+' 项起'));
+ }
+});
+test('复平面四分之一圈及回到原位',()=>{
+ for(const [n,x,y] of [[0,1,0],[90,0,1],[180,-1,0],[270,0,-1],[360,1,0]]){
+  assert.ok(read('L3-01',n).includes('('+x+', '+y+')'));
+ }
+});

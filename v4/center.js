@@ -55,7 +55,7 @@ function render({courses,learning,route,reportSave}){
   const node=document.createElement('div');node.className='meRow';body.append(node);return node
  }
  function empty(text){
-  const div=block();div.innerHTML='<p>'+text+'</p><a href="#lessons">浏览三节互动短课 →</a>'
+  const div=block();div.innerHTML='<p>'+text+'</p><a href="#lessons">浏览互动短课 →</a>'
  }
  function label(x){return '<small>'+x.c.key+'　·　'+when(x.activity)+'</small><h3>'+x.c.title+'</h3>'}
  if(tab==='recent'){

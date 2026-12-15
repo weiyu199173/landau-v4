@@ -60,5 +60,13 @@
   "questionVersion": 1,
   "formulaId": "L1-03/core",
   "anchor": "s-L1-03-03",
-  "objective": "用差商求出瞬时速度，解释为什么要取极限。"
+  "objective": "用差商求出瞬时速度，解释为什么要取极限。",
+  "guide": {
+    "english": "Difference quotient",
+    "example": "1 秒到 1.5 秒间，位置从 1 m 变为 2.25 m，平均速度为 2.5 m/s。",
+    "symbols": "s 表示位置（m），h 表示时间增量（s）。等式右边按米和秒的数值计算，结果单位 m/s。",
+    "condition": "使用位置数值 s(t) = t²，在 t = 1 处求差商。h 必须非零。",
+    "pitfall": "尖点可能没有切线斜率。例如 绝对值函数 f(t) = abs(t) 在 0 处的左右差商分别为 −1 和 1。",
+    "related": "L1-01"
+  }
 }

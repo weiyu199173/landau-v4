@@ -32,3 +32,15 @@
 - v4/math.js 维护课程主式的 TeX 以及行内符号转换，复用第一卷本地 KaTeX。新增课程须补 exact、校对行内公式与原文定位。笔记锚点使用排版前的文字。自由输入、动态实验数值和 SVG 保留原格式。
 - 八卷入口使用各卷 SVG、星轨、开场问题和三个阅读入口。动画可以暂停，遵守减少动态效果偏好。章标题加入卷景，正文不播放动效。
 - 本地运行 node --test tests/*.test.cjs、node v4/build_courses.cjs --check、node v4/build_scenes.cjs --check、python3 v4/build_catalog.py --check。完整检出需保留 sample/assets/katex.min.js。浏览器打开 tests/reading.html 和 tests/viewport.html，手动复核卷四 → L3-01 → 对照 → 导学 → 返回选卷。下一步按反馈校对每课的分步定位和小屏阅读，再扩展课程。
+
+## 2026-12-16 · D1-09 进行中，尚未收尾
+
+已核对 #1、#3，D1-06/07/08 的相关成果见 #14–16，main 为 26bd01d。D1-09 继续使用 work/d1-09-classroom。停止上传时分支 29d8bd7 仅含 v4/cinema.js，与本地一致。其余七个开发文件仍仅在当前工作区，包括 v4/cinema.css、v4/reading.js、v4/studio.js、index.html、assets/paper.js、tests/reading.html、tests/reading.test.cjs。本记录也仅在本地。
+
+本地 54 项 Node 测试通过，课程、场景与目录生成检查通过。178 节首个锚点可用。新布局没有线上验收。待原会话明确收尾后核对全部文件和最新分支，统一归档，再按授权发布并集中验收。未完成交接前不要另开并行版本。D3 仍须核对 PILOT-CHECK.md 中四项原文疑点。
+
+### D1-09 恢复与归档
+
+用户确认继续，沿用 work/d1-09-classroom 的 29d8bd7，基线 main 26bd01d。已恢复上面列出的本地改动。首页标题、缩略图与分卷课节统一进入课堂。12 节已有实验，166 节以真实小标题和教材对照进入。分卷入口携带章号，课堂可返回本卷。动效遵守暂停和减少动态效果偏好。
+
+本地 54 项测试、2512 组参数、178 节目录与分卷场景生成检查通过。tests/reading.html 增加目录全量检查和 L0-02 导读定位。最终发布和验收状态以 Issue #1 为准。

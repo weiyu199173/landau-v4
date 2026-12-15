@@ -60,5 +60,13 @@
   "questionVersion": 1,
   "formulaId": "L0-07/core",
   "anchor": "s-L0-07-04",
-  "objective": "通过追踪同一个函数值，判断图像向哪边移动。"
+  "objective": "通过追踪同一个函数值，判断图像向哪边移动。",
+  "guide": {
+    "english": "Horizontal translation",
+    "example": "钟表慢了 2 小时，原来 8 时显示的内容到 10 时才出现。",
+    "symbols": "x 是横坐标，a 与 x 同单位。f 是原函数，g 是平移后的函数。",
+    "condition": "寻找同一输出对应的原输入。新定义域也要随图像平移。",
+    "pitfall": "f(x) = √x 向右移 2 后，x = 0 已不在新函数的实数定义域中。",
+    "related": "L0-03"
+  }
 }

@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s),on=(
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,active=-1,frame,resizeTimer;
 const sky=$('sky'),ctx=sky.getContext('2d'),plate=document.createElement('canvas');
 function paint(){
+ if(!ctx)return;
  const w=plate.width=sky.width=Math.min(2000,Math.round(sky.clientWidth*1.35)),h=plate.height=sky.height=Math.round(w*sky.clientHeight/sky.clientWidth),m=innerWidth<=720;
  const c=plate.getContext('2d'),img=c.createImageData(w,h),a=img.data,R=m?w*.245:Math.min(w*.149,h*.265),cx=w*(m?.57:.745),cy=h*(m?.30:.47);
  let seed=734;function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
@@ -28,7 +29,7 @@ function paint(){
  for(let i=0;i<w*h/450;i++){let x=rand()*w,y=rand()*h;if(Math.hypot(x-cx,y-cy)<R*1.06)continue;let z=rand()**8;c.fillStyle='rgba(227,246,255,'+(.15+z*.78)+')';c.beginPath();c.arc(x,y,.38+z*1.18,0,7);c.fill();if(z>.99){c.fillRect(x-5,y,10,.6);c.fillRect(x,y-5,.6,10)}}
 }
 function animate(t){
- if(active>=0)return;
+ if(active>=0||!ctx)return;
  let p=paused||innerWidth<=720?0:Math.min(1,scrollY/(innerHeight*.55)),w=sky.width,h=sky.height;
  if(scrollY<$('film').offsetHeight){
  const z=1+p*.76+(paused?0:.014*(1+Math.sin(t/3700)));
@@ -36,9 +37,10 @@ function animate(t){
  if(!paused){ctx.globalCompositeOperation='lighter';for(let i=0;i<125;i++){let x=(i*397+t*.007*(1+i%4))%w,y=(i*217+h-Math.sin(i)*t*.002+h*100)%h;ctx.fillStyle='rgba(255,222,170,'+(.32+.29*Math.sin(t*.001+i))+')';ctx.fillRect(x,y,2,2)}ctx.globalCompositeOperation='source-over'}
  document.querySelector('.hero').style.transform='translateY('+(-90*p)+'px)';document.querySelector('.hero').style.opacity=1-p*.92;
  }
- if(!paused)frame=requestAnimationFrame(animate)
+ if(!paused && scrollY < $('film').offsetHeight)frame=requestAnimationFrame(animate)
 }
-function start(){cancelAnimationFrame(frame);$('motion').textContent=paused?'开启动效':'暂停动效';animate(performance.now())}
+function start(){cancelAnimationFrame(frame);if(!ctx){$('motion').hidden=true;return}$('motion').textContent=paused?'开启动效':'暂停动效';animate(performance.now())}
+window.addEventListener('scroll',()=>{if(active<0&&!paused&&scrollY<$('film').offsetHeight)start()},{passive:true});
 on('motion',()=>{paused=!paused;start()});
 const mint='#81e8cf',gold='#ffbf77';
 function path(fn,color,width=3,max=600){let pts='';for(let x=0;x<=max;x+=2)pts+=x+','+fn(x).toFixed(2)+' ';return '<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" points="'+pts+'"/>'}
@@ -70,7 +72,7 @@ function graph(i,n){
  return [line(60,202,560,202,'#708694')+line(60,202,60,12,'#708694')+line(60,110,560,18,gold)+line(60,110,560,110,mint)+line(60+n*5,202,60+n*5,110-v*92,'#aac4cc')+dot(60+n*5,110-v*92,gold)+dot(60+n*5,110,mint)+txt(30,116,'c')+txt(30,25,'2c')+txt(60,233,0)+txt(310,233,'v / c')+txt(560,233,1)+txt(178,44,'光的预测速度'),'经典 '+(1+v).toFixed(2)+'c　·　相对论 '+((1+v)/(1+v)).toFixed(2)+'c']
 }
 const prefix='landau.iv.studio.',mem={};
-function get(k){try{return JSON.parse(localStorage.getItem(prefix+k))??mem[k]}catch{return mem[k]}}
+function get(k){if(Object.hasOwn(mem,k))return mem[k];try{return JSON.parse(localStorage.getItem(prefix+k))??mem[k]}catch{return mem[k]}}
 function put(k,v){mem[k]=v;try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}catch{return false}}
 function cards(){
  $('cards').innerHTML=courses.map((c,i)=>'<a class="card" href="#'+c.key+'"><small>'+c.book+'　/　'+c.key+'</small><svg viewBox="0 0 600 250" aria-hidden="true">'+graph(i,c.init)[0]+'</svg><h3>'+c.title+'</h3><p>'+c.q+'</p><span>'+(get(c.key)?.post===c.right?'已通过 · 回顾':get(c.key)?'继续学习':'进入课程')+'　→</span></a>').join('');
@@ -84,7 +86,7 @@ function side(name){
  $('right').innerHTML='<div class="line">'+['解释','推导','笔记'].map(t=>'<button data-tab="'+t+'" class="'+(t===name?'active':'')+'">'+t+'</button>').join('')+'</div>'+
  (name==='解释'?'<small>本节概念</small><h3>'+c.term+'</h3><p>'+c.def+'</p><small>关键公式</small><p>'+c.eq+'</p>':name==='推导'?'<h3>'+c.title+'</h3>'+c.steps.map((t,i)=>'<p>0'+(i+1)+'　'+t+'</p>').join(''):'<label for="note">我的笔记 · '+c.key+'</label><textarea id="note" placeholder="记下你的推导或疑问…"></textarea>')+'<small id="saved"></small><button id="close">收起工具栏 →</button>';
  if($('note')){$('note').value=s.note||'';$('note').oninput=e=>{s.note=e.target.value;save()}}
- all('[data-tab]').forEach(b=>b.onclick=()=>side(b.dataset.tab));on('close',()=>panel('R',true));save()
+ all('[data-tab]').forEach(b=>b.onclick=()=>side(b.dataset.tab));on('close',()=>{panel('R',true);$('tools').focus()});save()
 }
 function showTool(name){panel('R',false);if(compact.matches)panel('L',true);side(name);$('right').scrollTop=0}
 function chart(){
@@ -100,7 +102,16 @@ function choices(field){
  $('finish').hidden=s.post!==c.right;
 }
 function lesson(i){
- c=courses[i];s=get(c.key)||{n:c.init,step:0};put('last',c.key);cards();document.title=c.title+' · LANDAU IV';
+ c=courses[i];const old=get(c.key);
+ s={n:c.init,step:0};
+ if(old&&typeof old==='object'){
+  if(Number.isInteger(old.n)&&old.n>=c.min&&old.n<=c.max)s.n=old.n;
+  for(const k of ['pre','post'])if([0,1,2].includes(old[k]))s[k]=old[k];
+  if(typeof old.note==='string')s.note=old.note;
+  if([0,1,2,3].includes(old.step))s.step=old.step;
+  if(Number.isFinite(old.scroll)&&old.scroll>=0)s.scroll=old.scroll;
+ }
+ put('last',c.key);cards();document.title=c.title+' · LANDAU IV';
  const steps=['先做预测','动手验证','逐步推导','独立练习'];
  $('crumb').textContent=c.book+'　/　'+c.title;
  $('left').innerHTML='<small>互动短课　 /　03</small>'+courses.map((d,j)=>'<a class="'+(i===j?'active':'')+'" href="#'+d.key+'">0'+(j+1)+'　'+d.title+'</a>').join('')+'<small>本课步骤</small>'+steps.map((v,j)=>'<button data-step="'+j+'">0'+(j+1)+'　'+v+'</button>').join('')+'<a href="#books">原版八卷目录 ↗</a>';
@@ -114,7 +125,7 @@ function lesson(i){
  $('slider').oninput=e=>{s.n=+e.target.value;chart()};
  const paper=$('paper');
  function highlight(){all('[data-step]').forEach((b,j)=>b.classList.toggle('active',s.step===j))}
- function jump(j){paper.scrollTop=j?$('s'+j).getBoundingClientRect().top-paper.getBoundingClientRect().top+paper.scrollTop-22:0;if(compact.matches)panel('L',true)}
+ function jump(j){paper.scrollTop=j?$('s'+j).getBoundingClientRect().top-paper.getBoundingClientRect().top+paper.scrollTop-22:0;if(compact.matches){panel('L',true);$('s'+j).tabIndex=-1;$('s'+j).focus({preventScroll:true})}}
  all('[data-step]').forEach((b,j)=>b.onclick=()=>jump(j));paper.onscroll=null;paper.scrollTop=s.scroll||0;highlight();
  paper.onscroll=()=>{if(active<0)return;s.scroll=paper.scrollTop;s.step=steps.reduce((k,_,j)=>$('s'+j).getBoundingClientRect().top<paper.getBoundingClientRect().top+90?j:k,0);if(paper.scrollTop+paper.clientHeight>=paper.scrollHeight-2)s.step=3;highlight();put(c.key,s)};
  $('focusMode').textContent='专注';$('left').scrollTop=0;$('right').scrollTop=0
@@ -131,4 +142,45 @@ function route(){
 }
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(active<0){paint();start()}else delete plate.dataset.ready},200)});
 compact.addEventListener('change',()=>{panel('L',compact.matches);panel('R',compact.matches)});
-window.addEventListener('hashchange',route);route();
+window.addEventListener('hashchange',route);
+// Safe local search. Keep original volume links even when the index cannot load.
+function mountCatalog(rows){
+ if(!Array.isArray(rows)||!rows.length||!$('finder'))return;
+ const q=$('query'),volume=$('volume'),only=$('only'),list=$('results');
+ const fold=text=>text.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+ const index=rows.map(([id,i,title,tags,path])=>{
+  const short=courses.find(d=>d.key===id);
+  return {id,i,title,tags,path,short,search:fold([id,title,tags,books[i],short?.title,short?.q,short?.term].join(' '))};
+ });
+ books.forEach((title,i)=>volume.add(new Option('卷 '+(i+1)+' · '+title,i)));
+ let limit=8;
+ function render(reset=true){
+  if(reset)limit=8;
+  const terms=q.value.trim().split(/\s+/).map(fold);
+  const found=index.filter(d=>(!volume.value||d.i===+volume.value)&&
+    (only.getAttribute('aria-pressed')!=='true'||d.short)&&terms.every(t=>d.search.includes(t)));
+  const count=Math.min(limit,found.length);
+  $('matches').textContent=count?'共 '+found.length+' 节 · 已显示 '+count+' 节':'没有匹配的课程。请换个关键词或清空筛选。';
+  $('more').hidden=count===found.length;
+  const fragment=document.createDocumentFragment();
+  for(const d of found.slice(0,count)){
+   const row=document.createElement('div');row.className='result';
+   const code=document.createElement('em');code.textContent=d.id;
+   const link=document.createElement('a');link.href=d.path;link.textContent=d.title+' ↗';
+   const desc=document.createElement('small');desc.textContent='原文 · '+d.tags;link.append(desc);
+   row.append(code,link);
+   if(d.short){
+    const a=document.createElement('a');a.href='#'+d.id;a.className='short';a.textContent='互动短课 →';a.setAttribute('aria-label',d.short.title+'互动短课');row.append(a)
+   }
+   fragment.append(row)
+  }
+  list.replaceChildren(fragment);
+ }
+ q.oninput=volume.onchange=()=>render();
+ only.onclick=()=>{only.setAttribute('aria-pressed',only.getAttribute('aria-pressed')!=='true');render()};
+ on('clear',()=>{q.value=volume.value='';only.setAttribute('aria-pressed','false');render();q.focus()});
+ on('more',()=>{const prev=limit;limit+=12;render(false);list.children[prev]?.querySelector('a').focus({preventScroll:true})});
+ render();$('finder').hidden=false;
+}
+route();
+mountCatalog(window.landauIndex);

@@ -59,7 +59,15 @@ globalThis.LandauCourses = [
     "questionVersion": 1,
     "formulaId": "L0-01/core",
     "anchor": "s-L0-01-01",
-    "objective": "区分刹车距离与位移，并正确计算负数的平方。"
+    "objective": "区分刹车距离与位移，并正确计算负数的平方。",
+    "guide": {
+      "english": "Displacement",
+      "example": "向左走 4 m，向右为正，则位移是 −4 m，路程是 4 m。",
+      "symbols": "s 是制动路程（m），v₀ 是初速度（m/s），a 是减速度大小（m/s²）。",
+      "condition": "直线制动，减速度大小恒定且为正，算到刚好静止。",
+      "pitfall": "若先走 4 m 再原路返回，位移为零，路程仍有 8 m。平方得到的路程不携带方向。",
+      "related": "L0-20"
+    }
   },
   {
     "key": "L1-03",
@@ -123,7 +131,15 @@ globalThis.LandauCourses = [
     "questionVersion": 1,
     "formulaId": "L1-03/core",
     "anchor": "s-L1-03-03",
-    "objective": "用差商求出瞬时速度，解释为什么要取极限。"
+    "objective": "用差商求出瞬时速度，解释为什么要取极限。",
+    "guide": {
+      "english": "Difference quotient",
+      "example": "1 秒到 1.5 秒间，位置从 1 m 变为 2.25 m，平均速度为 2.5 m/s。",
+      "symbols": "s 表示位置（m），h 表示时间增量（s）。等式右边按米和秒的数值计算，结果单位 m/s。",
+      "condition": "使用位置数值 s(t) = t²，在 t = 1 处求差商。h 必须非零。",
+      "pitfall": "尖点可能没有切线斜率。例如 绝对值函数 f(t) = abs(t) 在 0 处的左右差商分别为 −1 和 1。",
+      "related": "L1-01"
+    }
   },
   {
     "key": "L4-01",
@@ -186,8 +202,16 @@ globalThis.LandauCourses = [
     "model": "light",
     "questionVersion": 1,
     "formulaId": "L4-01/core",
-    "anchor": "s-L4-01-04",
-    "objective": "对比两种速度相加规则，求出地面系中的速度。"
+    "anchor": "s-L4-01-05",
+    "objective": "对比两种速度相加规则，求出地面系中的速度。",
+    "guide": {
+      "english": "Inertial frame",
+      "example": "把匀速直线飞行、没有旋转的理想飞船视为惯性系。",
+      "symbols": "u′ 是物体相对飞船的速度，v 是飞船相对地球的速度，u 是地球系中的结果。三者与光速 c 用相同单位。",
+      "condition": "两惯性系的相对运动与物体运动共线，速度带方向，飞船速率小于 c。",
+      "pitfall": "不能把光当成一个静止参考系。飞船速度等于 c 时，推导所依赖的参考系已不存在。",
+      "related": "L3-14"
+    }
   },
   {
     "key": "L0-07",
@@ -251,7 +275,15 @@ globalThis.LandauCourses = [
     "questionVersion": 1,
     "formulaId": "L0-07/core",
     "anchor": "s-L0-07-04",
-    "objective": "通过追踪同一个函数值，判断图像向哪边移动。"
+    "objective": "通过追踪同一个函数值，判断图像向哪边移动。",
+    "guide": {
+      "english": "Horizontal translation",
+      "example": "钟表慢了 2 小时，原来 8 时显示的内容到 10 时才出现。",
+      "symbols": "x 是横坐标，a 与 x 同单位。f 是原函数，g 是平移后的函数。",
+      "condition": "寻找同一输出对应的原输入。新定义域也要随图像平移。",
+      "pitfall": "f(x) = √x 向右移 2 后，x = 0 已不在新函数的实数定义域中。",
+      "related": "L0-03"
+    }
   },
   {
     "key": "L1-01",
@@ -314,7 +346,15 @@ globalThis.LandauCourses = [
     "questionVersion": 1,
     "formulaId": "L1-01/core",
     "anchor": "s-L1-01-03",
-    "objective": "给定任意正误差，为数列 1/n 找到合适的起点。"
+    "objective": "给定任意正误差，为数列 1/n 找到合适的起点。",
+    "guide": {
+      "english": "Limit of a sequence",
+      "example": "对 1/n，精度取 0.1，第 11 项起每项都在误差带内。",
+      "symbols": "ε 是允许的正误差，N 是整数界，⌊ ⌋ 表示向下取整。这里各量无单位。",
+      "condition": "公式专用于 1/n 趋于 0，且取 n ＞ N 的约定。",
+      "pitfall": "当 ε = 0.1 时，第 10 项恰好压线。严格不等式排除了这一项。",
+      "related": "L1-03"
+    }
   },
   {
     "key": "L3-01",
@@ -377,7 +417,15 @@ globalThis.LandauCourses = [
     "questionVersion": 1,
     "formulaId": "L3-01/core",
     "anchor": "s-L3-01-04",
-    "objective": "把乘以单位复数解释成复平面上的旋转。"
+    "objective": "把乘以单位复数解释成复平面上的旋转。",
+    "guide": {
+      "english": "Unit complex number",
+      "example": "从 1 出发，连续乘 i，依次到达 i、−1、−i、1。",
+      "symbols": "x、y 是实部和虚部，i² = −1。这里的复数没有单位。",
+      "condition": "乘数是 i，复平面实轴向右、虚轴向上。非零点逆时针转 90°。",
+      "pitfall": "乘以 2i 也会转 90°，但到原点的距离加倍。零点没有确定辐角。",
+      "related": "L3-02"
+    }
   },
   {
     "key": "L2-01",
@@ -438,13 +486,21 @@ globalThis.LandauCourses = [
     ],
     "skill": "勾股定理和三角函数",
     "objective": "用一个角表示平面单摆的位置。",
-    "anchor": "s-L2-01-01",
+    "anchor": "s-L2-01-03",
     "scale": 1,
     "order": 70,
     "book": "第三卷",
     "url": "vol3",
     "formulaId": "L2-01/core",
-    "questionVersion": 1
+    "questionVersion": 1,
+    "guide": {
+      "english": "Degree of freedom",
+      "example": "平面单摆沿半径固定的圆弧运动，标一个带方向的角就能定位。",
+      "symbols": "x、y 是相对支点的坐标，ℓ 是绳长，单位均为 m。",
+      "condition": "支点固定，绳长不变且始终绷紧，摆动限于同一平面。",
+      "pitfall": "绳子松弛时只能要求距离不超过绳长，摆球未必在固定圆弧上。",
+      "related": "L0-24"
+    }
   },
   {
     "key": "L3-02",
@@ -508,7 +564,15 @@ globalThis.LandauCourses = [
     "book": "第四卷",
     "url": "vol4",
     "formulaId": "L3-02/core",
-    "questionVersion": 1
+    "questionVersion": 1,
+    "guide": {
+      "english": "Complex derivative",
+      "example": "f(z) = 2z 的差商始终为 2，从所有方向靠近都得到同一结果。",
+      "symbols": "Δz 是非零复增量，Δf 是函数增量，θ 是增量辐角，指数中用弧度。",
+      "condition": "此处 f(z) = z̄。滑块按度显示，计算时先转为弧度。",
+      "pitfall": "仅有两条路径给出相同极限不足以保证复可导。共轭映射沿实轴和虚轴已经给出不同答案。",
+      "related": "L3-01"
+    }
   },
   {
     "key": "L5-01",
@@ -572,7 +636,15 @@ globalThis.LandauCourses = [
     "book": "第六卷",
     "url": "vol6",
     "formulaId": "L5-01/core",
-    "questionVersion": 1
+    "questionVersion": 1,
+    "guide": {
+      "english": "Propagation delay",
+      "example": "真空中信号跨过 300 m，约需 1 μs。",
+      "symbols": "d 是路径长度（m），c 是真空光速（约 300 m/μs），Δt 是时间（μs）。",
+      "condition": "静止两端之间沿直线进行单程真空传播。",
+      "pitfall": "若接收器等 5 μs 才应答，回波总耗时还要加上这 5 μs。",
+      "related": "L4-01"
+    }
   },
   {
     "key": "L6-01",
@@ -629,13 +701,21 @@ globalThis.LandauCourses = [
     ],
     "skill": "角度、经纬线与大圆",
     "objective": "从球面路径算出角盈。",
-    "anchor": "s-L6-01-01",
+    "anchor": "s-L6-01-02",
     "scale": 1,
     "order": 100,
     "book": "第七卷",
     "url": "vol7",
     "formulaId": "L6-01/core",
-    "questionVersion": 1
+    "questionVersion": 1,
+    "guide": {
+      "english": "Spherical excess",
+      "example": "沿两条经线和赤道走出三个直角，内角和为 270°，角盈为 90°。",
+      "symbols": "α、β、γ 是三个内角，E 是角盈。这里统一用度。",
+      "condition": "边取球面上的大圆短弧，三角形为非退化的凸球面三角形。",
+      "pitfall": "除赤道外，纬线不是大圆。把一段普通纬线当成测地边，会改变问题。",
+      "related": "L0-13"
+    }
   },
   {
     "key": "L6-11",
@@ -670,7 +750,7 @@ globalThis.LandauCourses = [
       "读出方向"
     ],
     "steps": [
-      "取负正正正号差，g₀₀ ≈ −(1 + 2Φ/c²)。忽略压强和高阶项，场方程化为泊松方程。",
+      "沿用原文的 x⁰ = ct 与号差 (+, −, −, −)。弱静场下 g₀₀ ≈ 1 + 2Φ/c²，G₀₀ ≈ 2∇²Φ/c²。压强和源的速度可忽略时 T₀₀ ≈ ρc²。代入 G₀₀ = (8πG/c⁴)T₀₀，两边同乘 c²/2，得到 ∇²Φ = 4πGρ。",
       "以天体为中心取包住全部质量 M 的球。对泊松方程作体积分，用散度定理得到 4πr² dΦ/dr = 4πGM。",
       "低速粒子的加速度为 −∇Φ，指向球心。大小 GM/r² 除以表面值 GM/R² 得 (R/r)²。"
     ],
@@ -698,7 +778,15 @@ globalThis.LandauCourses = [
     "book": "第七卷",
     "url": "vol7",
     "formulaId": "L6-11/core",
-    "questionVersion": 1
+    "questionVersion": 1,
+    "guide": {
+      "english": "Newtonian limit",
+      "example": "远离致密天体且速度远小于光速时，可用牛顿势近似描述慢粒子的运动。",
+      "symbols": "Φ 是单位质量引力势（m²/s²），ρ 是质量密度（kg/m³），G 是引力常量。G₀₀ 是爱因斯坦张量的分量，与常量 G 含义不同。泊松方程两侧单位均为 s⁻²。",
+      "condition": "弱场、近静态、压强可忽略。实验的平方反比还要求球对称且在球体外。",
+      "pitfall": "均匀实心球内部，包围的质量随半径三次方增长，加速度大小与半径成正比。",
+      "related": "L6-10"
+    }
   },
   {
     "key": "L7-01",
@@ -763,6 +851,14 @@ globalThis.LandauCourses = [
     "book": "第八卷",
     "url": "vol8",
     "formulaId": "L7-01/core",
-    "questionVersion": 1
+    "questionVersion": 1,
+    "guide": {
+      "english": "Linear mass density",
+      "example": "质量 1 kg、长度 1 m 的均匀弦，任意 0.25 m 弦段质量都是 0.25 kg。",
+      "symbols": "μ 是线密度（kg/m），Δx 是弦段的参考长度（m），Δm 是弦段质量（kg）。",
+      "condition": "本实验中弦均匀，按参考长度等分，取横向小振动近似。",
+      "pitfall": "若一端较粗，等长两段的质量可能不同，需沿每段积分线密度。",
+      "related": "L3-14"
+    }
   }
 ];

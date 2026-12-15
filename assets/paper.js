@@ -73,7 +73,7 @@
     var fallback=current&&SHORT_COURSES.includes(current[2])?'#'+current[2]:'#books';
     var name=fallback==='#books'?'八卷目录':'互动短课';
     var from=entry&&entry.hash;
-    var course=from&&/^#L[0-7]-\d{2}(?:\/(?:note|formula))?$/.test(from)&&SHORT_COURSES.includes(from.slice(1,6));
+    var course=from&&/^#L[0-7]-\d{2}(?:\/(?:note|formula|ch[0-9]+))?$/.test(from);
     if(entry && (Object.prototype.hasOwnProperty.call(targets,from)||course)){
       fallback=from;name=course?'课堂':targets[from];
     }
@@ -140,8 +140,23 @@
     hero.querySelector('.headline').append(title);
     hero.querySelector('p').textContent=prompts[volume-1];
     const links=hero.querySelectorAll('a');
-    links[0].href=SITE+'index.html#L'+(volume-1)+'-01';
-    links[1].href=first.href;
+    // Retain the textbook href as a no-script fallback.
+    let chapter='ch1';
+    cover.querySelectorAll('.toc-ch,.toc-item').forEach(item=>{
+      if(item.classList.contains('toc-ch')){chapter=item.id;return}
+      const key=item.getAttribute('href').match(/^(L[0-7]-\d{2})\.html$/)?.[1];
+      if(!key)return;
+      item.href=SITE+'index.html#'+key+'/'+chapter;
+      item.dataset.film=String(volume-1);item.dataset.take=key.slice(-2);
+      const tag=document.createElement('span');tag.className='courseMode';
+      tag.textContent=SHORT_COURSES.includes(key)?'互动实验 →':'章节导读 →';
+      item.querySelector('.tt')?.append(tag);
+    });
+    const style=document.createElement('link');
+    style.rel='stylesheet';style.href=SITE+'v4/cinema.css';document.head.append(style);
+    const film=document.createElement('script');
+    film.src=SITE+'v4/cinema.js';document.head.append(film);
+    links[0].href=first.href;links[1].textContent='本卷导言 ↓';links[1].href='#intro';cover.id='intro';
     links[2].href='#'+cover.querySelector('.toc-ch').id;
     cover.before(hero);
     const canvas=hero.querySelector('canvas'),ctx=canvas.getContext('2d');

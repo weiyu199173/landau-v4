@@ -73,3 +73,35 @@ test('导入写入失败不改变原进度',()=>{
  disk.setItem=(k,v)=>{if(k===KEY)throw Error();m.set(k,v)};
  assert.throws(()=>db.replace(file));assert.equal(db.exportText(),before);assert.equal(m.get(KEY),old);
 });
+require('../v4/center.js');
+const {summary}=globalThis.LandauCenter;
+const start=+new Date(2026,11,14,12,0,0),day=86400000;
+const meta=courses.map(c=>({...c,right:0}));
+test('预测计入活跃天数，不计错题或独立正确率',()=>{
+ const db=fixture().load();db.answer(a,'pre',2,false,start);
+ const v=summary(meta,db.data(),start);assert.equal(v.attempts,0);assert.equal(v.rows[0].mistakes,0);assert.equal(v.days.size,1);assert.equal(v.due,0);
+});
+test('保留重练前的错误，立即订正不算延迟复测',()=>{
+ const db=fixture().load();db.answer(a,'post',1,false,start);
+ assert.equal(summary(meta,db.data(),start).due,1);
+ db.answer(a,'post',0,true,start+10);
+ const v=summary(meta,db.data(),start+10);
+ assert.equal(v.rows[0].mistakes,1);assert.equal(v.rows[0].delayed,false);
+ assert.equal(v.correct,0);assert.equal(v.retries,1);assert.equal(v.due,0);
+ assert.equal(summary(meta,db.data(),start+day+10).due,1);
+});
+test('24 小时后通过重练，7 天后再提醒',()=>{
+ const db=fixture().load();db.answer(a,'post',0,false,start);db.answer(a,'post',0,true,start+day);
+ const data=db.data();assert.equal(summary(meta,data,start+day).rows[0].delayed,true);
+ assert.equal(summary(meta,data,start+8*day-1).due,0);assert.equal(summary(meta,data,start+8*day).due,1);
+});
+test('周一换周，去重活跃日，未来记录不计本周统计',()=>{
+ const db=fixture().load();db.answer(a,'post',0,false,start-day);db.answer(a,'post',0,false,start);
+ db.answer(c,'post',2,false,start+20);db.answer(b,'post',1,false,start+day);
+ const v=summary(meta,db.data(),start+100);assert.equal(v.attempts,2);assert.equal(v.correct,1);assert.equal(v.days.size,1);
+ assert.equal(summary(meta,db.data(),start+8*day).attempts,0);
+});
+test('收藏、自评、目标和中文笔记可导出恢复',()=>{
+ const db=fixture().load();db.update(a,{favorite:true,self:'理解',note:'<b>笔记</b>'});db.goal(5);
+ const other=fixture().load();other.replace(db.exportText());assert.deepEqual(other.data(),db.data());assert.throws(()=>other.goal(8));
+});

@@ -25,7 +25,7 @@ async function openPage(url,width){
    const d=frame.contentDocument,h=d.querySelector('.premiere');
    assert(h&&h.clientHeight>600&&h.querySelector('h1'),'开场 '+i);
    assert(h.querySelector('a').hash==='#L'+(i-1)+'-01','短课 '+i);
-   assert(h.scrollWidth<=width+1,'开场宽度 '+i);
+   assert(d.documentElement.scrollWidth<=width+1&&h.querySelector('.opening').scrollWidth<=width,'开场宽度 '+i);
    frame.remove();
   }
   result.textContent+=' 8卷 '+width;

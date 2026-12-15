@@ -53,11 +53,19 @@
   ],
   "skill": "角度、经纬线与大圆",
   "objective": "从球面路径算出角盈。",
-  "anchor": "s-L6-01-01",
+  "anchor": "s-L6-01-02",
   "scale": 1,
   "order": 100,
   "book": "第七卷",
   "url": "vol7",
   "formulaId": "L6-01/core",
-  "questionVersion": 1
+  "questionVersion": 1,
+  "guide": {
+    "english": "Spherical excess",
+    "example": "沿两条经线和赤道走出三个直角，内角和为 270°，角盈为 90°。",
+    "symbols": "α、β、γ 是三个内角，E 是角盈。这里统一用度。",
+    "condition": "边取球面上的大圆短弧，三角形为非退化的凸球面三角形。",
+    "pitfall": "除赤道外，纬线不是大圆。把一段普通纬线当成测地边，会改变问题。",
+    "related": "L0-13"
+  }
 }

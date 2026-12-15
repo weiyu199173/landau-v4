@@ -61,5 +61,13 @@
   "book": "第八卷",
   "url": "vol8",
   "formulaId": "L7-01/core",
-  "questionVersion": 1
+  "questionVersion": 1,
+  "guide": {
+    "english": "Linear mass density",
+    "example": "质量 1 kg、长度 1 m 的均匀弦，任意 0.25 m 弦段质量都是 0.25 kg。",
+    "symbols": "μ 是线密度（kg/m），Δx 是弦段的参考长度（m），Δm 是弦段质量（kg）。",
+    "condition": "本实验中弦均匀，按参考长度等分，取横向小振动近似。",
+    "pitfall": "若一端较粗，等长两段的质量可能不同，需沿每段积分线密度。",
+    "related": "L3-14"
+  }
 }

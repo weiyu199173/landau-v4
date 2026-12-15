@@ -20,6 +20,8 @@
       return SELF.replace(/assets\/paper\.js(?:\?.*)?$/, '');
     }
   })();
+  // Rebuilt by v4/build_courses.cjs. Keep original lessons lightweight.
+  var SHORT_COURSES = ["L0-01","L0-07","L1-01","L1-03","L2-01","L3-01","L3-02","L4-01","L5-01","L6-01","L6-11","L7-01"];
   var KEY_MODE = 'ld-mode';
   var KEY_PAL = 'ld-palette';
 
@@ -35,7 +37,7 @@
     var p = read(KEY_PAL);
     if (p === 'a' || p === 'b') root.setAttribute('data-palette', p);
   }
-  if (read(KEY_MODE) === 'night') root.setAttribute('data-mode', 'night');
+  root.setAttribute('data-mode',read(KEY_MODE)==='light'?'light':'night');
 
   function label() {
     var night = root.getAttribute('data-mode') === 'night';
@@ -49,14 +51,109 @@
     btn.setAttribute('aria-label', night ? '切换到浅色纸感模式' : '切换到夜读模式');
   }
 
+  function mountBack(bar){
+    if(!bar.insertBefore || bar.querySelector('.iv-back'))return;
+    var path=location.pathname,entry=null;
+    var current=path.match(/\/(sample|vol[2-8])\/(L[0-7]-\d{2})\.html$/);
+    var sitePath=new URL(SITE).pathname;
+    var key='landau.iv.reader.entry';
+    var targets={'#home':'首页','#books':'选卷','#finder':'检索','#volumes':'卷目录','#lessons':'课程','#waves':'实验室','#me':'我的学习'};
+    try{
+      var saved=JSON.parse(sessionStorage.getItem(key));
+      if(saved && saved.path===path){
+        entry=saved;
+        sessionStorage.removeItem(key);
+        if(window.history)history.replaceState(Object.assign({},history.state,{landauReader:saved}),'');
+      }else if(window.history && history.state && history.state.landauReader && history.state.landauReader.path===path){
+        entry=history.state.landauReader;
+      }
+    }catch(e){}
+    var back=document.createElement('a');
+    back.className='iv-back';
+    var fallback=current&&SHORT_COURSES.includes(current[2])?'#'+current[2]:'#books';
+    var name=fallback==='#books'?'八卷目录':'互动短课';
+    var from=entry&&entry.hash;
+    var course=from&&/^#L[0-7]-\d{2}(?:\/(?:note|formula))?$/.test(from)&&SHORT_COURSES.includes(from.slice(1,6));
+    if(entry && (Object.prototype.hasOwnProperty.call(targets,from)||course)){
+      fallback=from;name=course?'课堂':targets[from];
+    }
+    back.href=SITE+'index.html'+fallback;
+    if(entry && entry.reader && /^(?:(?:sample|vol[2-8])\/(?:index|L[0-7]-\d{2})|search|symbols|spec)\.html$/.test(entry.reader)){
+      back.href=SITE+entry.reader;
+      name=entry.reader==='search.html'?'搜索':entry.reader==='symbols.html'?'符号表':entry.reader.endsWith('/index.html')?'本卷目录':'原文';
+    }else if(!entry&&current&&fallback==='#books'){
+      back.href=SITE+current[1]+'/index.html';name='本卷目录';
+    }
+    back.textContent='← 返回'+name;
+    back.addEventListener('click',function(){
+      if(!entry)return;
+      try{
+        if(entry.reader){
+          sessionStorage.setItem('landau.iv.reader.resume',JSON.stringify(entry));
+          if(entry.parent)sessionStorage.setItem(key,JSON.stringify(entry.parent));
+          else sessionStorage.removeItem(key);
+        }else if(entry.hash===fallback){
+          sessionStorage.setItem('landau.iv.reader.return',JSON.stringify(entry));
+          sessionStorage.removeItem(key);
+        }
+      }catch(e){}
+    });
+    bar.insertBefore(back,bar.firstChild);
+    function resume(){
+      try{
+        var data=JSON.parse(sessionStorage.getItem('landau.iv.reader.resume'));
+        if(!data||sitePath+data.reader!==path)return;
+        sessionStorage.removeItem('landau.iv.reader.resume');
+        var q=document.getElementById('q')||document.getElementById('sym-search');
+        if(q&&data.q){q.value=data.q;q.dispatchEvent(new Event('input'))}
+        if(Number.isFinite(data.y))window.setTimeout(function(){window.scrollTo(0,data.y)},q?180:0);
+      }catch(e){}
+    }
+    if(document.readyState==='complete')resume();
+    else window.addEventListener('load',resume,{once:true});
+    document.addEventListener('click',function(e){
+      var a=e.target.closest && e.target.closest('a[href]');
+      if(!a||a===back||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;
+      var target=new URL(a.href,location.href);
+      if(target.origin!==location.origin||!target.pathname.startsWith(sitePath)||target.pathname===path)return;
+      var rel=target.pathname.slice(sitePath.length);
+      if(!/^(?:(?:sample|vol[2-8])\/(?:index|L[0-7]-\d{2})|search|symbols|spec)\.html$/.test(rel))return;
+      var q=document.getElementById('q')||document.getElementById('sym-search');
+      var next={path:target.pathname,reader:path.slice(sitePath.length),y:window.scrollY,q:q?q.value:''};
+      if(entry)next.parent=Object.assign({},entry,{parent:null});
+      // Keep the original destination while paging through consecutive lessons.
+      if(current && /\/L[0-7]-\d{2}\.html$/.test(rel)){
+        next=entry?Object.assign({},entry,{path:target.pathname}):{path:target.pathname,reader:current[1]+'/index.html'};
+      }
+      try{sessionStorage.setItem(key,JSON.stringify(next))}catch(e){}
+    },true);
+  }
+
   function mount() {
+    var head=document.querySelector('.lesson-head,.cover-grid');
+    if(head && !document.querySelector('.iv-return')){
+      var back=document.createElement('nav');
+      back.className='iv-return';
+      back.setAttribute('aria-label','返回互动学习');
+      var id=location.pathname.match(/\/(L[0-7]-\d+)\.html$/);
+      var entries=[['#books','← 八卷目录'],['#me','我的学习']];
+      if(id && SHORT_COURSES.includes(id[1])){
+        entries.unshift(['#'+id[1],'返回互动短课']);
+      }
+      entries.forEach(function(entry){
+        var a=document.createElement('a');a.href=SITE+'index.html'+entry[0];a.textContent=entry[1];back.appendChild(a);
+      });
+      head.parentNode.insertBefore(back,head);
+    }
     var bar = document.querySelector('.topbar');
     if (!bar) return;
+    mountBack(bar);
 
     /* 全局入口：搜索 / 符号（由脚本注入，不改 178 页顶栏标记） */
     var nav = bar.querySelector('.topnav');
     if (nav && SITE && !nav.querySelector('[data-global-nav]')) {
       [['search.html', '搜索'], ['symbols.html', '符号']].forEach(function (it) {
+        if(location.pathname.endsWith('/'+it[0])||nav.querySelector('a[href$="'+it[0]+'"]'))return;
         var a = document.createElement('a');
         a.href = SITE + it[0];
         a.textContent = it[1];
@@ -72,7 +169,7 @@
     sync(btn);
     btn.addEventListener('click', function () {
       var night = root.getAttribute('data-mode') === 'night';
-      if (night) root.removeAttribute('data-mode');
+      if (night) root.setAttribute('data-mode','light');
       else root.setAttribute('data-mode', 'night');
       write(KEY_MODE, night ? 'light' : 'night');
       sync(btn);
@@ -89,7 +186,7 @@
   window.LabTheme = {
     setMode: function (m) {
       if (m === 'night') root.setAttribute('data-mode', 'night');
-      else root.removeAttribute('data-mode');
+      else root.setAttribute('data-mode','light');
       write(KEY_MODE, m === 'night' ? 'night' : 'light');
       var btn = document.querySelector('.theme-toggle');
       if (btn) sync(btn);
@@ -101,3 +198,4 @@
     }
   };
 })();
+

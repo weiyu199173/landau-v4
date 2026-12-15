@@ -59,6 +59,14 @@
   "model": "light",
   "questionVersion": 1,
   "formulaId": "L4-01/core",
-  "anchor": "s-L4-01-04",
-  "objective": "对比两种速度相加规则，求出地面系中的速度。"
+  "anchor": "s-L4-01-05",
+  "objective": "对比两种速度相加规则，求出地面系中的速度。",
+  "guide": {
+    "english": "Inertial frame",
+    "example": "把匀速直线飞行、没有旋转的理想飞船视为惯性系。",
+    "symbols": "u′ 是物体相对飞船的速度，v 是飞船相对地球的速度，u 是地球系中的结果。三者与光速 c 用相同单位。",
+    "condition": "两惯性系的相对运动与物体运动共线，速度带方向，飞船速率小于 c。",
+    "pitfall": "不能把光当成一个静止参考系。飞船速度等于 c 时，推导所依赖的参考系已不存在。",
+    "related": "L3-14"
+  }
 }

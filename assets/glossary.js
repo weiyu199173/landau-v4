@@ -3,6 +3,14 @@
    面板只做增强；无 JS 时静态 <details> 仍可读。 */
 (function () {
   'use strict';
+  // Older lessons and volume indexes load only one of the two reader tools.
+  if(!window.LabTheme && document.currentScript && !document.querySelector('script[data-reader-theme]') &&
+     document.querySelector('.lesson-head,.cover-grid')){
+    var theme=document.createElement('script');
+    theme.dataset.readerTheme='1';
+    theme.src=new URL('paper.js',document.currentScript.src).href;
+    document.head.appendChild(theme);
+  }
 
   var CAT_LABEL = { C: '概念', T: '定理·法则', P: '人物·史实', S: '符号' };
   var STATUS_LABEL = { verified: '已核验', partial: '部分待考', pending: '来源待考' };

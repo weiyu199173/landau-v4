@@ -47,6 +47,53 @@ async function openFrame(html,width){
  await waitFrame(win);
  return {doc,win}
 }
+// Keep original card data and scripts, without loading the reader's storage,
+// scroll tracker, theme preferences or learner notes.
+async function readerCards(width,source){
+ const raw=new DOMParser().parseFromString(source,'text/html');
+ const sample=raw.querySelector('article.lesson');
+ assert(sample,'L3-01 原文结构');
+ for(const el of sample.querySelectorAll('script,iframe,object,embed'))el.remove();
+ const frame=document.createElement('iframe');
+ frame.title='L3-01 原文卡片键盘检查';frame.width=width;
+ const styles=['vol4/assets/katex','vol4/assets/base','assets/paper','assets/symbols','assets/glossary','assets/glossary-extras','assets/formula-card'];
+ const scripts=['vol4/assets/katex.min','assets/symbols-data','assets/symbols','assets/glossary','data/formulas/vol04/L3-01','assets/formula-card'];
+ const loaded=new Promise(resolve=>frame.onload=resolve);
+ frame.srcdoc='<html lang="zh-CN" data-mode="night"><meta charset="utf-8"><base href="'+base.href+'">'+
+  styles.map(p=>'<link rel="stylesheet" href="'+p+'.css">').join('')+
+  '<body><main class="wrap">'+sample.outerHTML+'</main><script>window.LabTheme={};<\/script>'+
+  scripts.map(p=>'<script src="'+p+'.js"><\/script>').join('')+'</body></html>';
+ ui('viewport').replaceChildren(frame);await loaded;
+ const w=frame.contentWindow,d=frame.contentDocument;
+ await waitFrame(w);
+ const key=(node,key)=>node.dispatchEvent(new w.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+ assert(w.katex&&w.LANDAU_FORMULAS?.marked.display>0,'真实公式数据或排版库缺失');
+ for(const [selector,panel,close] of [['.term[data-term][tabindex]','.gloss-panel','.gloss-close'],['.fc-eq','.fc-panel','.fc-close'],['button.sym-hit','.sym-card','.sym-close']]){
+  const trigger=d.querySelector(selector);assert(trigger,selector+' 无入口');
+  trigger.focus();
+  if(selector.startsWith('button'))trigger.click();else key(trigger,'Enter');
+  await waitFrame(w);
+  const box=d.querySelector(panel);
+  assert(box&&box.getAttribute('aria-hidden')!=='true',panel+' 未打开');
+  assert(d.activeElement===box.querySelector(close),panel+' 未聚焦关闭按钮');
+  assert(box.offsetWidth<=width&&box.scrollWidth<=box.clientWidth+2,panel+' 容器溢出');
+  assert(w.getComputedStyle(box).backgroundColor==='rgb(20, 34, 58)',panel+' 夜间底色');
+  if(panel==='.fc-panel'){
+   const tex=box.querySelector('.fc-tex');
+   assert(tex&&box.querySelector('.katex'),'未渲染公式');
+   const stress=d.createElement('div');
+   w.katex.render('a_1'+Array.from({length:60},(_,i)=>'+a_{'+(i+2)+'}').join(''),stress,{displayMode:true});
+   tex.append(stress);
+   await waitFrame(w);
+   assert([...tex.querySelectorAll('.katex-display'),tex].some(x=>x.scrollWidth>x.clientWidth+1&&['auto','scroll'].includes(w.getComputedStyle(x).overflowX)),'长公式无局部滚动');
+   assert(box.scrollWidth<=box.clientWidth+2,'公式导致面板溢出');
+  }
+  key(d.activeElement,'Escape');await waitFrame(w);
+  assert(d.activeElement===trigger,panel+' Esc 未回焦');
+  assert(!box.isConnected||box.getAttribute('aria-hidden')==='true',panel+' 未关闭');
+ }
+}
+
 async function checkCards(width){
  const frame=document.createElement('iframe');
  frame.width=width;frame.title='原文卡片主题检查';
@@ -81,6 +128,14 @@ async function runCase(html,width){
  }
  assert(id('matches').textContent.includes('178'),'目录加载');
  check('首页');
+ const volumes=Array.from(id('atlas').querySelectorAll('button'));
+ assert(volumes.length===8,'八卷场景数量');
+ volumes[3].click();
+ assert(id('atlasView').querySelector('a[href="#L3-01"]'),'卷四互动入口');
+ assert(id('atlasView').querySelector('img').getAttribute('src').endsWith('4.svg'),'卷四星轨');
+ volumes[3].dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
+ assert(volumes[4].getAttribute('aria-pressed')==='true','方向键选卷');
+ check('切换场景');
  id('moreLessons').click();assert(id('cards').children.length===12,'展开十二课');
  id('moreLessons').click();assert(id('cards').children.length===3,'收起短课');
  for(const p of [0,180,360]){
@@ -90,6 +145,8 @@ async function runCase(html,width){
  await nav('me');assert(!id('me').hidden&&id('me').textContent.includes('第一课'),'空状态');
  for(const [key,answer,limit,expect] of [['L0-01',0,0,'距离 0 m'],['L1-03',1,1,'2.01'],['L4-01',2,99,'1.99c'],['L0-07',2,-20,'向左'],['L1-01',0,5,'第 21 项'],['L3-01',1,270,'(0, -1)'],['L2-01',1,30,'0.500 m'],['L3-02',2,45,'(0, -1)'],['L5-01',0,900,'3.000 μs'],['L6-01',2,60,'240°'],['L6-11',0,2,'0.2500'],['L7-01',1,8,'0.1250']]){
   await nav(key);assert(!id('desk').hidden,'未进入 '+key);
+  assert(win.getComputedStyle(id('paper')).backgroundColor==='rgb(16, 26, 43)','中栏默认深色');
+  assert(id('paper').querySelector('.coursePlate img').src.endsWith('/'+(Number(key[1])+1)+'.svg'),'课文卷图');
   id('pre').children[0].click();
   id('slider').value=limit;id('slider').dispatchEvent(new win.Event('input'));
   assert(id('reading').textContent.includes(expect),'实验读数 '+key);
@@ -106,13 +163,30 @@ async function runCase(html,width){
   if(width<=1050){id('toc').click();assert(!id('right').clientWidth&&id('left').clientWidth,'侧栏互斥')}
   else{id('focusMode').click();assert(!id('left').clientWidth&&!id('right').clientWidth,'专注');id('focusMode').click()}
   await nav('me');
+  assert(doc.querySelector('.trail a[aria-current="step"]').getAttribute('href')==='#'+key,'星图续学');
   await nav(key);
   assert(id('note')===null&&+id('slider').value===limit&&!id('finish').hidden,'恢复进度');
   await nav(key+'/note');
   assert(id('note').value==='示例 '+key,'笔记串课');
   assert(id('paper').querySelector('mark')?.textContent===quote,'未定位原句');
  }
+ // Exercise a real navigation click before checking the original notes and backup.
+ await nav('books');
+ volumes[3].click();
+ id('atlasView').querySelector('a[href="#L3-01"]').click();await waitFrame(win);
+ assert(id('courseBack').clientWidth>0&&id('courseBack').getAttribute('href')==='#books','卷四返回按钮');
+ id('courseBack').click();await waitFrame(win);
+ assert(win.location.hash==='#books'&&!id('home').hidden&&volumes[3].getAttribute('aria-pressed')==='true','返回原卷');
+ id('query').value='L3-01';id('query').dispatchEvent(new win.Event('input'));
+ id('results').querySelector('.short').click();await waitFrame(win);
+ assert(id('courseBack').getAttribute('href')==='#finder','检索返回按钮');
+ id('courseBack').click();await waitFrame(win);
+ assert(id('query').value==='L3-01'&&!id('home').hidden,'恢复检索');
  await nav('me/notes');assert(doc.querySelectorAll('.myText').length===12,'笔记数量');
+ doc.querySelector('.meRow a[href$="/note"]').click();await waitFrame(win);
+ assert(id('courseBack').getAttribute('href')==='#me/notes','笔记来源');
+ id('courseBack').click();await waitFrame(win);
+ assert(win.location.hash==='#me/notes'&&doc.querySelectorAll('.myText').length===12,'返回笔记');
  await nav('me/backup');
  const data={format:'landau-iv',version:1,lessons:{'L0-01':{note:'回归测试'}},last:'L0-01',goal:4};
  async function feed(content){
@@ -133,9 +207,12 @@ ui('run').onclick=async()=>{
  try{
   const response=await fetch(new URL('index.html',base),{cache:'no-store'});
   assert(response.ok,'读取入口失败');const html=await response.text();
+  const lesson=await fetch(new URL('vol4/L3-01.html',base));
+  assert(lesson.ok,'读取原文卡片样本失败');
+  const source=await lesson.text();
   for(const width of [320,390,768,1280,1440]){
    ui('state').textContent='检查 '+width+' px';
-   try{await checkCards(width);await runCase(html,width);describe(width+' px · 通过卡片明暗主题、首页、十二课、续学、笔记及备份恢复');pass++}
+   try{await checkCards(width);await readerCards(width,source);await runCase(html,width);describe(width+' px · 通过卡片日夜主题、名词与公式键盘及长公式、首页、十二课、返回、续学、笔记及备份恢复');pass++}
    catch(e){describe(width+' px · 未通过：'+e.message)}
   }
   ui('state').textContent=pass+' / 5 通过';

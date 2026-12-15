@@ -57,5 +57,13 @@
   "questionVersion": 1,
   "formulaId": "L0-01/core",
   "anchor": "s-L0-01-01",
-  "objective": "区分刹车距离与位移，并正确计算负数的平方。"
+  "objective": "区分刹车距离与位移，并正确计算负数的平方。",
+  "guide": {
+    "english": "Displacement",
+    "example": "向左走 4 m，向右为正，则位移是 −4 m，路程是 4 m。",
+    "symbols": "s 是制动路程（m），v₀ 是初速度（m/s），a 是减速度大小（m/s²）。",
+    "condition": "直线制动，减速度大小恒定且为正，算到刚好静止。",
+    "pitfall": "若先走 4 m 再原路返回，位移为零，路程仍有 8 m。平方得到的路程不携带方向。",
+    "related": "L0-20"
+  }
 }

@@ -1,6 +1,14 @@
 /* symbols.js · 符号对照表与“点符号弹定义”的唯一数据源 */
 (function () {
   'use strict';
+  // Older lessons and volume indexes load only one of the two reader tools.
+  if(!window.LabTheme && document.currentScript && !document.querySelector('script[data-reader-theme]') &&
+     document.querySelector('.lesson-head,.cover-grid')){
+    var theme=document.createElement('script');
+    theme.dataset.readerTheme='1';
+    theme.src=new URL('paper.js',document.currentScript.src).href;
+    document.head.appendChild(theme);
+  }
 
   var DATA = window.SYMBOLS_DATA || [];
 
@@ -79,9 +87,15 @@
   }
 
   /* ---------- 点符号弹卡片 ---------- */
-  var card = null;
-  function closeCard() {
-    if (card) { card.remove(); card = null; }
+  var card = null, owner = null;
+  function closeCard(restore) {
+    if (!card) return;
+    card.remove(); card=null;
+    if(owner){
+      owner.setAttribute('aria-expanded','false');
+      if(restore && document.contains(owner))owner.focus({preventScroll:true});
+      owner=null;
+    }
   }
   function findEntry(key, vol) {
     var pool = DATA.filter(function (d) { return d.key === key; });
@@ -96,6 +110,8 @@
     card = document.createElement('div');
     card.className = 'sym-card';
     card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', '符号解释');
+    owner=el; owner.setAttribute('aria-expanded','true');
     card.innerHTML = '<button type="button" class="sym-close" aria-label="关闭">×</button>' +
       '<div class="sym-card-glyph">' + entry.disp + '</div>' +
       '<dl>' +
@@ -110,7 +126,10 @@
     var left = window.scrollX + Math.min(r.left, window.innerWidth - 300);
     card.style.top = top + 'px';
     card.style.left = Math.max(12, left) + 'px';
-    card.querySelector('.sym-close').addEventListener('click', closeCard);
+    var closer=card.querySelector('.sym-close');
+    closer.addEventListener('click', function(){closeCard(true)});
+    closer.focus({preventScroll:true});
+    if(card.getBoundingClientRect().bottom>window.innerHeight)card.scrollIntoView({block:'nearest'});
   }
 
   document.addEventListener('click', function (e) {
@@ -122,7 +141,7 @@
     }
     if (card && !e.target.closest('.sym-card')) closeCard();
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCard(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && card) {e.preventDefault();closeCard(true)} });
 
   window.SymbolData = {
     all: DATA,
@@ -150,3 +169,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectVolumeTable);
   else injectVolumeTable();
 })();
+

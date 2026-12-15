@@ -59,5 +59,13 @@
   "questionVersion": 1,
   "formulaId": "L1-01/core",
   "anchor": "s-L1-01-03",
-  "objective": "给定任意正误差，为数列 1/n 找到合适的起点。"
+  "objective": "给定任意正误差，为数列 1/n 找到合适的起点。",
+  "guide": {
+    "english": "Limit of a sequence",
+    "example": "对 1/n，精度取 0.1，第 11 项起每项都在误差带内。",
+    "symbols": "ε 是允许的正误差，N 是整数界，⌊ ⌋ 表示向下取整。这里各量无单位。",
+    "condition": "公式专用于 1/n 趋于 0，且取 n ＞ N 的约定。",
+    "pitfall": "当 ε = 0.1 时，第 10 项恰好压线。严格不等式排除了这一项。",
+    "related": "L1-03"
+  }
 }

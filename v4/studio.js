@@ -2,6 +2,14 @@
 const $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s),on=(id,fn)=>$(id).onclick=fn;
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,active=-1,frame,resizeTimer;
 const sky=$('sky'),ctx=sky.getContext('2d'),plate=document.createElement('canvas');
+if(!ctx)sky.classList.add('skyFallback');
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)cancelAnimationFrame(frame);
+ else if(active===-1)start();
+});
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',event=>{
+ if(event.matches){paused=true;start()}
+});
 function paint(){
  if(!ctx)return;
  const w=plate.width=sky.width=Math.min(2000,Math.round(sky.clientWidth*1.35)),h=plate.height=sky.height=Math.round(w*sky.clientHeight/sky.clientWidth),m=innerWidth<=720;
@@ -29,7 +37,7 @@ function paint(){
  for(let i=0;i<w*h/450;i++){let x=rand()*w,y=rand()*h;if(Math.hypot(x-cx,y-cy)<R*1.06)continue;let z=rand()**8;c.fillStyle='rgba(227,246,255,'+(.15+z*.78)+')';c.beginPath();c.arc(x,y,.38+z*1.18,0,7);c.fill();if(z>.99){c.fillRect(x-5,y,10,.6);c.fillRect(x,y-5,.6,10)}}
 }
 function animate(t){
- if(active!==-1||!ctx)return;
+ if(active!==-1||!ctx||document.hidden)return;
  let p=paused||innerWidth<=720?0:Math.min(1,scrollY/(innerHeight*.55)),w=sky.width,h=sky.height;
  if(scrollY<$('film').offsetHeight){
  const z=1+p*.76+(paused?0:.014*(1+Math.sin(t/3700)));
@@ -39,7 +47,7 @@ function animate(t){
  }
  if(!paused && scrollY < $('film').offsetHeight)frame=requestAnimationFrame(animate)
 }
-function start(){cancelAnimationFrame(frame);if(!ctx){$('motion').hidden=true;return}$('motion').textContent=paused?'开启动效':'暂停动效';animate(performance.now())}
+function start(){document.body.classList.toggle("pauseSpace",paused);cancelAnimationFrame(frame);if(!ctx){$('motion').hidden=true;return}$('motion').textContent=paused?'开启动效':'暂停动效';animate(performance.now())}
 window.addEventListener('scroll',()=>{if(active===-1&&!paused&&scrollY<$('film').offsetHeight)start()},{passive:true});
 on('motion',()=>{paused=!paused;start()});
 const {mint,gold,path}=LandauExperiments;
@@ -50,10 +58,45 @@ function wave(){
  $('why').textContent=(v===180?'正好相消。一个波的波峰遇到另一个波的波谷。':v%360===0?'同相叠加，合成振幅达到单列波的两倍。':'试试 180°，看看合成波有什么变化。')+'　合成振幅 = 2A |cos(Δφ / 2)|，A 为单列波的振幅。'
 }
 $('phase').oninput=wave;all('[data-p]').forEach(b=>b.onclick=()=>{$('phase').value=b.dataset.p;wave()});wave();
-const courses=globalThis.LandauCourses;
+// The home page keeps its three featured samples. Reading order follows book / lesson.
+const featured=globalThis.LandauCourses;
+const courses=[...featured].sort((a,b)=>a.key.localeCompare(b.key));
 const books=['从数轴到波','从极限到方程','从约束到相空间','从复平面到特殊函数','从光速到四维时空','从场到电磁波','从等效原理到弯曲时空','从作用量到场方程'];
 $('volumes').innerHTML=books.map((b,i)=>'<a href="'+(i?'vol'+(i+1):'sample')+'/index.html"><em>0'+(i+1)+'</em>　'+b+'　↗</a>').join('');
-function graph(i,n){return LandauExperiments.render(courses[i].model,n)}
+const places=['月面波纹','环行星','双星轨道','相位星轨','光锥','极光','引力透镜','连续场'];
+function sceneImage(i){
+ return '<img class="orbitImage" loading="lazy" decoding="async" alt="" src="v4/scenes/'+(i+1)+'.svg">';
+}
+function mountAtlas(){
+ if($('finder').hidden)return;
+ const host=$('atlas');
+ host.innerHTML='<div class="atlasView" id="atlasView"></div><div class="atlasKeys" role="group" aria-label="选择卷册">'+books.map((name,i)=>'<button type="button" aria-controls="atlasView"><span>0'+(i+1)+'</span>'+name+'</button>').join('')+'</div>';
+ const keys=Array.from(host.querySelectorAll('button'));
+ let shown=-1;
+ function choose(i){
+  if(i===shown)return;
+  shown=i;
+  const entry=courses.find(c=>Number(c.key[1])===i);
+  const dir=i?'vol'+(i+1):'sample';
+  keys.forEach((key,j)=>key.setAttribute('aria-pressed',String(i===j)));
+  $('atlasView').innerHTML=sceneImage(i)+'<small>第 '+(i+1)+' 卷　/　'+places[i]+' · 示意</small><h3>'+books[i]+'</h3><div>'+
+   (entry?'<a href="#'+entry.key+'">体验短课 ↗</a>':'')+'<a href="'+dir+'/index.html">打开卷目录 ↗</a><a href="#finder" id="filterBook">检索本卷 ↓</a></div>';
+  $('filterBook').onclick=()=>{
+   $('volume').value=String(i);$('query').value='';$('only').setAttribute('aria-pressed','false');
+   $('volume').dispatchEvent(new Event('change'));$('query').focus({preventScroll:true});
+  };
+ }
+ keys.forEach((key,i)=>{
+  key.onclick=key.onfocus=()=>choose(i);
+  key.onkeydown=e=>{
+   const j={ArrowUp:i+7,ArrowLeft:i+7,ArrowDown:i+1,ArrowRight:i+1,Home:0,End:7}[e.key];
+   if(j!=null){e.preventDefault();keys[j%8].focus()}
+  };
+ });
+ $('volume').addEventListener('change',()=>{if($('volume').value!=='')choose(+$('volume').value)});
+ choose(0);host.hidden=false;
+}
+function graph(course,n){return LandauExperiments.render(course.model,n)}
 const learning=LandauLearning.create(courses);
 const get=id=>learning.get(id);
 function reportSave(){
@@ -64,7 +107,7 @@ function reportSave(){
 }
 let expanded=false;
 function cards(){
- $('cards').innerHTML=courses.slice(0,expanded?courses.length:3).map((c,i)=>'<a class="card" href="#'+c.key+'"><small>'+c.book+'　/　'+c.key+'</small><svg viewBox="0 0 600 250" aria-hidden="true">'+graph(i,c.init)[0]+'</svg><h3>'+c.title+'</h3><p>'+c.q+'</p><span>'+(get(c.key)?.post===c.right?'已通过 · 回顾':get(c.key)?'继续学习':'进入课程')+'　→</span></a>').join('');
+ $('cards').innerHTML=featured.slice(0,expanded?featured.length:3).map(c=>'<a class="card" href="#'+c.key+'"><small>'+c.book+'　/　'+c.key+'</small><svg viewBox="0 0 600 250" aria-hidden="true">'+graph(c,c.init)[0]+'</svg><h3>'+c.title+'</h3><p>'+c.q+'</p><span>'+(get(c.key)?.post===c.right?'已通过 · 回顾':get(c.key)?'继续学习':'进入课程')+'　→</span></a>').join('');
  const more=$('moreLessons');
  if(more){
   more.hidden=courses.length<=3;
@@ -137,8 +180,22 @@ function noteEditor(){
 }
 function side(name){
  tool=name;
- $('right').innerHTML='<div class="line">'+['解释','推导','笔记'].map(t=>'<button data-tab="'+t+'" class="'+(t===name?'active':'')+'">'+t+'</button>').join('')+'</div>'+
- (name==='解释'?'<small>本节概念</small><h3>'+c.term+'</h3><p>'+c.def+'</p><small>关键公式</small><p>'+c.eq+'</p><button id="favorite"></button>':name==='推导'?'<h3>'+c.title+'</h3>'+c.steps.map((t,i)=>'<p>0'+(i+1)+'　'+t+'</p>').join(''):'<label for="note">我的笔记 · '+c.key+'</label><textarea id="note" placeholder="记下你的推导或疑问…"></textarea>')+'<small id="saved"></small><button id="close">收起工具栏 →</button>';
+ const scene=places[Number(c.key[1])];
+ const tabs=['解释','推导','笔记'].map(t=>'<button data-tab="'+t+'" aria-pressed="'+(t===name)+'" class="'+(t===name?'active':'')+'">'+t+'</button>').join('');
+ // Keep the classroom usable when a previous cached course bundle loads.
+ const g=c.guide||null;
+ const related=g&&window.landauIndex?.find(row=>row[0]===g.related);
+ const linked=related?'<a class="readMore" href="'+related[4]+'">延伸 · '+related[2]+' ↗</a>':'';
+ const basic='<h3>'+c.term+'</h3><p>'+c.def+'</p><p>'+c.eq+'</p><button id="favorite"></button>';
+ const content=name==='解释'?!g?basic:
+  '<section class="insight"><small>本节概念　/　'+c.key+'</small><h3>'+c.term+'</h3><span lang="en">'+g.english+'</span><p>'+c.def+'</p><details><summary>看个例子</summary><p>'+g.example+'</p></details><a class="readMore" href="'+c.url+'/'+c.key+'.html#'+c.anchor+'">对照原文 ↗</a></section>'+
+  '<section class="insight equation"><small>关键公式</small><p>'+c.eq+'</p><details><summary>符号和单位</summary><p>'+g.symbols+'</p></details><details><summary>适用条件</summary><p>'+g.condition+'</p></details><details><summary>容易混淆的地方</summary><p>'+g.pitfall+'</p></details><button id="favorite"></button><button id="seeSteps">查看三步推导 →</button>'+linked+'</section>':
+  name==='推导'?'<h3>'+c.title+'</h3>'+c.steps.map((t,i)=>'<section class="insight"><small>0'+(i+1)+'　'+c.stepsTitle[i]+'</small><p>'+t+'</p></section>').join(''):
+   '<label for="note">我的笔记 · '+c.key+'</label><textarea id="note" placeholder="记下你的推导或疑问…"></textarea>';
+ $('right').innerHTML='<div class="line toolTabs" role="group" aria-label="课堂工具">'+tabs+'</div>'+
+  '<div class="volumeSign"><i aria-hidden="true"></i>'+c.book+'　/　'+scene+'</div>'+content+
+  '<small id="saved"></small><button id="close">收起工具栏 →</button>';
+ if($('seeSteps'))on('seeSteps',()=>{side('推导');$('right').scrollTop=0;$('right').querySelector('.active').focus({preventScroll:true})});
  if($('favorite')){
   const favorite=$('favorite');
   function drawStar(){
@@ -150,11 +207,18 @@ function side(name){
   drawStar()
  }
  if($('note'))noteEditor()
- all('[data-tab]').forEach(b=>b.onclick=()=>side(b.dataset.tab));on('close',()=>{panel('R',true);$('tools').focus()});save()
+ all('[data-tab]').forEach(b=>b.onclick=()=>{
+  side(b.dataset.tab);
+  $('right').querySelector('.active').focus({preventScroll:true});
+ });on('close',()=>{panel('R',true);$('tools').focus()});save()
 }
-function showTool(name){panel('R',false);if(compact.matches)panel('L',true);side(name);$('right').scrollTop=0}
+function showTool(name){
+ panel('R',false);if(compact.matches)panel('L',true);
+ side(name);$('right').scrollTop=0;
+ if(compact.matches)$('right').querySelector('.active').focus({preventScroll:true});
+}
 function chart(){
- const [svg,read]=graph(active,s.n);
+ const [svg,read]=graph(c,s.n);
  $('plot').innerHTML=svg;$('plot').setAttribute('aria-label',read);$('reading').textContent=read;
  $('number').textContent=(s.n/c.scale)+c.unit;$('slider').value=s.n;save()
 }
@@ -180,12 +244,15 @@ function lesson(i){
  learning.visit(c.key);cards();document.title=c.title+' · LANDAU IV';
  const steps=['先做预测','动手验证','逐步推导','独立练习'];
  $('crumb').textContent=c.book+'　/　'+c.title;
- $('left').innerHTML='<small>互动短课　 /　'+String(courses.length).padStart(2,'0')+'</small>'+courses.map((d,j)=>'<a class="'+(i===j?'active':'')+'" href="#'+d.key+'">'+String(j+1).padStart(2,'0')+'　'+d.title+'</a>').join('')+'<small>本课步骤</small>'+steps.map((v,j)=>'<button data-step="'+j+'">0'+(j+1)+'　'+v+'</button>').join('')+'<a href="#books">原版八卷目录 ↗</a>';
- $('paper').innerHTML='<div><div class="eyebrow">'+c.book+'　/　'+c.key+'　·　互动短课</div><h2>'+c.q+'</h2><p data-readable>'+c.intro+'</p><details class="objective"><summary>学习目标与前置知识</summary><p>'+c.objective+'</p><p>建议先掌握：'+c.skill+'</p>'+c.requires.map(key=>'<a href="'+(key.startsWith('L0-')?'sample':'vol'+(+key[1]+1))+'/'+key+'.html">'+key+' ↗</a>　').join('')+'<a href="'+c.url+'/'+c.key+'.html#'+c.anchor+'">对照原文段落 ↗</a></details><div class="line"><button id="term">'+c.term+'　＋</button><a href="'+c.url+'/'+c.key+'.html">阅读原版全文 ↗</a></div>'+
+ $('left').innerHTML='<small>互动短课　 /　'+String(courses.length).padStart(2,'0')+'</small>'+courses.map((d,j)=>'<a '+(i===j?'class="active" aria-current="page" ':'')+'href="#'+d.key+'"><span>'+d.key+'</span>'+d.title+'</a>').join('')+'<small>本课步骤</small>'+steps.map((v,j)=>'<button data-step="'+j+'">0'+(j+1)+'　'+v+'</button>').join('')+'<a href="#books">原版八卷目录 ↗</a>';
+ $('desk').classList.remove('focusReading');
+ const volumeIndex=Number(c.key[1]);
+ const cues={rotate:"青色弧线标出转过的角度。比较 0° 和 360°，坐标相同时，轨迹有什么不同？",delay:"上方刻度表示光到达各位置所需的时间。"};
+ $('paper').innerHTML='<div><div class="coursePlate" aria-hidden="true">'+sceneImage(volumeIndex)+'<small>'+places[volumeIndex]+'　/　概念影像</small></div><div class="eyebrow">'+c.book+'　/　'+c.key+'　·　互动短课</div><h2>'+c.q+'</h2><p data-readable>'+c.intro+'</p><details class="objective"><summary>学习目标与前置知识</summary><p>'+c.objective+'</p><p>建议先掌握：'+c.skill+'</p>'+c.requires.map(key=>'<a href="'+(key.startsWith('L0-')?'sample':'vol'+(+key[1]+1))+'/'+key+'.html">'+key+' ↗</a>　').join('')+'<a href="'+c.url+'/'+c.key+'.html#'+c.anchor+'">对照原文段落 ↗</a></details><div class="line"><button id="term" aria-controls="right">'+c.term+'　＋</button><a href="'+c.url+'/'+c.key+'.html">阅读原版全文 ↗</a></div>'+
  '<h3 id="s0">01　先做预测</h3><p data-readable>'+c.ask+'</p><div id="pre" class="choices"></div><p role="status" class="reply" id="preMsg"></p>'+
- '<h3 id="s1">02　动手验证</h3><p data-readable>'+c.task+'</p><div class="lab"><div class="line"><label for="slider">'+c.label+'　<b id="number"></b></label><button id="reset">恢复初值</button></div><svg id="plot" role="img" class="graph" viewBox="0 0 600 250"></svg><input id="slider" type="range" min="'+c.min+'" max="'+c.max+'"><b id="reading" aria-live="polite"></b></div>'+
- '<h3 id="s2">03　逐步推导</h3><div class="eq">'+c.eq+'</div>'+c.steps.map((v,j)=>'<details '+(j===0?'open':'')+'><summary>第 '+(j+1)+' 步　'+c.stepsTitle[j]+'</summary><p data-readable>'+v+'</p></details>').join('')+'<button id="derive">对照全部推导</button> <button id="notes">写笔记</button>'+
- '<h3 id="s3">04　独立练习</h3><p data-readable>'+c.quiz+'</p><div id="post" class="choices"></div><p role="status" class="reply" id="postMsg"></p><div id="finish" hidden><h3>本节练习已通过</h3><p>'+c.summary+'</p><a href="#'+(courses[i+1]?.key||'lessons')+'">'+(i+1<courses.length?'下一课 · '+courses[i+1].title:'回到课程总览')+' →</a></div></div>';
+ '<h3 id="s1">02　动手验证</h3><p data-readable>'+c.task+'</p><div class="lab"><div class="line"><label for="slider">'+c.label+'　<b id="number"></b></label><button id="reset">恢复初值</button></div><svg id="plot" role="img" class="graph" viewBox="0 0 600 250"></svg><input id="slider" aria-describedby="reading" type="range" min="'+c.min+'" max="'+c.max+'"><b id="reading" aria-live="polite"></b>'+(cues[c.model]?'<p class="cue">'+cues[c.model]+'</p>':'')+'</div>'+
+ '<h3 id="s2">03　逐步推导</h3><div class="eq">'+c.eq+'</div>'+c.steps.map((v,j)=>'<details '+(j===0?'open':'')+'><summary>第 '+(j+1)+' 步　'+c.stepsTitle[j]+'</summary><p data-readable>'+v+'</p></details>').join('')+'<button id="derive" aria-controls="right">对照全部推导</button> <button id="notes">写笔记</button>'+
+ '<h3 id="s3">04　独立练习</h3><p data-readable>'+c.quiz+'</p><div id="post" class="choices"></div><p role="status" class="reply" id="postMsg"></p><div id="finish" hidden><h3>本节练习已通过</h3><p>'+c.summary+'</p><div class="continueLinks">'+(i?'<a href="#'+courses[i-1].key+'">← 上节短课 · '+courses[i-1].title+'</a>':'')+'<a href="#'+(courses[i+1]?.key||'me')+'">'+(i+1<courses.length?'下节短课 · '+courses[i+1].title:'回到学习星图')+' →</a></div></div></div>';
  panel('L',compact.matches);panel('R',compact.matches);side('解释');choices('pre');choices('post');chart();
  on('term',()=>showTool('解释'));on('notes',()=>showTool('笔记'));on('derive',()=>showTool('推导'));on('reset',()=>{s.n=c.init;chart()});
  $('slider').oninput=e=>{s.n=+e.target.value;chart()};
@@ -194,12 +261,88 @@ function lesson(i){
  function jump(j){paper.scrollTop=j?$('s'+j).getBoundingClientRect().top-paper.getBoundingClientRect().top+paper.scrollTop-22:0;if(compact.matches){panel('L',true);$('s'+j).tabIndex=-1;$('s'+j).focus({preventScroll:true})}}
  all('[data-step]').forEach((b,j)=>b.onclick=()=>jump(j));paper.onscroll=null;paper.scrollTop=s.scroll||0;highlight();
  paper.onscroll=()=>{if(active<0)return;s.scroll=Math.max(0,paper.scrollTop);s.step=steps.reduce((k,_,j)=>$('s'+j).getBoundingClientRect().top<paper.getBoundingClientRect().top+90?j:k,0);if(paper.scrollTop+paper.clientHeight>=paper.scrollHeight-2)s.step=3;highlight();clearTimeout(scrollTimer);scrollTimer=setTimeout(save,180)};
- $('focusMode').textContent='专注';$('left').scrollTop=0;$('right').scrollTop=0
+ $('focusMode').textContent='专注';$('focusMode').setAttribute('aria-pressed','false');$('left').scrollTop=0;$('right').scrollTop=0;
+ const current=$('left').querySelector('[aria-current]');
+ if(current)$('left').scrollTop=Math.max(0,current.getBoundingClientRect().top-$('left').getBoundingClientRect().top-100)
 }
 on('toc',()=>{$('desk').classList.toggle('hideL');if(compact.matches)panel('R',true)});
 on('tools',()=>{$('desk').classList.toggle('hideR');if(compact.matches)panel('L',true)});
-on('focusMode',()=>{const hide=$('focusMode').textContent==='专注';panel('L',hide);panel('R',hide);$('focusMode').textContent=hide?'恢复':'专注'});
+on('focusMode',()=>{
+ const hide=$('focusMode').textContent==='专注';
+ const paper=$('paper'),top=paper.scrollTop;
+ const before=$('s0').getBoundingClientRect().top;
+ $('desk').classList.toggle('focusReading',hide);
+ panel('L',hide||compact.matches);panel('R',hide||compact.matches);
+ $('focusMode').textContent=hide?'恢复':'专注';
+ $('focusMode').setAttribute('aria-pressed',String(hide));
+ if(top>0)paper.scrollTop=Math.max(0,top+$('s0').getBoundingClientRect().top-before);
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active>=0){panel('R',true);if(compact.matches)panel('L',true);$('tools').focus()}});
+// Keep the entry point through side-panel course changes. Never leave the site
+// on a direct course link, even when session storage is disabled.
+const backLabels={home:'首页',lessons:'课程',books:'选卷',finder:'检索',volumes:'卷目录',waves:'实验室',me:'我的学习'};
+let source=null,pendingSource=null,restoreSource=null;
+const validSource=x=>x&&typeof x.hash==='string'&&/^#(?:home|lessons|books|finder|volumes|waves|me(?:\/(?:recent|notes|review|formulas|backup))?)$/.test(x.hash);
+function entryFor(a){
+ const section=a.closest('#me')?location.hash:a.closest('#results')?'#finder':a.closest('#volumes')?'#volumes':
+  a.closest('#books')?'#books':a.closest('#lessons')?'#lessons':a.closest('#waves')?'#waves':'#home';
+ return {hash:section,y:window.scrollY,expanded,q:$('query').value,volume:$('volume').value,
+  only:$('only').getAttribute('aria-pressed')==='true',limit:$('results').children.length,
+  scene:Array.from($('atlas').querySelectorAll('button')).findIndex(b=>b.getAttribute('aria-pressed')==='true')};
+}
+function setCourseBack(){
+ const link=$('courseBack');
+ const old=window.history?.state?.landauSource;
+ source=pendingSource||(validSource(old)?old:source)||{hash:'#lessons'};
+ pendingSource=null;
+ if(!validSource(source))source={hash:'#lessons'};
+ link.href=source.hash;
+ link.textContent='← 返回'+backLabels[source.hash.slice(1).split('/')[0]];
+ try{history.replaceState({...history.state,landauSource:source},'')}catch{}
+ link.onclick=()=>{restoreSource=source};
+}
+function restoreList(s){
+ if(!validSource(s)||s.hash!==location.hash)return;
+ if(typeof s.expanded==='boolean'&&expanded!==s.expanded){expanded=s.expanded;cards()}
+ if(s.hash==='#books'||s.hash==='#finder'||s.hash==='#volumes'){
+  $('query').value=s.q||'';$('volume').value=s.volume||'';
+  $('only').setAttribute('aria-pressed',String(!!s.only));
+  $('volume').dispatchEvent(new Event('change'));
+  for(let i=8;i<Math.min(178,s.limit)&&!$('more').hidden;i+=12)$('more').click();
+  $('atlas').querySelectorAll('button')[s.scene]?.click();
+ }
+ if(Number.isFinite(s.y)){
+  const hash=s.hash;
+  requestAnimationFrame(()=>{if(location.hash===hash)window.scrollTo(0,s.y)});
+ }
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest?.('a[href]');
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank'||a.id==='courseBack')return;
+ const dest=a.getAttribute('href');
+ if(/^#L[0-7]-\d{2}/.test(dest)){
+  pendingSource=active>=0?source:entryFor(a);
+  return;
+ }
+ if(!/^(?:vol[2-8]|sample)\/(?:L[0-7]-\d{2}|index)\.html|^(?:search|symbols|spec)\.html/.test(dest))return;
+ const target=new URL(dest,document.baseURI);
+ const state=active>=0?{hash:location.hash,source}:entryFor(a);
+ state.path=target.pathname;
+ try{sessionStorage.setItem('landau.iv.reader.entry',JSON.stringify(state))}catch{}
+},true);
+function takeReaderReturn(){
+ if(window.self!==window.top)return;
+ try{
+  const key='landau.iv.reader.return',s=JSON.parse(sessionStorage.getItem(key));
+  sessionStorage.removeItem(key);
+  if(s&&s.hash===location.hash){
+   if(validSource(s.source))pendingSource=s.source;
+   else if(validSource(s))restoreSource=s;
+  }
+ }catch{}
+}
+takeReaderReturn();
+
 function route(){
  flushScroll();
  const [key,part]=(location.hash.slice(1)||'home').split('/');
@@ -211,7 +354,7 @@ function route(){
   LandauCenter.render({courses,learning,route:part,reportSave:()=>{reportSave();cards()}});
   window.scrollTo(0,0);
  }else if(active>=0){
-  window.scrollTo(0,0);lesson(active);
+  setCourseBack();window.scrollTo(0,0);lesson(active);
   if(part==='note'||part==='formula'){
    const step=part==='formula'?2:get(c.key)?.noteStep??s.step;
    const paper=$('paper');
@@ -223,7 +366,12 @@ function route(){
    }
   }
  }
- else{document.title='LANDAU IV · 数理炼气篇';cards();if(!plate.dataset.ready){paint();plate.dataset.ready='1'}start();if(['home','books','waves','lessons'].includes(key))$(key).scrollIntoView()}
+ else{document.title='LANDAU IV · 数理炼气篇';cards();if(!plate.dataset.ready){paint();plate.dataset.ready='1'}start();if(['home','books','waves','lessons','finder','volumes'].includes(key))$(key).scrollIntoView()}
+ if(active<0){
+  const previous=restoreSource||source;
+  source=null;restoreSource=null;pendingSource=null;
+  if(previous)restoreList(previous);
+ }
 }
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(active===-1){paint();start()}else delete plate.dataset.ready},200)});
 compact.addEventListener('change',()=>{panel('L',compact.matches);panel('R',compact.matches)});
@@ -273,6 +421,7 @@ function mountCatalog(rows){
  on('more',()=>{const prev=limit;limit+=12;render(false);list.children[prev]?.querySelector('a').focus({preventScroll:true})});
  render();$('finder').hidden=false;
 }
+mountCatalog(window.landauIndex);
+mountAtlas();
 route();
 reportSave();
-mountCatalog(window.landauIndex);

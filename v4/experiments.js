@@ -18,7 +18,9 @@ function render(model,n){
  }
  if(model==='delay'){
   const x=60+n*.4;
-  return [line(60,125,540,125,axis)+line(60,125,x,125,mint)+dot(60,125,mint)+dot(x,125,gold)+txt(60,86,'发射')+txt(x,174,'接收')+txt(300,223,'每 300 m 约需 1 μs'),
+  const ticks=[0,1,2,3,4].map(i=>line(60+i*120,113,60+i*120,137,axis)+txt(60+i*120,40,i+' μs')).join('');
+  const pulse=n?'<path d="M'+(x-10)+' 100q20 25 0 50" fill="none" stroke="'+gold+'" stroke-width="2"/>':'';
+  return [ticks+pulse+line(60,125,540,125,axis)+line(60,125,x,125,mint)+dot(60,125,mint)+dot(x,125,gold)+txt(60,86,'发射')+txt(x,174,'接收')+txt(300,223,'每 300 m 约需 1 μs'),
    '单程约 '+(n/300).toFixed(3)+' μs'];
  }
  if(model==='sphere'){
@@ -28,7 +30,8 @@ function render(model,n){
  }
  if(model==='gravity'){
   const y=r=>198-168/(r*r);
-  return [line(60,198,550,198,axis)+line(60,198,60,14,axis)+'<g transform="translate(60 0)">'+path(x=>y(1+x/52),mint,3,468)+'</g>'+dot(60+52*(n-1),y(n),gold)+txt(28,35,'1')+txt(60,230,'R')+txt(528,230,'10R')+txt(320,40,'g / g₀'),
+  const planet='<g transform="translate(482 53)"><circle r="29" fill="#336783"/><circle cx="7" cy="4" r="25" fill="#142b49"/><path d="M-26 -13Q-20 -27 2 -29" fill="none" stroke="#a9e2fc" stroke-width="2"/></g>';
+  return [planet+line(60,198,550,198,axis)+line(60,198,60,14,axis)+'<g transform="translate(60 0)">'+path(x=>y(1+x/52),mint,3,468)+'</g>'+dot(60+52*(n-1),y(n),gold)+txt(28,35,'1')+txt(60,230,'R')+txt(528,230,'10R')+txt(320,40,'g / g₀'),
    '加速度大小 '+(1/(n*n)).toFixed(4)+' g₀'];
  }
  if(model==='string'){
@@ -63,9 +66,14 @@ function render(model,n){
   const rad=n*Math.PI/180,a=Math.cos(rad),b=Math.sin(rad);
   const fmt=x=>Math.abs(x)<.0005?'0':String(+x.toFixed(3));
   const X=300+96*a,Y=125-96*b;
+  // A full revolution needs a circle: SVG arcs with coincident ends are empty.
+  const orbit='stroke="'+mint+'" stroke-width="3" fill="none"';
+  const phase=n===0?'':n===360?'<circle data-phase="360" cx="300" cy="125" r="96" '+orbit+'/>':
+   '<path data-phase="'+n+'" d="M396 125 A96 96 0 '+(n>180?1:0)+' 0 '+X+' '+Y+'" '+orbit+'/>';
   const svg=line(138,125,462,125,'#8092a2')+line(300,10,300,240,'#8092a2')+
     '<circle cx="300" cy="125" r="96" stroke="#85aab6" fill="none" stroke-dasharray="4 4"/>'+
-    line(300,125,396,125,gold)+line(300,125,X,Y,mint)+dot(396,125,gold)+dot(X,Y,mint)+
+    phase+'<circle cx="'+X+'" cy="'+Y+'" r="14" fill="'+mint+'" opacity=".2"/>'+
+    txt(70,55,n+'°')+line(300,125,396,125,gold)+line(300,125,X,Y,mint)+dot(396,125,gold)+dot(X,Y,mint)+
     txt(417,119,1)+txt(180,119,'−1')+txt(317,23,'i')+txt(320,239,'−i')+txt(500,132,'实轴')+txt(253,25,'虚轴');
   return [svg,'坐标 ('+fmt(a)+', '+fmt(b)+')　·　模 1（坐标保留至三位小数）'];
  }

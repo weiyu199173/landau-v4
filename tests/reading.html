@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>分卷开场与原文对照回归</title>
+<pre id="result">RUN</pre><script>
+const result=document.getElementById('result');
+function assert(ok,msg){if(!ok)throw Error(msg)}
+async function openPage(url,width){
+ const frame=document.createElement('iframe');
+ frame.width=width;frame.height=800;
+ const ready=new Promise(done=>frame.onload=done);
+ if(url.startsWith('index.html')){
+  const html=await (await fetch('../index.html')).text();
+  const init='<script>const factory=LandauLearning.create;LandauLearning.create=c=>factory(c,()=>({getItem:()=>null,setItem:()=>{}}));<\/script>';
+  frame.srcdoc=html.replace('<title>', '<base href="'+new URL('../',location.href)+'"><title>').replace('<script src="v4/studio.js',init+'<script src="v4/studio.js');
+ }else frame.src='../'+url;
+ document.body.append(frame);await ready;
+ if(frame.srcdoc){
+  frame.contentWindow.location.hash='L0-01';
+  await new Promise(done=>frame.contentWindow.addEventListener('hashchange',done,{once:true}));
+ }
+ return frame;
+}
+(async()=>{
+ for(const width of [375,1280]){
+  for(let i=1;i<=8;i++){
+   const frame=await openPage((i===1?'sample':'vol'+i)+'/index.html',width);
+   const d=frame.contentDocument,h=d.querySelector('.premiere');
+   assert(h&&h.clientHeight>600&&h.querySelector('h1'),'开场 '+i);
+   assert(h.querySelector('a').hash==='#L'+(i-1)+'-01','短课 '+i);
+   assert(h.scrollWidth<=width+1,'开场宽度 '+i);
+   frame.remove();
+  }
+  result.textContent+=' 8卷 '+width;
+ }
+ for(const width of [360,768,1024,1440]){
+  const frame=await openPage('index.html#L0-01',width),d=frame.contentDocument;
+  const get=s=>d.querySelector(s);
+  const view=k=>get('[data-read='+k+']').click();
+  assert(get('.eq .katex .mfrac')&&get('.equation .katex'),'公式');
+  assert(get('.readingModes').scrollWidth<=width,'工具栏 '+width);
+  const input=get('#slider');input.value=8;
+  view('pair');
+  const book=get('#original iframe');
+  await new Promise(done=>book.addEventListener('load',done,{once:true}));
+  const doc=book.contentDocument;
+  assert(doc.getElementById('s-L0-01-01')&&doc.documentElement.dataset.embedded,'原文');
+  assert(get('#paper').clientHeight>0&&book.clientHeight>0,'分屏');
+  assert(get('#paper').scrollWidth<=get('#paper').clientWidth+2,'导学溢出 '+width);
+  assert(Math.abs(book.getBoundingClientRect()[width<801?'top':'left']-get('#paper').getBoundingClientRect()[width<801?'bottom':'right'])<6,'布局');
+  view('text');assert(!get('#paper').clientHeight,'原文模式');
+  view('guide');view('pair');
+  assert(book.contentDocument===doc&&input===get('#slider')&&input.value==='8','切换保留');
+  result.textContent+=' 对照 '+width;
+  frame.remove();
+ }
+ result.textContent+=' PASS';
+})().catch(e=>result.textContent+=' FAIL '+e.message);
+</script>

@@ -5,6 +5,41 @@ const mint='#81e8cf',gold='#ffbf77';
 function path(fn,color,width=3,max=600){let pts='';for(let x=0;x<=max;x+=2)pts+=x+','+fn(x).toFixed(2)+' ';return '<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" points="'+pts+'"/>'}
 const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+c+'"/>',txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" font-size="21" fill="#d5ebef" text-anchor="middle">'+s+'</text>',line=(x,y,u,v,c)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="3"/>';
 function render(model,n){
+ const rad=n*Math.PI/180,axis='#708694';
+ if(model==='pendulum'){
+  const x=Math.sin(rad),y=Math.cos(rad);
+  return ['<path d="M100 26a200 200 0 0 0 400 0" fill="none" stroke="'+axis+'"/>'+line(300,26,300,226,axis)+line(300,26,300+x*200,26+y*200,mint)+dot(300,26,gold)+dot(300+x*200,26+y*200,gold)+txt(470,222,'ℓ = 1 m'),
+   'x = '+x.toFixed(3)+' m　·　y = '+y.toFixed(3)+' m'];
+ }
+ if(model==='conjugate'){
+  const x=300+100*Math.cos(rad),y=100*Math.sin(rad),fmt=k=>Number(k.toFixed(3));
+  return [line(98,125,502,125,axis)+line(300,10,300,240,axis)+line(300,125,x,125-y,gold)+line(300,125,x,125+y,mint)+dot(x,125-y,gold)+dot(x,125+y,mint)+txt(105,50,'增量')+txt(105,210,'共轭'),
+   '差商（实部, 虚部）= ('+fmt(Math.cos(2*rad))+', '+fmt(-Math.sin(2*rad))+')'];
+ }
+ if(model==='delay'){
+  const x=60+n*.4;
+  return [line(60,125,540,125,axis)+line(60,125,x,125,mint)+dot(60,125,mint)+dot(x,125,gold)+txt(60,86,'发射')+txt(x,174,'接收')+txt(300,223,'每 300 m 约需 1 μs'),
+   '单程约 '+(n/300).toFixed(3)+' μs'];
+ }
+ if(model==='sphere'){
+  const x=300+100*Math.cos(rad),y=125-100*Math.sin(rad);
+  return ['<circle cx="300" cy="125" r="100" fill="none" stroke="'+axis+'"/><path d="M400 125 A100 100 0 0 0 '+x+' '+y+'" fill="none" stroke="'+gold+'" stroke-width="6"/>'+line(300,125,400,125,mint)+line(300,125,x,y,mint)+dot(300,125,gold)+txt(300,160,'北极')+txt(476,130,'赤道'),
+   '内角和 '+(180+n)+'°　·　角盈 '+n+'°'];
+ }
+ if(model==='gravity'){
+  const y=r=>198-168/(r*r);
+  return [line(60,198,550,198,axis)+line(60,198,60,14,axis)+'<g transform="translate(60 0)">'+path(x=>y(1+x/52),mint,3,468)+'</g>'+dot(60+52*(n-1),y(n),gold)+txt(28,35,'1')+txt(60,230,'R')+txt(528,230,'10R')+txt(320,40,'g / g₀'),
+   '加速度大小 '+(1/(n*n)).toFixed(4)+' g₀'];
+ }
+ if(model==='string'){
+  const y=x=>190-148*Math.sin(Math.PI*x/500),w=500/n;
+  let svg=line(50,190,550,190,axis)+'<g transform="translate(50 0)">'+path(y,mint,3,500);
+  for(let i=0;i<n;i++){
+   const x=w*(i+.5);
+   svg+=line(i*w,y(x),(i+1)*w,y(x),gold)+dot(x,y(x),gold);
+  }
+  return [svg+'</g>'+txt(300,230,'弦长 1 m　·　总质量 1 kg'),'每段质量 '+(1/n).toFixed(4)+' kg'];
+ }
  if(model==='shift'){
   const a=n/10,axes=line(30,204,575,204,'#8092a2')+line(300,12,300,220,'#8092a2');
   const curve=(d,color)=>path(x=>204-30*((x-300)/60-d)**2,color,4);

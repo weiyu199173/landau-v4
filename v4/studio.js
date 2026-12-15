@@ -76,6 +76,55 @@ function save(){
 function flushScroll(){if(scrollTimer)save()}
 window.addEventListener('pagehide',flushScroll);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushScroll()});
+// Keep note anchors independent from transient hints and live chart readouts.
+function sentences(){
+ const rows=[];
+ let step=0;
+ for(const node of $('paper').querySelectorAll('h3, [data-readable]')){
+  if(node.tagName==='H3'){if(/^s[0-3]$/.test(node.id))step=Number(node.id[1]);continue}
+  for(const match of node.textContent.matchAll(/[^。！？]+[。！？]?/gu)){
+   rows.push({node,step,quote:match[0],start:match.index});
+  }
+ }
+ return rows
+}
+function resolveNote(rows,anchor){
+ if(!anchor)return -1;
+ if(rows[anchor.index]?.quote===anchor.quote)return anchor.index;
+ const matches=rows.map((r,i)=>r.quote===anchor.quote?i:-1).filter(i=>i>=0);
+ return matches.length===1?matches[0]:-1
+}
+function showAnchor(){
+ for(const old of $('paper').querySelectorAll('[data-readable] mark'))old.replaceWith(old.textContent);
+ const rows=sentences(),r=rows[resolveNote(rows,s.noteAnchor)];
+ if(!r)return;
+ const section=r.node.closest('details');
+ if(section)section.open=true;
+ const before=r.node.textContent.slice(0,r.start),after=r.node.textContent.slice(r.start+r.quote.length);
+ const mark=document.createElement('mark');mark.textContent=r.quote;
+ r.node.replaceChildren(before,mark,after);
+ const paper=$('paper');
+ paper.scrollTop+=mark.getBoundingClientRect().top-paper.getBoundingClientRect().top-80;
+}
+function noteEditor(){
+ const rows=sentences(),index=resolveNote(rows,s.noteAnchor);
+ const select=document.createElement('select');
+ select.id='noteAnchor';select.setAttribute('aria-label','笔记关联原句');
+ select.add(new Option(s.noteAnchor&&index<0?'原句已变化，按步骤定位':'跟随当前学习步骤',''));
+ rows.forEach((r,i)=>select.add(new Option((i+1)+' · '+r.quote,i)));
+ if(index>=0)select.value=String(index);
+ const label=document.createElement('label');label.htmlFor='noteAnchor';label.textContent='关联原句';
+ const note=$('note');
+ note.after(label,select);
+ note.value=s.note||'';
+ function record(){
+  const row=select.value===''?null:rows[Number(select.value)];
+  s.note=note.value;s.noteStep=row?.step??s.step;
+  s.noteAnchor=row&&s.note.trim()?{index:Number(select.value),quote:row.quote}:null;
+  s.updated=Date.now();save();
+ }
+ note.oninput=record;select.onchange=()=>{record();showAnchor()};
+}
 function side(name){
  tool=name;
  $('right').innerHTML='<div class="line">'+['解释','推导','笔记'].map(t=>'<button data-tab="'+t+'" class="'+(t===name?'active':'')+'">'+t+'</button>').join('')+'</div>'+
@@ -90,7 +139,7 @@ function side(name){
   favorite.onclick=()=>{learning.update(c.key,{favorite:!get(c.key)?.favorite});drawStar();reportSave()};
   drawStar()
  }
- if($('note')){$('note').value=s.note||'';$('note').oninput=e=>{s.note=e.target.value;s.noteStep=s.step;s.updated=Date.now();save()}}
+ if($('note'))noteEditor()
  all('[data-tab]').forEach(b=>b.onclick=()=>side(b.dataset.tab));on('close',()=>{panel('R',true);$('tools').focus()});save()
 }
 function showTool(name){panel('R',false);if(compact.matches)panel('L',true);side(name);$('right').scrollTop=0}
@@ -113,6 +162,8 @@ function lesson(i){
   if(Number.isInteger(old.n)&&old.n>=c.min&&old.n<=c.max)s.n=old.n;
   for(const k of ['pre','post'])if([0,1,2].includes(old[k]))s[k]=old[k];
   if(typeof old.note==='string')s.note=old.note;
+  if(old.noteAnchor)s.noteAnchor=old.noteAnchor;
+  if(old.noteStep!=null)s.noteStep=old.noteStep;
   if([0,1,2,3].includes(old.step))s.step=old.step;
   if(Number.isFinite(old.scroll)&&old.scroll>=0)s.scroll=old.scroll;
  }
@@ -120,11 +171,11 @@ function lesson(i){
  const steps=['先做预测','动手验证','逐步推导','独立练习'];
  $('crumb').textContent=c.book+'　/　'+c.title;
  $('left').innerHTML='<small>互动短课　 /　'+String(courses.length).padStart(2,'0')+'</small>'+courses.map((d,j)=>'<a class="'+(i===j?'active':'')+'" href="#'+d.key+'">'+String(j+1).padStart(2,'0')+'　'+d.title+'</a>').join('')+'<small>本课步骤</small>'+steps.map((v,j)=>'<button data-step="'+j+'">0'+(j+1)+'　'+v+'</button>').join('')+'<a href="#books">原版八卷目录 ↗</a>';
- $('paper').innerHTML='<div><div class="eyebrow">'+c.book+'　/　'+c.key+'　·　互动短课</div><h2>'+c.q+'</h2><p>'+c.intro+'</p><details class="objective"><summary>学习目标与前置知识</summary><p>'+c.objective+'</p><p>建议先掌握：'+c.skill+'</p>'+c.requires.map(key=>'<a href="'+(key.startsWith('L0-')?'sample':'vol'+(+key[1]+1))+'/'+key+'.html">'+key+' ↗</a>　').join('')+'<a href="'+c.url+'/'+c.key+'.html#'+c.anchor+'">对照原文段落 ↗</a></details><div class="line"><button id="term">'+c.term+'　＋</button><a href="'+c.url+'/'+c.key+'.html">阅读原版全文 ↗</a></div>'+
- '<h3 id="s0">01　先做预测</h3><p>'+c.ask+'</p><div id="pre" class="choices"></div><p role="status" class="reply" id="preMsg"></p>'+
- '<h3 id="s1">02　动手验证</h3><p>'+c.task+'</p><div class="lab"><div class="line"><label for="slider">'+c.label+'　<b id="number"></b></label><button id="reset">恢复初值</button></div><svg id="plot" role="img" class="graph" viewBox="0 0 600 250"></svg><input id="slider" type="range" min="'+c.min+'" max="'+c.max+'"><b id="reading" aria-live="polite"></b></div>'+
- '<h3 id="s2">03　逐步推导</h3><div class="eq">'+c.eq+'</div>'+c.steps.map((v,j)=>'<details '+(j===0?'open':'')+'><summary>第 '+(j+1)+' 步　'+c.stepsTitle[j]+'</summary><p>'+v+'</p></details>').join('')+'<button id="derive">对照全部推导</button> <button id="notes">写笔记</button>'+
- '<h3 id="s3">04　独立练习</h3><p>'+c.quiz+'</p><div id="post" class="choices"></div><p role="status" class="reply" id="postMsg"></p><div id="finish" hidden><h3>本节练习已通过</h3><p>'+c.summary+'</p><a href="#'+(courses[i+1]?.key||'lessons')+'">'+(i+1<courses.length?'下一课 · '+courses[i+1].title:'回到课程总览')+' →</a></div></div>';
+ $('paper').innerHTML='<div><div class="eyebrow">'+c.book+'　/　'+c.key+'　·　互动短课</div><h2>'+c.q+'</h2><p data-readable>'+c.intro+'</p><details class="objective"><summary>学习目标与前置知识</summary><p>'+c.objective+'</p><p>建议先掌握：'+c.skill+'</p>'+c.requires.map(key=>'<a href="'+(key.startsWith('L0-')?'sample':'vol'+(+key[1]+1))+'/'+key+'.html">'+key+' ↗</a>　').join('')+'<a href="'+c.url+'/'+c.key+'.html#'+c.anchor+'">对照原文段落 ↗</a></details><div class="line"><button id="term">'+c.term+'　＋</button><a href="'+c.url+'/'+c.key+'.html">阅读原版全文 ↗</a></div>'+
+ '<h3 id="s0">01　先做预测</h3><p data-readable>'+c.ask+'</p><div id="pre" class="choices"></div><p role="status" class="reply" id="preMsg"></p>'+
+ '<h3 id="s1">02　动手验证</h3><p data-readable>'+c.task+'</p><div class="lab"><div class="line"><label for="slider">'+c.label+'　<b id="number"></b></label><button id="reset">恢复初值</button></div><svg id="plot" role="img" class="graph" viewBox="0 0 600 250"></svg><input id="slider" type="range" min="'+c.min+'" max="'+c.max+'"><b id="reading" aria-live="polite"></b></div>'+
+ '<h3 id="s2">03　逐步推导</h3><div class="eq">'+c.eq+'</div>'+c.steps.map((v,j)=>'<details '+(j===0?'open':'')+'><summary>第 '+(j+1)+' 步　'+c.stepsTitle[j]+'</summary><p data-readable>'+v+'</p></details>').join('')+'<button id="derive">对照全部推导</button> <button id="notes">写笔记</button>'+
+ '<h3 id="s3">04　独立练习</h3><p data-readable>'+c.quiz+'</p><div id="post" class="choices"></div><p role="status" class="reply" id="postMsg"></p><div id="finish" hidden><h3>本节练习已通过</h3><p>'+c.summary+'</p><a href="#'+(courses[i+1]?.key||'lessons')+'">'+(i+1<courses.length?'下一课 · '+courses[i+1].title:'回到课程总览')+' →</a></div></div>';
  panel('L',compact.matches);panel('R',compact.matches);side('解释');choices('pre');choices('post');chart();
  on('term',()=>showTool('解释'));on('notes',()=>showTool('笔记'));on('derive',()=>showTool('推导'));on('reset',()=>{s.n=c.init;chart()});
  $('slider').oninput=e=>{s.n=+e.target.value;chart()};
@@ -156,7 +207,10 @@ function route(){
    const paper=$('paper');
    paper.scrollTop=step?$('s'+step).getBoundingClientRect().top-paper.getBoundingClientRect().top+paper.scrollTop-22:0;
    showTool(part==='note'?'笔记':'推导');
-   if(part==='note')$('note').focus({preventScroll:true});
+   if(part==='note'){
+    showAnchor();
+    if(!compact.matches)$('note').focus({preventScroll:true});
+   }
   }
  }
  else{document.title='LANDAU IV · 数理炼气篇';cards();if(!plate.dataset.ready){paint();plate.dataset.ready='1'}start();if(['home','books','waves','lessons'].includes(key))$(key).scrollIntoView()}

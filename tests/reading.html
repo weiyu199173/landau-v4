@@ -24,7 +24,8 @@ async function openPage(url,width){
    const frame=await openPage((i===1?'sample':'vol'+i)+'/index.html',width);
    const d=frame.contentDocument,h=d.querySelector('.premiere');
    assert(h&&h.clientHeight>600&&h.querySelector('h1'),'开场 '+i);
-   assert(h.querySelector('a').hash==='#L'+(i-1)+'-01','短课 '+i);
+   assert(h.querySelector('a').hash==='#L'+(i-1)+'-01/ch1','短课 '+i);
+   assert([...d.querySelectorAll('.toc-item')].every(a=>/^#L[0-7]-\d{2}\/ch\d+$/.test(a.hash)&&a.querySelector('.courseMode')),'目录课堂 '+i);
    assert(d.documentElement.scrollWidth<=width+1&&h.querySelector('.opening').scrollWidth<=width,'开场宽度 '+i);
    frame.remove();
   }
@@ -48,6 +49,17 @@ async function openPage(url,width){
   view('text');assert(!get('#paper').clientHeight,'原文模式');
   view('guide');view('pair');
   assert(book.contentDocument===doc&&input===get('#slider')&&input.value==='8','切换保留');
+  assert([...d.querySelectorAll('#results a')].every(a=>a.hash.startsWith('#L')),'首页课堂入口');
+  const win=frame.contentWindow;
+  await new Promise(done=>{
+   win.addEventListener('hashchange',()=>get('#original iframe').addEventListener('load',done,{once:true}),{once:true});
+   win.location.hash='L0-02/ch1';
+  });
+  const stops=d.querySelectorAll('.outlineSteps button');
+  assert(stops.length>=3&&get('#courseBack').getAttribute('href')==='sample/index.html#ch1','章节导读及返回');
+  stops[1].click();
+  assert(get('#fullText').hash==='#s-L0-02-02'&&get('#desk').dataset.view==='pair','小节切换');
+  assert(get('#paper').scrollWidth<=get('#paper').clientWidth+2,'导读溢出');
   result.textContent+=' 对照 '+width;
   frame.remove();
  }

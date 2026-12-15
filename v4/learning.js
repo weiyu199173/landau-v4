@@ -13,7 +13,7 @@ function create(courses,open=()=>localStorage){
   const out={};
   const tests={
    n:x=>Number.isInteger(x)&&x>=c.min&&x<=c.max,
-   step:x=>[0,1,2,3].includes(x),scroll:x=>Number.isFinite(x)&&x>=0,
+   step:x=>[0,1,2,3].includes(x),noteStep:x=>[0,1,2,3].includes(x),scroll:x=>Number.isFinite(x)&&x>=0,
    pre:x=>Number.isInteger(x)&&x>=0&&x<c.opts.length,
    post:x=>Number.isInteger(x)&&x>=0&&x<c.answers.length,
    note:x=>typeof x==='string',favorite:x=>typeof x==='boolean',

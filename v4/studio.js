@@ -29,7 +29,7 @@ function paint(){
  for(let i=0;i<w*h/450;i++){let x=rand()*w,y=rand()*h;if(Math.hypot(x-cx,y-cy)<R*1.06)continue;let z=rand()**8;c.fillStyle='rgba(227,246,255,'+(.15+z*.78)+')';c.beginPath();c.arc(x,y,.38+z*1.18,0,7);c.fill();if(z>.99){c.fillRect(x-5,y,10,.6);c.fillRect(x,y-5,.6,10)}}
 }
 function animate(t){
- if(active>=0||!ctx)return;
+ if(active!==-1||!ctx)return;
  let p=paused||innerWidth<=720?0:Math.min(1,scrollY/(innerHeight*.55)),w=sky.width,h=sky.height;
  if(scrollY<$('film').offsetHeight){
  const z=1+p*.76+(paused?0:.014*(1+Math.sin(t/3700)));
@@ -40,7 +40,7 @@ function animate(t){
  if(!paused && scrollY < $('film').offsetHeight)frame=requestAnimationFrame(animate)
 }
 function start(){cancelAnimationFrame(frame);if(!ctx){$('motion').hidden=true;return}$('motion').textContent=paused?'开启动效':'暂停动效';animate(performance.now())}
-window.addEventListener('scroll',()=>{if(active<0&&!paused&&scrollY<$('film').offsetHeight)start()},{passive:true});
+window.addEventListener('scroll',()=>{if(active===-1&&!paused&&scrollY<$('film').offsetHeight)start()},{passive:true});
 on('motion',()=>{paused=!paused;start()});
 const mint='#81e8cf',gold='#ffbf77';
 function path(fn,color,width=3,max=600){let pts='';for(let x=0;x<=max;x+=2)pts+=x+','+fn(x).toFixed(2)+' ';return '<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" points="'+pts+'"/>'}
@@ -96,8 +96,18 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)flushScroll
 function side(name){
  tool=name;
  $('right').innerHTML='<div class="line">'+['解释','推导','笔记'].map(t=>'<button data-tab="'+t+'" class="'+(t===name?'active':'')+'">'+t+'</button>').join('')+'</div>'+
- (name==='解释'?'<small>本节概念</small><h3>'+c.term+'</h3><p>'+c.def+'</p><small>关键公式</small><p>'+c.eq+'</p>':name==='推导'?'<h3>'+c.title+'</h3>'+c.steps.map((t,i)=>'<p>0'+(i+1)+'　'+t+'</p>').join(''):'<label for="note">我的笔记 · '+c.key+'</label><textarea id="note" placeholder="记下你的推导或疑问…"></textarea>')+'<small id="saved"></small><button id="close">收起工具栏 →</button>';
- if($('note')){$('note').value=s.note||'';$('note').oninput=e=>{s.note=e.target.value;s.updated=Date.now();save()}}
+ (name==='解释'?'<small>本节概念</small><h3>'+c.term+'</h3><p>'+c.def+'</p><small>关键公式</small><p>'+c.eq+'</p><button id="favorite"></button>':name==='推导'?'<h3>'+c.title+'</h3>'+c.steps.map((t,i)=>'<p>0'+(i+1)+'　'+t+'</p>').join(''):'<label for="note">我的笔记 · '+c.key+'</label><textarea id="note" placeholder="记下你的推导或疑问…"></textarea>')+'<small id="saved"></small><button id="close">收起工具栏 →</button>';
+ if($('favorite')){
+  const favorite=$('favorite');
+  function drawStar(){
+   const enabled=!!get(c.key)?.favorite;
+   favorite.setAttribute('aria-pressed',enabled);
+   favorite.textContent=enabled?'★ 已收藏 · 取消':'☆ 收藏公式';
+  }
+  favorite.onclick=()=>{learning.update(c.key,{favorite:!get(c.key)?.favorite});drawStar();reportSave()};
+  drawStar()
+ }
+ if($('note')){$('note').value=s.note||'';$('note').oninput=e=>{s.note=e.target.value;s.noteStep=s.step;s.updated=Date.now();save()}}
  all('[data-tab]').forEach(b=>b.onclick=()=>side(b.dataset.tab));on('close',()=>{panel('R',true);$('tools').focus()});save()
 }
 function showTool(name){panel('R',false);if(compact.matches)panel('L',true);side(name);$('right').scrollTop=0}
@@ -148,12 +158,27 @@ on('focusMode',()=>{const hide=$('focusMode').textContent==='专注';panel('L',h
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active>=0){panel('R',true);if(compact.matches)panel('L',true);$('tools').focus()}});
 function route(){
  flushScroll();
- const key=location.hash.slice(1)||'home';active=courses.findIndex(c=>c.key===key);
- $('home').hidden=active>=0;$('desk').hidden=active<0;document.body.classList.toggle('study',active>=0);cancelAnimationFrame(frame);
- if(active>=0){window.scrollTo(0,0);lesson(active)}
+ const [key,part]=(location.hash.slice(1)||'home').split('/');
+ active=key==='me'?-2:courses.findIndex(c=>c.key===key);
+ $('me').hidden=active!==-2;
+ $('home').hidden=active!==-1;$('desk').hidden=active<0;document.body.classList.toggle('study',active>=0);cancelAnimationFrame(frame);
+ if(active===-2){
+  document.title='我的学习 · LANDAU IV';cards();
+  LandauCenter.render({courses,learning,route:part,reportSave:()=>{reportSave();cards()}});
+  window.scrollTo(0,0);
+ }else if(active>=0){
+  window.scrollTo(0,0);lesson(active);
+  if(part==='note'||part==='formula'){
+   const step=part==='formula'?2:get(c.key)?.noteStep??s.step;
+   const paper=$('paper');
+   paper.scrollTop=step?$('s'+step).getBoundingClientRect().top-paper.getBoundingClientRect().top+paper.scrollTop-22:0;
+   showTool(part==='note'?'笔记':'推导');
+   if(part==='note')$('note').focus({preventScroll:true});
+  }
+ }
  else{document.title='LANDAU IV · 数理炼气篇';cards();if(!plate.dataset.ready){paint();plate.dataset.ready='1'}start();if(['home','books','waves','lessons'].includes(key))$(key).scrollIntoView()}
 }
-window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(active<0){paint();start()}else delete plate.dataset.ready},200)});
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(active===-1){paint();start()}else delete plate.dataset.ready},200)});
 compact.addEventListener('change',()=>{panel('L',compact.matches);panel('R',compact.matches)});
 window.addEventListener('hashchange',route);
 window.addEventListener('storage',event=>{

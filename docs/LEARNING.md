@@ -6,7 +6,7 @@
 
 - 当前键 landau.iv.learning.v1，导入前副本 landau.iv.learning.v1.before-import。旧版 landau.iv.studio.last 与 landau.iv.studio.课号 仅读。绝不删除 V3、演示页或其他项目的键。
 - 根记录包含 format=landau-iv、version=1、last（课号或 null）、lessons（以课号为键）、goal（每周 1 至 7 天，默认 2）。空白访问不创建虚假学习记录。
-- 每课可选 n（原滑块整数，范围由课程定义）、step（0–3）、scroll（非负像素）、pre 和 post（上次预测和练习选项序号，从 0 开始）、note（纯文本）、favorite（本课核心公式）、self（初识、理解、能独立应用）。visited、updated、reviewed 为 Unix 毫秒。未记录的字段表示未知。
+- 每课可选 n（原滑块整数，范围由课程定义）、step（0–3）、scroll（非负像素）、pre 和 post（上次预测和练习选项序号，从 0 开始）、note（纯文本）、noteStep（编辑笔记时的课内步骤）、favorite（本课核心公式）、self（初识、理解、能独立应用）。visited、updated、reviewed 为 Unix 毫秒。未记录的字段表示未知。
 - events 按答题顺序保存 at、kind、choice、version、review。题目标识为课号 + pre/post + 题版 1。预测与练习分开，review 表示重练来源。新增或换题须迁移题版，不能按新题重新解释旧答案。只存历史选择，不推断全课掌握。
 - 首次没有 v1 时先读取全部已知旧键，再写一个完整快照。保留有效字段，不补造旧时间与答题史。存在 v1 就不再重复迁移。未知版本或无法解析的当前快照禁止覆盖，显示告警，原键保留。旧键保留只供回退，不会同步新版新增内容。
 - 比较当前存储值和最后读取的快照，发现其他标签页更新时停止写入，先导出本页再刷新。此检查不提供并发事务保证。课堂滚动延迟 180 ms 合并写入，切课、隐藏或离页前刷新，笔记和答题即时写。禁用存储或容量不足时保留本页内存，刷新会丢失尚未落盘的更改。

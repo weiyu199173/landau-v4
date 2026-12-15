@@ -77,14 +77,19 @@ async function runCase(html,width){
   id('derive').click();assert(id('right').clientWidth>0,'推导工具未打开');
   check('推导');
   id('notes').click();id('note').value='示例 '+key;
-  id('note').dispatchEvent(new win.Event('input'));id('close').click();
+  id('note').dispatchEvent(new win.Event('input'));
+  id('noteAnchor').value='0';id('noteAnchor').dispatchEvent(new win.Event('change'));
+  const quote=id('paper').querySelector('mark').textContent;
+  check('关联原句');id('close').click();
   assert(doc.activeElement===id('tools'),'工具栏关闭回焦');
   if(width<=1050){id('toc').click();assert(!id('right').clientWidth&&id('left').clientWidth,'侧栏互斥')}
   else{id('focusMode').click();assert(!id('left').clientWidth&&!id('right').clientWidth,'专注');id('focusMode').click()}
   await nav('me');
   await nav(key);
   assert(id('note')===null&&+id('slider').value===limit&&!id('finish').hidden,'恢复进度');
-  id('notes').click();assert(id('note').value==='示例 '+key,'笔记串课');
+  await nav(key+'/note');
+  assert(id('note').value==='示例 '+key,'笔记串课');
+  assert(id('paper').querySelector('mark')?.textContent===quote,'未定位原句');
  }
  await nav('me/notes');assert(doc.querySelectorAll('.myText').length===3,'笔记数量');
  await nav('me/backup');

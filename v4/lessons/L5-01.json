@@ -60,5 +60,13 @@
   "book": "第六卷",
   "url": "vol6",
   "formulaId": "L5-01/core",
-  "questionVersion": 1
+  "questionVersion": 1,
+  "guide": {
+    "english": "Propagation delay",
+    "example": "真空中信号跨过 300 m，约需 1 μs。",
+    "symbols": "d 是路径长度（m），c 是真空光速（约 300 m/μs），Δt 是时间（μs）。",
+    "condition": "静止两端之间沿直线进行单程真空传播。",
+    "pitfall": "若接收器等 5 μs 才应答，回波总耗时还要加上这 5 μs。",
+    "related": "L4-01"
+  }
 }

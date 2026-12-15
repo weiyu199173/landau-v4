@@ -135,7 +135,7 @@ function sentences(){
  let step=0;
  for(const node of $('paper').querySelectorAll('h3, [data-readable]')){
   if(node.tagName==='H3'){if(/^s[0-3]$/.test(node.id))step=Number(node.id[1]);continue}
-  for(const match of node.textContent.matchAll(/[^。！？]+[。！？]?/gu)){
+  for(const match of (node.dataset?.source??node.textContent).matchAll(/[^。！？]+[。！？]?/gu)){
    rows.push({node,step,quote:match[0],start:match.index});
   }
  }
@@ -148,14 +148,14 @@ function resolveNote(rows,anchor){
  return matches.length===1?matches[0]:-1
 }
 function showAnchor(){
- for(const old of $('paper').querySelectorAll('[data-readable] mark'))old.replaceWith(old.textContent);
+ for(const old of $('paper').querySelectorAll('[data-readable] mark'))old.replaceWith(...old.childNodes);
  const rows=sentences(),r=rows[resolveNote(rows,s.noteAnchor)];
  if(!r)return;
  const section=r.node.closest('details');
  if(section)section.open=true;
- const before=r.node.textContent.slice(0,r.start),after=r.node.textContent.slice(r.start+r.quote.length);
+ const before=(r.node.dataset?.source??r.node.textContent).slice(0,r.start),after=(r.node.dataset?.source??r.node.textContent).slice(r.start+r.quote.length);
  const mark=document.createElement('mark');mark.textContent=r.quote;
- r.node.replaceChildren(before,mark,after);
+ r.node.replaceChildren(before,mark,after);window.LandauMath?.(r.node);
  const paper=$('paper');
  paper.scrollTop+=mark.getBoundingClientRect().top-paper.getBoundingClientRect().top-80;
 }
@@ -188,7 +188,7 @@ function side(name){
  const linked=related?'<a class="readMore" href="'+related[4]+'">延伸 · '+related[2]+' ↗</a>':'';
  const basic='<h3>'+c.term+'</h3><p>'+c.def+'</p><p>'+c.eq+'</p><button id="favorite"></button>';
  const content=name==='解释'?!g?basic:
-  '<section class="insight"><small>本节概念　/　'+c.key+'</small><h3>'+c.term+'</h3><span lang="en">'+g.english+'</span><p>'+c.def+'</p><details><summary>看个例子</summary><p>'+g.example+'</p></details><a class="readMore" href="'+c.url+'/'+c.key+'.html#'+c.anchor+'">对照原文 ↗</a></section>'+
+  '<section class="insight"><small>本节概念　/　'+c.key+'</small><h3>'+c.term+'</h3><span lang="en">'+g.english+'</span><p>'+c.def+'</p><details><summary>看个例子</summary><p>'+g.example+'</p></details><a class="readMore" href="'+c.url+'/'+c.key+'.html#'+c.anchor+'">同屏对照原文</a></section>'+
   '<section class="insight equation"><small>关键公式</small><p>'+c.eq+'</p><details><summary>符号和单位</summary><p>'+g.symbols+'</p></details><details><summary>适用条件</summary><p>'+g.condition+'</p></details><details><summary>容易混淆的地方</summary><p>'+g.pitfall+'</p></details><button id="favorite"></button><button id="seeSteps">查看三步推导 →</button>'+linked+'</section>':
   name==='推导'?'<h3>'+c.title+'</h3>'+c.steps.map((t,i)=>'<section class="insight"><small>0'+(i+1)+'　'+c.stepsTitle[i]+'</small><p>'+t+'</p></section>').join(''):
    '<label for="note">我的笔记 · '+c.key+'</label><textarea id="note" placeholder="记下你的推导或疑问…"></textarea>';
@@ -230,7 +230,7 @@ function choices(field){
  $('finish').hidden=s.post!==c.right;
 }
 function lesson(i){
- c=courses[i];const old=get(c.key);
+ c=courses[i];window.LandauReading?.(c);const old=get(c.key);
  s={n:c.init,step:0};
  if(old&&typeof old==='object'){
   if(Number.isInteger(old.n)&&old.n>=c.min&&old.n<=c.max)s.n=old.n;
@@ -248,7 +248,7 @@ function lesson(i){
  $('desk').classList.remove('focusReading');
  const volumeIndex=Number(c.key[1]);
  const cues={rotate:"青色弧线标出转过的角度。比较 0° 和 360°，坐标相同时，轨迹有什么不同？",delay:"上方刻度表示光到达各位置所需的时间。"};
- $('paper').innerHTML='<div><div class="coursePlate" aria-hidden="true">'+sceneImage(volumeIndex)+'<small>'+places[volumeIndex]+'　/　概念影像</small></div><div class="eyebrow">'+c.book+'　/　'+c.key+'　·　互动短课</div><h2>'+c.q+'</h2><p data-readable>'+c.intro+'</p><details class="objective"><summary>学习目标与前置知识</summary><p>'+c.objective+'</p><p>建议先掌握：'+c.skill+'</p>'+c.requires.map(key=>'<a href="'+(key.startsWith('L0-')?'sample':'vol'+(+key[1]+1))+'/'+key+'.html">'+key+' ↗</a>　').join('')+'<a href="'+c.url+'/'+c.key+'.html#'+c.anchor+'">对照原文段落 ↗</a></details><div class="line"><button id="term" aria-controls="right">'+c.term+'　＋</button><a href="'+c.url+'/'+c.key+'.html">阅读原版全文 ↗</a></div>'+
+ $('paper').innerHTML='<div><div class="coursePlate" aria-hidden="true">'+sceneImage(volumeIndex)+'<small>'+places[volumeIndex]+'　/　概念影像</small></div><div class="eyebrow">'+c.book+'　/　'+c.key+'　·　互动短课</div><h2>'+c.q+'</h2><p data-readable>'+c.intro+'</p><details class="objective"><summary>学习目标与前置知识</summary><p>'+c.objective+'</p><p>建议先掌握：'+c.skill+'</p>'+c.requires.map(key=>'<a href="'+(key.startsWith('L0-')?'sample':'vol'+(+key[1]+1))+'/'+key+'.html">'+key+' ↗</a>　').join('')+'<a href="'+c.url+'/'+c.key+'.html#'+c.anchor+'">同屏对照原文</a></details><div class="line"><button id="term" aria-controls="right">'+c.term+'　＋</button><a href="'+c.url+'/'+c.key+'.html">阅读原版全文 ↗</a></div>'+
  '<h3 id="s0">01　先做预测</h3><p data-readable>'+c.ask+'</p><div id="pre" class="choices"></div><p role="status" class="reply" id="preMsg"></p>'+
  '<h3 id="s1">02　动手验证</h3><p data-readable>'+c.task+'</p><div class="lab"><div class="line"><label for="slider">'+c.label+'　<b id="number"></b></label><button id="reset">恢复初值</button></div><svg id="plot" role="img" class="graph" viewBox="0 0 600 250"></svg><input id="slider" aria-describedby="reading" type="range" min="'+c.min+'" max="'+c.max+'"><b id="reading" aria-live="polite"></b>'+(cues[c.model]?'<p class="cue">'+cues[c.model]+'</p>':'')+'</div>'+
  '<h3 id="s2">03　逐步推导</h3><div class="eq">'+c.eq+'</div>'+c.steps.map((v,j)=>'<details '+(j===0?'open':'')+'><summary>第 '+(j+1)+' 步　'+c.stepsTitle[j]+'</summary><p data-readable>'+v+'</p></details>').join('')+'<button id="derive" aria-controls="right">对照全部推导</button> <button id="notes">写笔记</button>'+
@@ -260,7 +260,7 @@ function lesson(i){
  function highlight(){all('[data-step]').forEach((b,j)=>b.classList.toggle('active',s.step===j))}
  function jump(j){paper.scrollTop=j?$('s'+j).getBoundingClientRect().top-paper.getBoundingClientRect().top+paper.scrollTop-22:0;if(compact.matches){panel('L',true);$('s'+j).tabIndex=-1;$('s'+j).focus({preventScroll:true})}}
  all('[data-step]').forEach((b,j)=>b.onclick=()=>jump(j));paper.onscroll=null;paper.scrollTop=s.scroll||0;highlight();
- paper.onscroll=()=>{if(active<0)return;s.scroll=Math.max(0,paper.scrollTop);s.step=steps.reduce((k,_,j)=>$('s'+j).getBoundingClientRect().top<paper.getBoundingClientRect().top+90?j:k,0);if(paper.scrollTop+paper.clientHeight>=paper.scrollHeight-2)s.step=3;highlight();clearTimeout(scrollTimer);scrollTimer=setTimeout(save,180)};
+ paper.onscroll=()=>{if(active<0||!paper.clientHeight)return;s.scroll=Math.max(0,paper.scrollTop);s.step=steps.reduce((k,_,j)=>$('s'+j).getBoundingClientRect().top<paper.getBoundingClientRect().top+90?j:k,0);if(paper.scrollTop+paper.clientHeight>=paper.scrollHeight-2)s.step=3;highlight();clearTimeout(scrollTimer);scrollTimer=setTimeout(save,180)};
  $('focusMode').textContent='专注';$('focusMode').setAttribute('aria-pressed','false');$('left').scrollTop=0;$('right').scrollTop=0;
  const current=$('left').querySelector('[aria-current]');
  if(current)$('left').scrollTop=Math.max(0,current.getBoundingClientRect().top-$('left').getBoundingClientRect().top-100)
@@ -318,7 +318,7 @@ function restoreList(s){
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest?.('a[href]');
- if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank'||a.id==='courseBack')return;
+ if(e.defaultPrevented||!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank'||a.id==='courseBack')return;
  const dest=a.getAttribute('href');
  if(/^#L[0-7]-\d{2}/.test(dest)){
   pendingSource=active>=0?source:entryFor(a);

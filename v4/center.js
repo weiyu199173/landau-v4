@@ -42,7 +42,7 @@ function render({courses,learning,route,reportSave}){
  const actions=Object.entries(sections).map(([key,title])=>'<a '+(key===tab?'aria-current="page"':'')+' href="#me/'+key+'">'+title+(badges[key]?' · '+badges[key]:'')+'</a>').join('');
  const days=Array.from('一二三四五六日',(d,i)=>'<span class="'+(stats.days.has(i)?'lit':'')+'">'+d+'<b>'+(stats.days.has(i)?'✓':'·')+'</b></span>').join('');
  el('me').innerHTML='<div class="eyebrow">个人学习中心　 /　LANDAU IV</div><div class="line"><h1>我的学习</h1><a href="#lessons">浏览互动课程 ↗</a></div>'+
- '<div class="meHero"><div class="nextUp"><small>'+(recent?recent.c.book+'　/　'+id+'　·　'+steps[recent.r.step||0]:'第一卷　/　L0-01')+'</small><h2>'+(recent?recent.c.title:courses[0].title)+'</h2><p>'+(recent?recent.c.q:'从第一节互动短课开始。进度会保存在这台设备上。')+'</p><a class="cta" href="#'+id+'">'+(recent?'继续学习':'开始第一课')+'　↗</a></div>'+
+ '<div class="meHero"><div class="nextUp"><img class="orbitImage" alt="" src="v4/scenes/'+(Number(id[1])+1)+'.svg"><small>'+(recent?recent.c.book+'　/　'+id+'　·　'+steps[recent.r.step||0]:'第一卷　/　L0-01')+'</small><h2>'+(recent?recent.c.title:courses[0].title)+'</h2><p>'+(recent?recent.c.q:'从第一节互动短课开始。进度会保存在这台设备上。')+'</p><a class="cta" href="#'+id+'">'+(recent?'继续学习':'开始第一课')+'　↗</a></div>'+
  '<div class="week"><div class="line"><b>本周答题　'+stats.days.size+' / '+data.goal+' 天</b><label>目标 <select id="goal" aria-label="每周答题目标">'+Array.from({length:7},(_,i)=>'<option value="'+(i+1)+'" '+(data.goal===i+1?'selected':'')+'>'+(i+1)+' 天</option>').join('')+'</select></label></div>'+
  '<div class="days">'+days+'</div><div class="line"><span>独立练习　'+(stats.attempts?stats.correct+' / '+stats.attempts+' 次正确':'暂无作答')+'</span><span>重练　'+stats.retries+' 次</span></div>'+
  '<small>周一开始，按本机日期统计。预测计入天数，不计入练习正确率。</small></div></div>'+
@@ -65,6 +65,14 @@ function render({courses,learning,route,reportSave}){
   const task=todo?['#me/review','复习《'+todo.c.title+'》']:pick?['#'+pick.c.key,'完成《'+pick.c.title+'》的独立练习']:fresh?['#'+fresh.key,'探索《'+fresh.title+'》']:['#books','浏览下一卷原文'];
   body.innerHTML='<div class="daily">今日建议　<a href="'+task[0]+'">'+task[1]+' →</a></div>';
 
+  const journey=document.createElement('section');journey.className='journey';
+  journey.innerHTML='<h3>学习星图　·　'+rows.filter(x=>x.passed).length+' / '+courses.length+' 节练习答对</h3><div class="trail">'+courses.map(c=>{
+   const x=rows.find(row=>row.c.key===c.key);
+   const [state,icon,title]=!x?['new','○','未开始']:x.due?['review','◇','待复习']:x.passed?['passed','✦','已答对']:['visited','◐','学习中'];
+   const current=data.last===c.key;
+   return '<a data-state="'+state+'" '+(current?'aria-current="step" ':'')+'aria-label="'+c.key+' '+c.title+' '+title+(current?' 上次位置':'')+'" href="#'+c.key+'"><b aria-hidden="true">'+icon+'</b>'+c.key+'<small>'+title+'</small></a>';
+  }).join('')+'</div>';
+  body.append(journey);
   if(!rows.length)empty('完成一次短课体验后，这里会显示你的学习记录。');
   for(const x of rows){
    const row=block(),{c,r}=x;

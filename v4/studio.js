@@ -62,12 +62,16 @@ $('phase').oninput=wave;all('[data-p]').forEach(b=>b.onclick=()=>{$('phase').val
 const featured=globalThis.LandauCourses;
 const courses=[...featured].sort((a,b)=>a.key.localeCompare(b.key));
 const books=['从数轴到波','从极限到方程','从约束到相空间','从复平面到特殊函数','从光速到四维时空','从场到电磁波','从等效原理到弯曲时空','从作用量到场方程'];
-$('volumes').innerHTML=books.map((b,i)=>'<a href="'+(i?'vol'+(i+1):'sample')+'/index.html"><em>0'+(i+1)+'</em>　'+b+'　↗</a>').join('');
+$('volumes').innerHTML=books.map((b,i)=>'<a class="reel" data-film="'+i+'" href="#finder" data-volume="'+i+'"><em>0'+(i+1)+'</em>　'+b+'　↗</a>').join('');
 const places=['月面波纹','环行星','双星轨道','相位星轨','光锥','极光','引力透镜','连续场'];
 function sceneImage(i){
  return '<img class="orbitImage" loading="lazy" decoding="async" alt="" src="v4/scenes/'+(i+1)+'.svg">';
 }
 function mountAtlas(){
+ all('[data-volume]').forEach(a=>a.onclick=()=>{
+   $('volume').value=a.dataset.volume;$('query').value='';$('only').setAttribute('aria-pressed','false');
+   $('volume').dispatchEvent(new Event('change'));
+ });
  if($('finder').hidden)return;
  const host=$('atlas');
  host.innerHTML='<div class="atlasView" id="atlasView"></div><div class="atlasKeys" role="group" aria-label="选择卷册">'+books.map((name,i)=>'<button type="button" aria-controls="atlasView"><span>0'+(i+1)+'</span>'+name+'</button>').join('')+'</div>';
@@ -79,8 +83,9 @@ function mountAtlas(){
   const entry=courses.find(c=>Number(c.key[1])===i);
   const dir=i?'vol'+(i+1):'sample';
   keys.forEach((key,j)=>key.setAttribute('aria-pressed',String(i===j)));
-  $('atlasView').innerHTML=sceneImage(i)+'<small>第 '+(i+1)+' 卷　/　'+places[i]+' · 示意</small><h3>'+books[i]+'</h3><div>'+
-   (entry?'<a href="#'+entry.key+'">体验短课 ↗</a>':'')+'<a href="'+dir+'/index.html">打开卷目录 ↗</a><a href="#finder" id="filterBook">检索本卷 ↓</a></div>';
+  $('atlasView').dataset.film=String(i);
+  $('atlasView').innerHTML=sceneImage(i)+'<small>第 '+(i+1)+' 卷　/　'+places[i]+'</small><h3>'+books[i]+'</h3><div>'+
+   (entry?'<a href="#'+entry.key+'">体验短课 ↗</a>':'')+'<a href="'+dir+'/index.html">分卷开场 ↗</a><a href="#finder" id="filterBook">本卷课程 ↓</a></div>';
   $('filterBook').onclick=()=>{
    $('volume').value=String(i);$('query').value='';$('only').setAttribute('aria-pressed','false');
    $('volume').dispatchEvent(new Event('change'));$('query').focus({preventScroll:true});
@@ -107,7 +112,7 @@ function reportSave(){
 }
 let expanded=false;
 function cards(){
- $('cards').innerHTML=featured.slice(0,expanded?featured.length:3).map(c=>'<a class="card" href="#'+c.key+'"><small>'+c.book+'　/　'+c.key+'</small><svg viewBox="0 0 600 250" aria-hidden="true">'+graph(c,c.init)[0]+'</svg><h3>'+c.title+'</h3><p>'+c.q+'</p><span>'+(get(c.key)?.post===c.right?'已通过 · 回顾':get(c.key)?'继续学习':'进入课程')+'　→</span></a>').join('');
+ $('cards').innerHTML=featured.slice(0,expanded?featured.length:3).map(c=>'<a class="card" href="#'+c.key+'"><small>'+c.book+'　/　'+c.key+'</small><div class="trailer" aria-hidden="true" data-film="'+Number(c.key[1])+'" data-take="'+Number(c.key.slice(-2))+'">'+sceneImage(Number(c.key[1]))+'</div><h3>'+c.title+'</h3><p>'+c.q+'</p><span>'+(get(c.key)?.post===c.right?'已通过 · 回顾':get(c.key)?'继续学习':'进入课程')+'　→</span></a>').join('');
  const more=$('moreLessons');
  if(more){
   more.hidden=courses.length<=3;
@@ -321,12 +326,12 @@ document.addEventListener('click',e=>{
  if(e.defaultPrevented||!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank'||a.id==='courseBack')return;
  const dest=a.getAttribute('href');
  if(/^#L[0-7]-\d{2}/.test(dest)){
-  pendingSource=active>=0?source:entryFor(a);
+  pendingSource=active>=0||active===-3?source:entryFor(a);
   return;
  }
  if(!/^(?:vol[2-8]|sample)\/(?:L[0-7]-\d{2}|index)\.html|^(?:search|symbols|spec)\.html/.test(dest))return;
  const target=new URL(dest,document.baseURI);
- const state=active>=0?{hash:location.hash,source}:entryFor(a);
+ const state=active>=0||active===-3?{hash:location.hash,source}:entryFor(a);
  state.path=target.pathname;
  try{sessionStorage.setItem('landau.iv.reader.entry',JSON.stringify(state))}catch{}
 },true);
@@ -347,14 +352,31 @@ function route(){
  flushScroll();
  const [key,part]=(location.hash.slice(1)||'home').split('/');
  active=key==='me'?-2:courses.findIndex(c=>c.key===key);
+ const row=active===-1&&window.landauIndex?.find(r=>r[0]===key);
+ if(row)active=-3;
+ $('desk').classList.toggle('outlineMode',!!row);
  $('me').hidden=active!==-2;
- $('home').hidden=active!==-1;$('desk').hidden=active<0;document.body.classList.toggle('study',active>=0);cancelAnimationFrame(frame);
- if(active===-2){
+ $('home').hidden=active!==-1;$('desk').hidden=active<0&&!row;document.body.classList.toggle('study',active>=0||!!row);cancelAnimationFrame(frame);
+ if(row||active>=0){
+  setCourseBack();window.scrollTo(0,0);
+  const from=part?.match(/^ch([0-9]+)$/);
+  if(from){
+   const back=$('courseBack');
+   back.href=(key[1]==='0'?'sample':'vol'+(+key[1]+1))+'/index.html#'+part;
+   back.textContent='← 返回本卷';back.onclick=null;
+  }
+ }
+ if(row){
+  $('paper').onscroll=null;
+  $('desk').classList.remove('focusReading');
+  $('left').innerHTML=$('right').innerHTML='';
+  window.LandauOutline(row,books[row[1]]);
+ }else if(active===-2){
   document.title='我的学习 · LANDAU IV';cards();
   LandauCenter.render({courses,learning,route:part,reportSave:()=>{reportSave();cards()}});
   window.scrollTo(0,0);
  }else if(active>=0){
-  setCourseBack();window.scrollTo(0,0);lesson(active);
+  lesson(active);
   if(part==='note'||part==='formula'){
    const step=part==='formula'?2:get(c.key)?.noteStep??s.step;
    const paper=$('paper');
@@ -367,7 +389,7 @@ function route(){
   }
  }
  else{document.title='LANDAU IV · 数理炼气篇';cards();if(!plate.dataset.ready){paint();plate.dataset.ready='1'}start();if(['home','books','waves','lessons','finder','volumes'].includes(key))$(key).scrollIntoView()}
- if(active<0){
+ if(active<0&&!row){
   const previous=restoreSource||source;
   source=null;restoreSource=null;pendingSource=null;
   if(previous)restoreList(previous);
@@ -405,8 +427,9 @@ function mountCatalog(rows){
   for(const d of found.slice(0,count)){
    const row=document.createElement('div');row.className='result';
    const code=document.createElement('em');code.textContent=d.id;
-   const link=document.createElement('a');link.href=d.path;link.textContent=d.title+' ↗';
-   const desc=document.createElement('small');desc.textContent='原文 · '+d.tags;link.append(desc);
+   const link=document.createElement('a');link.href='#'+d.id;
+   row.dataset.film=String(d.i);row.dataset.take=d.id.slice(-2);link.textContent=d.title+' ↗';
+   const desc=document.createElement('small');desc.textContent=(d.short?'互动实验':'章节导读')+' · '+d.tags;link.append(desc);
    row.append(code,link);
    if(d.short){
     const a=document.createElement('a');a.href='#'+d.id;a.className='short';a.textContent='互动短课 →';a.setAttribute('aria-label',d.short.title+'互动短课');row.append(a)

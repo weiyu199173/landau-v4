@@ -1,0 +1,74 @@
+// Course prose remains the plain-text fallback and the stable key for saved notes.
+(function(){
+ const tex=String.raw;
+ const exact={
+ 's = v₀² / (2a)':tex`s=\frac{v_0^2}{2a}`,
+ 's = |v₀|² / (2a)':tex`s=\frac{|v_0|^2}{2a}`,
+ '|v₀| / a':tex`\frac{|v_0|}{a}`,'|v₀| / 2':tex`\frac{|v_0|}{2}`,
+ '[s(1+h) − s(1)] / h = 2 + h':tex`\frac{s(1+h)-s(1)}{h}=2+h`,
+ 'u = (u′ + v) / (1 + u′v / c²)':tex`u=\frac{u'+v}{1+u'v/c^2}`,
+ '(c + v)/(1 + v/c) = c':tex`\frac{c+v}{1+v/c}=c`,
+ 'g(x) = f(x − a)':'g(x)=f(x-a)',
+ 'N = ⌊1 / ε⌋（本实验 ε ≤ 0.5）':tex`N=\left\lfloor\frac1\varepsilon\right\rfloor\quad(\varepsilon\le0.5)`,
+ 'N = max(1, ⌊1/ε⌋)':tex`N=\max(1,\lfloor 1/\varepsilon\rfloor)`,
+ 'i(x + iy) = −y + ix':'i(x+iy)=-y+ix',
+ 'x² + y² = ℓ²':tex`x^2+y^2=\ell^2`,
+ 'Δf / Δz = exp(−2iθ)':tex`\frac{\Delta f}{\Delta z}=\exp(-2i\theta)`,
+ 'Δt = d / c':tex`\Delta t=\frac dc`,
+ 'E = α + β + γ − 180°':tex`E=\alpha+\beta+\gamma-180^\circ`,
+ '∇²Φ = 4πGρ':tex`\nabla^2\Phi=4\pi G\rho`,
+ 'Δm = μ Δx':tex`\Delta m=\mu\,\Delta x`,
+ '4πr² dΦ/dr = 4πGM':tex`4\pi r^2\frac{d\Phi}{dr}=4\pi GM`,
+ 'Σ μv²Δx/2':tex`\sum\frac{\mu v^2\Delta x}{2}`,
+ '∫ μv² dx/2':tex`\int\frac{\mu v^2}{2}\,dx`,
+ 'f(t) = abs(t)':'f(t)=|t|','f(x) = √x':tex`f(x)=\sqrt x`,
+ 'uₓ=vᵧ':'u_x=v_y','f(z) = z̄':tex`f(z)=\bar z`
+ };
+ const symbols={'−':'-','′':"'",'₀₀':'_{00}','₀':'_0','ₙ':'_n','⁻²':'^{-2}','²':'^2','³':'^3','⁰':'^0','⁴':'^4','＞':'>','°':'^\\circ '};
+ for(const [i,key] of 'ΔΦ∇αβγπμεθℓρ≈≠≤×'.split('').entries())symbols[key]='\\'+'Delta Phi nabla alpha beta gamma pi mu varepsilon theta ell rho approx ne le times'.split(' ')[i]+' ';
+ const token=new RegExp(Object.keys(symbols).join('|')+'|sin|cos|exp','g');
+ const fixed=Object.keys(exact).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+ const expression=new RegExp(' *('+fixed+')|[a-zA-Z0-9ΔΦ∇αβγπμεθℓρ≈≠≤×−′₀ₙ⁻²³⁰⁴＞°=+()/|., -]+','gu');
+ function runs(s){
+  const list=[];
+  for(const m of s.matchAll(expression)){
+   const raw=m[0].trim();
+   if(!raw||(!exact[raw]&&(!/[a-zA-ZΔΦ∇αβγπμεθℓρ²³⁰⁴°=×−]/.test(raw)||/[a-zA-Z]{3}/.test(raw.replace(/sin|cos|exp/g,''))||/L\d-/.test(raw))))continue;
+   const code=exact[raw]||raw.replace(token,k=>symbols[k]||'\\'+k+' ');
+   list.push({raw,code,start:m.index+m[0].indexOf(raw)});
+  }
+  return list;
+ }
+ if(typeof document==='undefined'){module.exports={runs,exact};return}
+ if(!window.katex)return;
+ function render(root){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){
+   const p=node.parentElement;
+   if(!p||p.closest('.mathRun,svg,textarea,select,input,small,[lang=en],a,code'))continue;
+   const s=node.data,parts=runs(s);
+   if(!parts.length)continue;
+   const line=p.closest('[data-readable]');
+   if(line&&line.dataset.source==null)line.dataset.source=line.textContent;
+   let offset=0;
+   const out=document.createDocumentFragment();
+   for(const {raw,code,start} of parts){
+    const span=document.createElement('span');span.className='mathRun';
+    try{katex.render(code,span,{displayMode:p.matches('.eq,.formulaText,.equation>p'),throwOnError:true})}
+    catch{continue}
+    out.append(s.slice(offset,start),span);offset=start+raw.length;
+   }
+   if(offset){out.append(s.slice(offset));node.replaceWith(out)}
+  }
+ }
+ window.LandauMath=render;
+ const scope='#paper h2,#paper p,#paper summary,#paper .eq,#paper .choices button,#right .insight p,#right .insight details,#me .formulaText,#me .retryArea,#me .meRow:has(.retry)>p';
+ const update=()=>document.querySelectorAll(scope).forEach(render);
+ const observer=new MutationObserver(records=>{
+  if(records.every(r=>r.target.closest?.('svg,#number,#reading,textarea,#saved')))return;
+  observer.disconnect();update();watch();
+ });
+ function watch(){for(const id of ['paper','right','me'])observer.observe(document.getElementById(id),{childList:true,subtree:true})}
+ watch();
+})();

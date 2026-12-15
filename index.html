@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="v4/studio.css?v=436">
 <link rel="stylesheet" href="v4/center.css?v=434">
 <link rel="stylesheet" href="v4/space.css?v=437">
+<link rel="stylesheet" href="sample/assets/katex.css"><link rel="stylesheet" href="v4/reading.css">
 <body>
 <header><a class="brand" href="#home"><i>◎</i> LANDAU <em>IV</em></a><nav><a href="#lessons">互动课程</a><a href="#waves">实验室</a><a href="#books">全书检索</a><a href="#me">我的学习</a></nav><a id="courseBack" href="#lessons">← 返回课程</a><a class="go" id="resume" href="#L0-01">开始学习 ↗</a></header>
 <div id="saveAlert" role="alert" hidden></div>
@@ -34,11 +35,15 @@
 <footer class="wrap">LANDAU IV　·　数理炼气篇　 /　朱纯 著　　<a href="#home">返回顶部 ↑</a></footer></main>
 <div id="desk" hidden>
 <div class="bar"><button id="toc">☰ 目录</button><b id="crumb"></b><button id="focusMode">专注</button><button id="tools">工具栏</button></div>
-<div class="columns"><aside id="left"></aside><article id="paper"></article><aside id="right"></aside></div></div>
+<div class="readingModes" role="group" aria-label="阅读方式">
+<button data-read="guide">互动导学</button><button data-read="text">教材原文</button><button data-read="pair">对照阅读</button>
+<button id="pinText">定位原文段落</button><a id="fullText">独立阅读 ↗</a></div>
+<div class="columns"><aside id="left"></aside><article id="paper"></article><div id="original"></div><aside id="right"></aside></div></div>
 <noscript>互动实验需要 JavaScript。<a href="sample/index.html">阅读第一卷</a></noscript>
 <script src="v4/catalog.js?v=401"></script>
 <script src="v4/learning.js?v=434"></script>
 <script src="v4/center.js?v=437"></script>
 <script src="v4/courses.js?v=437"></script>
 <script src="v4/experiments.js?v=437"></script>
-<script src="v4/studio.js?v=437"></script></body></html>
+<script src="sample/assets/katex.min.js"></script><script src="v4/math.js"></script><script src="v4/reading.js"></script>
+<script src="v4/studio.js?v=438"></script></body></html>

@@ -129,7 +129,85 @@
     },true);
   }
 
+  function premiere(cover){
+    const title=cover.querySelector('h1'),first=cover.querySelector('.toc-item');
+    const volume=Number(first.getAttribute('href')[1])+1;
+    const prompts=['车向左开，刹车距离会是负数吗？','当时间间隔趋近于零，速度还剩下什么？','一根细线，怎样改变运动的自由度？','乘上一个虚数，平面为什么会旋转？','追着一束光飞行，你会看见什么？','如果电荷现在移动，远处何时知道？','三角形的内角和，能告诉我们空间的形状吗？','把一根弦分成无数段，运动方程会怎样改变？'];
+    const hero=document.createElement('section');
+    hero.className='premiere';
+    hero.innerHTML='<div class="cosmos"></div><canvas aria-hidden="true"></canvas><div class="opening"><div class="series"></div><div class="headline"></div><p></p><div class="launch"><a>开始互动导学 →</a><a>阅读第一节</a><a>章节目录 ↓</a></div></div><button type="button">暂停星轨</button>';
+    hero.querySelector('.series').textContent=cover.querySelector('.series').textContent;
+    hero.querySelector('.headline').append(title);
+    hero.querySelector('p').textContent=prompts[volume-1];
+    const links=hero.querySelectorAll('a');
+    links[0].href=SITE+'index.html#L'+(volume-1)+'-01';
+    links[1].href=first.href;
+    links[2].href='#'+cover.querySelector('.toc-ch').id;
+    cover.before(hero);
+    const canvas=hero.querySelector('canvas'),ctx=canvas.getContext('2d');
+    const still=matchMedia('(prefers-reduced-motion: reduce)'),toggle=hero.querySelector('button');
+    let paused=still.matches,visible=true,frame=0,t=0,last=0;
+    const stars=Array.from({length:400},()=>[Math.random(),Math.random(),Math.random()]);
+    function draw(now){
+      frame=0;
+      if(!visible)return;
+      if(!paused&&last)t+=Math.min(50,now-last)*.001;
+      last=now;
+      const box=hero.getBoundingClientRect(),w=box.width,h=box.height,d=Math.min(devicePixelRatio,1.6);
+      if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+        canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+      }
+      const p=paused?0:Math.max(0,-box.top/h);
+      hero.style.setProperty('--travel',p);
+      ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+      ctx.fillStyle='#e4faff';
+      for(const [x,y,z] of stars){
+        ctx.globalAlpha=.48+.4*Math.sin(t*(1+z)+32*x);
+        const r=.35+1.45*z*z;
+        ctx.fillRect(((x+t*z*.002)%1)*w,((y+p*z*.2)%1)*h,r,r);
+      }
+      ctx.translate(w*(w<700?.63:.75),h*(w<700?.28:.48)+p*h*.1);
+      ctx.rotate(-.42+.064*volume);
+      ctx.globalCompositeOperation='lighter';
+      for(let i=0;i<3;i++){
+        const a=Math.min(w*.46,h*.64)*(1+i*.22),b=a*(.24+.03*volume);
+        const phase=t*(.19+.075*i)+i*2.1+volume;
+        ctx.strokeStyle=i===1?'#ffcb88':'#8eeaff';
+        ctx.globalAlpha=.23;ctx.lineWidth=.8;ctx.beginPath();ctx.ellipse(0,0,a,b,0,0,Math.PI*2);ctx.stroke();
+        for(let j=0;j<72;j++){
+          const f=phase-j*.009,x=a*Math.cos(f),y=b*Math.sin(f);
+          ctx.globalAlpha=(1-j/72)*.85;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a*Math.cos(f+.01),b*Math.sin(f+.01));ctx.stroke();
+          if(j===0){
+            const light=ctx.createRadialGradient(x,y,0,x,y,24);
+            light.addColorStop(0,'white');light.addColorStop(.15,'#afffff');light.addColorStop(1,'#4dbfff00');
+            ctx.fillStyle=light;ctx.fillRect(x-24,y-24,48,48);
+          }
+        }
+      }
+      ctx.globalCompositeOperation='source-over';
+      if(!paused)queue();
+    }
+    function queue(){if(visible&&!frame)frame=requestAnimationFrame(draw)}
+    function motion(value){paused=value;toggle.textContent=paused?'播放星轨':'暂停星轨';queue()}
+    toggle.onclick=()=>motion(!paused);
+    still.addEventListener?.('change',()=>motion(still.matches));
+    new IntersectionObserver(([item])=>{visible=item.isIntersecting;queue()}).observe(hero);
+    window.addEventListener('resize',queue);
+    motion(paused);
+    if(/^#ch\d+$/.test(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+
   function mount() {
+    if(window.parent!==window && location.search==='?iv=embed'){
+      root.setAttribute('data-embedded','true');
+      document.addEventListener('click',function(e){
+        const a=e.target.closest('a[href]');
+        if(a && !a.getAttribute('href').startsWith('#'))a.target='_top';
+      },true);
+      return;
+    }
+    const cover=document.querySelector('main.cover');
+    if(cover && cover.querySelector('.toc-item') && cover.querySelector('.toc-ch'))premiere(cover);
     var head=document.querySelector('.lesson-head,.cover-grid');
     if(head && !document.querySelector('.iv-return')){
       var back=document.createElement('nav');

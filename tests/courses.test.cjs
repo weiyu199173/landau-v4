@@ -45,3 +45,22 @@ test('复平面四分之一圈及回到原位',()=>{
   assert.ok(read('L3-01',n).includes('('+x+', '+y+')'));
  }
 });
+test('单摆镜像与固定绳长',()=>{
+ for(let n=0;n<=80;n++){
+  const xy=a=>read('L2-01',a).match(/-?\d+\.\d+/g).map(Number);
+  const [x,y]=xy(n),[u,v]=xy(-n);
+  assert.ok(Math.abs(Math.hypot(x,y)-1)<.001&&x+u===0&&v===y);
+ }
+});
+test('共轭差商沿不同路径有不同极限',()=>{
+ for(const [a,z] of [[0,'(1, 0)'],[45,'(0, -1)'],[90,'(-1, 0)'],[135,'(0, 1)']])
+  assert.ok(read('L3-02',a).endsWith(z));
+});
+test('真空信号每微秒约传播三百米',()=>{
+ for(let t=0;t<=4;t++)assert.equal(read('L5-01',300*t),'单程约 '+t+'.000 μs');
+});
+test('球面八分之一的角盈',()=>assert.equal(read('L6-01',90),'内角和 270°　·　角盈 90°'));
+test('外部引力平方反比',()=>assert.match(read('L6-11',4),/0\.0625/));
+test('细分守恒总质量',()=>{
+ for(let n=2;n<=32;n++)assert.ok(Math.abs(n*Number(read('L7-01',n).split(' ')[1])-1)<.002);
+});

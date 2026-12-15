@@ -47,6 +47,25 @@ async function openFrame(html,width){
  await waitFrame(win);
  return {doc,win}
 }
+async function checkCards(width){
+ const frame=document.createElement('iframe');
+ frame.width=width;frame.title='原文卡片主题检查';
+ const loaded=new Promise(resolve=>frame.onload=resolve);
+ const css=['paper','symbols','glossary','glossary-extras','formula-card'];
+ const types=['gloss-panel','gloss-item','fc-panel','sym-card'];
+ frame.srcdoc='<meta charset="utf-8">'+css.map(f=>'<link rel="stylesheet" href="'+base.href+'assets/'+f+'.css">').join('')+
+  types.map(t=>'<div class="'+t+'">测试文本</div>').join('');
+ ui('viewport').replaceChildren(frame);await loaded;
+ const d=frame.contentDocument;
+ for(const [mode,color] of [['day','rgb(245, 249, 252)'],['night','rgb(20, 34, 58)']]){
+  d.documentElement.dataset.mode=mode;
+  for(const t of types){
+   const el=d.querySelector('.'+t),style=frame.contentWindow.getComputedStyle(el);
+   assert(style.backgroundColor===color,t+' '+mode+' 底色 '+style.backgroundColor);
+   assert(el.offsetWidth<=width,t+' 面板过宽');
+  }
+ }
+}
 async function runCase(html,width){
  const {doc,win}=await openFrame(html,width),id=k=>doc.getElementById(k);
  const check=name=>{
@@ -62,14 +81,14 @@ async function runCase(html,width){
  }
  assert(id('matches').textContent.includes('178'),'目录加载');
  check('首页');
- id('moreLessons').click();assert(id('cards').children.length===6,'展开六课');
+ id('moreLessons').click();assert(id('cards').children.length===12,'展开十二课');
  id('moreLessons').click();assert(id('cards').children.length===3,'收起短课');
  for(const p of [0,180,360]){
   id('phase').value=p;id('phase').dispatchEvent(new win.Event('input'));
   assert(id('amp').textContent===(p===180?'0.00 A':'2.00 A'),'合成波 '+p);
  }
  await nav('me');assert(!id('me').hidden&&id('me').textContent.includes('第一课'),'空状态');
- for(const [key,answer,limit,expect] of [['L0-01',0,0,'距离 0 m'],['L1-03',1,1,'2.01'],['L4-01',2,99,'1.99c'],['L0-07',2,-20,'向左'],['L1-01',0,5,'第 21 项'],['L3-01',1,270,'(0, -1)']]){
+ for(const [key,answer,limit,expect] of [['L0-01',0,0,'距离 0 m'],['L1-03',1,1,'2.01'],['L4-01',2,99,'1.99c'],['L0-07',2,-20,'向左'],['L1-01',0,5,'第 21 项'],['L3-01',1,270,'(0, -1)'],['L2-01',1,30,'0.500 m'],['L3-02',2,45,'(0, -1)'],['L5-01',0,900,'3.000 μs'],['L6-01',2,60,'240°'],['L6-11',0,2,'0.2500'],['L7-01',1,8,'0.1250']]){
   await nav(key);assert(!id('desk').hidden,'未进入 '+key);
   id('pre').children[0].click();
   id('slider').value=limit;id('slider').dispatchEvent(new win.Event('input'));
@@ -93,7 +112,7 @@ async function runCase(html,width){
   assert(id('note').value==='示例 '+key,'笔记串课');
   assert(id('paper').querySelector('mark')?.textContent===quote,'未定位原句');
  }
- await nav('me/notes');assert(doc.querySelectorAll('.myText').length===6,'笔记数量');
+ await nav('me/notes');assert(doc.querySelectorAll('.myText').length===12,'笔记数量');
  await nav('me/backup');
  const data={format:'landau-iv',version:1,lessons:{'L0-01':{note:'回归测试'}},last:'L0-01',goal:4};
  async function feed(content){
@@ -102,12 +121,12 @@ async function runCase(html,width){
   id('loadData').files=dt.files;await id('loadData').onchange();
  }
  await feed('{');assert(id('backupActions').hidden,'无效文件不能确认');
- await feed(JSON.stringify(data));assert(id('backupResult').textContent.includes('移除 5 节'),'预览移除数量');
+ await feed(JSON.stringify(data));assert(id('backupResult').textContent.includes('移除 11 节'),'预览移除数量');
  id('rejectData').click();assert(id('backupActions').hidden,'取消');
  await feed(JSON.stringify(data));id('acceptData').click();
  assert(id('goal').value==='4','替换未生效');
  id('restoreLast').click();id('acceptData').click();assert(id('goal').value==='2','撤销恢复目标');
- await nav('me/notes');assert(doc.querySelectorAll('.myText').length===6,'撤销恢复六条笔记');
+ await nav('me/notes');assert(doc.querySelectorAll('.myText').length===12,'撤销恢复十二条笔记');
 }
 ui('run').onclick=async()=>{
  ui('run').disabled=true;ui('log').replaceChildren();let pass=0;
@@ -116,7 +135,7 @@ ui('run').onclick=async()=>{
   assert(response.ok,'读取入口失败');const html=await response.text();
   for(const width of [320,390,768,1280,1440]){
    ui('state').textContent='检查 '+width+' px';
-   try{await runCase(html,width);describe(width+' px · 通过首页、六课、续学、笔记及备份恢复');pass++}
+   try{await checkCards(width);await runCase(html,width);describe(width+' px · 通过卡片明暗主题、首页、十二课、续学、笔记及备份恢复');pass++}
    catch(e){describe(width+' px · 未通过：'+e.message)}
   }
   ui('state').textContent=pass+' / 5 通过';

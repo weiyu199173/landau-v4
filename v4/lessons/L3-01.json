@@ -59,5 +59,13 @@
   "questionVersion": 1,
   "formulaId": "L3-01/core",
   "anchor": "s-L3-01-04",
-  "objective": "把乘以单位复数解释成复平面上的旋转。"
+  "objective": "把乘以单位复数解释成复平面上的旋转。",
+  "guide": {
+    "english": "Unit complex number",
+    "example": "从 1 出发，连续乘 i，依次到达 i、−1、−i、1。",
+    "symbols": "x、y 是实部和虚部，i² = −1。这里的复数没有单位。",
+    "condition": "乘数是 i，复平面实轴向右、虚轴向上。非零点逆时针转 90°。",
+    "pitfall": "乘以 2i 也会转 90°，但到原点的距离加倍。零点没有确定辐角。",
+    "related": "L3-02"
+  }
 }

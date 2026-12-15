@@ -2,9 +2,9 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LANDAU IV · 数理炼气篇</title>
 <meta name="description" content="从一个负号，到弯曲的时空。朱纯的交互数理课程。">
-<link rel="stylesheet" href="v4/studio.css">
+<link rel="stylesheet" href="v4/studio.css?v=401">
 <body>
-<header><a class="brand" href="#home"><i>◎</i> LANDAU <em>IV</em></a><nav><a href="#lessons">互动课程</a><a href="#waves">实验室</a><a href="#books">八卷全书</a></nav><a class="go" id="resume" href="#L0-01">开始学习 ↗</a></header>
+<header><a class="brand" href="#home"><i>◎</i> LANDAU <em>IV</em></a><nav><a href="#lessons">互动课程</a><a href="#waves">实验室</a><a href="#books">全书检索</a></nav><a class="go" id="resume" href="#L0-01">开始学习 ↗</a></header>
 <main id="home">
 <div id="film"><div class="frame"><canvas id="sky" aria-hidden="true"></canvas><div class="veil"></div>
 <div class="hero wrap"><div class="eyebrow">数理炼气篇　 /　朱纯 著</div>
@@ -20,10 +20,17 @@
 <div class="line"><label for="phase">相位差　<output id="angle"></output></label><input type="range" id="phase" min="0" max="360" value="90"><div><button data-p="0">0°</button> <button data-p="180">180°</button> <button data-p="360">360°</button></div></div></div>
 <p id="why"></p><a href="#lessons">进入互动课程 ↓</a></section>
 <section id="lessons" class="wrap"><div class="eyebrow">03　/　互动课程</div><h2>从你最想弄懂的问题开始。</h2><div id="cards"></div></section>
-<section id="books" class="wrap"><div class="eyebrow">04　/　原版教材</div><h2>八卷，从数轴到场论。</h2><div id="volumes"></div></section>
+<section id="books" class="wrap"><div class="eyebrow">04　/　原版教材</div><h2>八卷，从数轴到场论。</h2><div id="finder" hidden>
+<div class="filters"><input id="query" type="search" aria-label="检索全书" placeholder="输入标题、知识点或课号，如 光速、L1-03">
+<select id="volume" aria-label="按卷筛选"><option value="">全部八卷</option></select>
+<button id="only" aria-pressed="false">只看互动课</button><button id="clear">清空</button></div>
+<div class="line"><p role="status" id="matches"></p><a href="#volumes">浏览卷目录 ↓</a></div>
+<div id="results"></div><button id="more">加载更多 ↓</button></div>
+<div id="volumes"></div></section>
 <footer class="wrap">LANDAU IV　·　数理炼气篇　 /　朱纯 著　　<a href="#home">返回顶部 ↑</a></footer></main>
 <div id="desk" hidden>
 <div class="bar"><button id="toc">☰ 目录</button><b id="crumb"></b><button id="focusMode">专注</button><button id="tools">工具栏</button></div>
 <div class="columns"><aside id="left"></aside><article id="paper"></article><aside id="right"></aside></div></div>
 <noscript>互动实验需要 JavaScript。<a href="sample/index.html">阅读第一卷</a></noscript>
-<script src="v4/studio.js"></script></body></html>
+<script src="v4/catalog.js?v=401"></script>
+<script src="v4/studio.js?v=401"></script></body></html>

@@ -71,21 +71,33 @@ function graph(i,n){
  const v=n/100;
  return [line(60,202,560,202,'#708694')+line(60,202,60,12,'#708694')+line(60,110,560,18,gold)+line(60,110,560,110,mint)+line(60+n*5,202,60+n*5,110-v*92,'#aac4cc')+dot(60+n*5,110-v*92,gold)+dot(60+n*5,110,mint)+txt(30,116,'c')+txt(30,25,'2c')+txt(60,233,0)+txt(310,233,'v / c')+txt(560,233,1)+txt(178,44,'光的预测速度'),'经典 '+(1+v).toFixed(2)+'c　·　相对论 '+((1+v)/(1+v)).toFixed(2)+'c']
 }
-const prefix='landau.iv.studio.',mem={};
-function get(k){if(Object.hasOwn(mem,k))return mem[k];try{return JSON.parse(localStorage.getItem(prefix+k))??mem[k]}catch{return mem[k]}}
-function put(k,v){mem[k]=v;try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}catch{return false}}
+const learning=LandauLearning.create(courses);
+const get=id=>learning.get(id);
+function reportSave(){
+ const status=learning.status();
+ if($('saved'))$('saved').textContent=status.message;
+ $('saveAlert').hidden=status.saved&&!status.notice;
+ $('saveAlert').textContent=$('saveAlert').hidden?'':status.message
+}
 function cards(){
  $('cards').innerHTML=courses.map((c,i)=>'<a class="card" href="#'+c.key+'"><small>'+c.book+'　/　'+c.key+'</small><svg viewBox="0 0 600 250" aria-hidden="true">'+graph(i,c.init)[0]+'</svg><h3>'+c.title+'</h3><p>'+c.q+'</p><span>'+(get(c.key)?.post===c.right?'已通过 · 回顾':get(c.key)?'继续学习':'进入课程')+'　→</span></a>').join('');
- const c=courses.find(c=>get('last')===c.key);if(c){$('resume').href='#'+c.key;$('resume').textContent='继续学习 ↗'}
+ $('resume').href='#L0-01';$('resume').textContent='开始学习 ↗';const c=courses.find(c=>get('last')===c.key);if(c){$('resume').href='#'+c.key;$('resume').textContent='继续学习 ↗'}
 }
 let c,s,tool='解释',compact=matchMedia('(max-width:1050px)');
 const panel=(side,hide)=>$('desk').classList.toggle('hide'+side,hide);
-function save(){const ok=put(c.key,s);if($('saved'))$('saved').textContent=ok?'答案与笔记已保存在此浏览器':'仅在本次打开期间保留'}
+let scrollTimer;
+function save(){
+ clearTimeout(scrollTimer);scrollTimer=null;
+ learning.update(c.key,s);reportSave()
+}
+function flushScroll(){if(scrollTimer)save()}
+window.addEventListener('pagehide',flushScroll);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushScroll()});
 function side(name){
  tool=name;
  $('right').innerHTML='<div class="line">'+['解释','推导','笔记'].map(t=>'<button data-tab="'+t+'" class="'+(t===name?'active':'')+'">'+t+'</button>').join('')+'</div>'+
  (name==='解释'?'<small>本节概念</small><h3>'+c.term+'</h3><p>'+c.def+'</p><small>关键公式</small><p>'+c.eq+'</p>':name==='推导'?'<h3>'+c.title+'</h3>'+c.steps.map((t,i)=>'<p>0'+(i+1)+'　'+t+'</p>').join(''):'<label for="note">我的笔记 · '+c.key+'</label><textarea id="note" placeholder="记下你的推导或疑问…"></textarea>')+'<small id="saved"></small><button id="close">收起工具栏 →</button>';
- if($('note')){$('note').value=s.note||'';$('note').oninput=e=>{s.note=e.target.value;save()}}
+ if($('note')){$('note').value=s.note||'';$('note').oninput=e=>{s.note=e.target.value;s.updated=Date.now();save()}}
  all('[data-tab]').forEach(b=>b.onclick=()=>side(b.dataset.tab));on('close',()=>{panel('R',true);$('tools').focus()});save()
 }
 function showTool(name){panel('R',false);if(compact.matches)panel('L',true);side(name);$('right').scrollTop=0}
@@ -98,7 +110,7 @@ function choices(field){
  const pre=field==='pre',opts=pre?c.opts:c.answers,tips=pre?c.tips:c.hints,answer=pre?c.correct:c.right;
  $(field).innerHTML=opts.map((v,i)=>'<button aria-pressed="'+(s[field]===i)+'" class="'+(s[field]===i?'selected':'')+'">'+String.fromCharCode(65+i)+'　'+v+'</button>').join('');
  const k=s[field];$(field+'Msg').textContent=k==null?'':(k===answer?'判断正确。':'再想一步。')+tips[k];
- Array.from($(field).children).forEach((b,i)=>b.onclick=()=>{s[field]=i;choices(field);$(field).children[i].focus({preventScroll:true});save()});
+ Array.from($(field).children).forEach((b,i)=>b.onclick=()=>{learning.answer(c.key,field,i);s[field]=i;choices(field);$(field).children[i].focus({preventScroll:true});save()});
  $('finish').hidden=s.post!==c.right;
 }
 function lesson(i){
@@ -111,7 +123,7 @@ function lesson(i){
   if([0,1,2,3].includes(old.step))s.step=old.step;
   if(Number.isFinite(old.scroll)&&old.scroll>=0)s.scroll=old.scroll;
  }
- put('last',c.key);cards();document.title=c.title+' · LANDAU IV';
+ learning.visit(c.key);cards();document.title=c.title+' · LANDAU IV';
  const steps=['先做预测','动手验证','逐步推导','独立练习'];
  $('crumb').textContent=c.book+'　/　'+c.title;
  $('left').innerHTML='<small>互动短课　 /　03</small>'+courses.map((d,j)=>'<a class="'+(i===j?'active':'')+'" href="#'+d.key+'">0'+(j+1)+'　'+d.title+'</a>').join('')+'<small>本课步骤</small>'+steps.map((v,j)=>'<button data-step="'+j+'">0'+(j+1)+'　'+v+'</button>').join('')+'<a href="#books">原版八卷目录 ↗</a>';
@@ -127,7 +139,7 @@ function lesson(i){
  function highlight(){all('[data-step]').forEach((b,j)=>b.classList.toggle('active',s.step===j))}
  function jump(j){paper.scrollTop=j?$('s'+j).getBoundingClientRect().top-paper.getBoundingClientRect().top+paper.scrollTop-22:0;if(compact.matches){panel('L',true);$('s'+j).tabIndex=-1;$('s'+j).focus({preventScroll:true})}}
  all('[data-step]').forEach((b,j)=>b.onclick=()=>jump(j));paper.onscroll=null;paper.scrollTop=s.scroll||0;highlight();
- paper.onscroll=()=>{if(active<0)return;s.scroll=paper.scrollTop;s.step=steps.reduce((k,_,j)=>$('s'+j).getBoundingClientRect().top<paper.getBoundingClientRect().top+90?j:k,0);if(paper.scrollTop+paper.clientHeight>=paper.scrollHeight-2)s.step=3;highlight();put(c.key,s)};
+ paper.onscroll=()=>{if(active<0)return;s.scroll=Math.max(0,paper.scrollTop);s.step=steps.reduce((k,_,j)=>$('s'+j).getBoundingClientRect().top<paper.getBoundingClientRect().top+90?j:k,0);if(paper.scrollTop+paper.clientHeight>=paper.scrollHeight-2)s.step=3;highlight();clearTimeout(scrollTimer);scrollTimer=setTimeout(save,180)};
  $('focusMode').textContent='专注';$('left').scrollTop=0;$('right').scrollTop=0
 }
 on('toc',()=>{$('desk').classList.toggle('hideL');if(compact.matches)panel('R',true)});
@@ -135,6 +147,7 @@ on('tools',()=>{$('desk').classList.toggle('hideR');if(compact.matches)panel('L'
 on('focusMode',()=>{const hide=$('focusMode').textContent==='专注';panel('L',hide);panel('R',hide);$('focusMode').textContent=hide?'恢复':'专注'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active>=0){panel('R',true);if(compact.matches)panel('L',true);$('tools').focus()}});
 function route(){
+ flushScroll();
  const key=location.hash.slice(1)||'home';active=courses.findIndex(c=>c.key===key);
  $('home').hidden=active>=0;$('desk').hidden=active<0;document.body.classList.toggle('study',active>=0);cancelAnimationFrame(frame);
  if(active>=0){window.scrollTo(0,0);lesson(active)}
@@ -143,6 +156,12 @@ function route(){
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(active<0){paint();start()}else delete plate.dataset.ready},200)});
 compact.addEventListener('change',()=>{panel('L',compact.matches);panel('R',compact.matches)});
 window.addEventListener('hashchange',route);
+window.addEventListener('storage',event=>{
+ if(event.key===LandauLearning.KEY||event.key===null){
+  $('saveAlert').hidden=false;
+  $('saveAlert').textContent='其他页面的学习记录已变化。请先复制未保存的笔记，再刷新。'
+ }
+});
 // Safe local search. Keep original volume links even when the index cannot load.
 function mountCatalog(rows){
  if(!Array.isArray(rows)||!rows.length||!$('finder'))return;
@@ -183,4 +202,5 @@ function mountCatalog(rows){
  render();$('finder').hidden=false;
 }
 route();
+reportSave();
 mountCatalog(window.landauIndex);

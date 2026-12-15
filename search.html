@@ -25,26 +25,29 @@
 .sr-empty{color:var(--muted);font-family:var(--sans);font-size:14px;padding:18px 0}
 @media (max-width:720px){.sr-page{padding:30px 16px 70px}}
 </style>
+<script src="assets/paper.js"></script>
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="index.html"><b>从初中到朗道场论</b><span>搜索</span></a>
+  <a class="brand" href="index.html"><b>LANDAU IV</b><span>搜索</span></a>
   <nav class="topnav" aria-label="导航">
-    <a href="index.html">总目录</a>
+    <a href="index.html#books">八卷目录</a>
     <a href="symbols.html">符号</a>
   </nav>
   <div class="readbar" aria-hidden="true"><i></i></div>
 </header>
 
 <main class="sr-page">
+<div class="utilityScene" aria-hidden="true"><img src="v4/scenes/5.svg" alt=""><span>LANDAU IV　 /　正文索引</span></div>
+
   <h1>全书搜索</h1>
   <p class="intro">按标题、节名与正文片段检索，结果直接跳到对应小节。索引由 178 节正文生成，不收录公式源码。</p>
   <label class="sr-box">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;color:var(--muted)"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
-    <input id="q" type="search" placeholder="输入关键词：拉格朗日 / 光锥 / 度规 / 双摆 …" autocomplete="off" aria-label="搜索全书">
+    <input id="q" aria-label="搜索教材正文" type="search" placeholder="输入关键词：拉格朗日 / 光锥 / 度规 / 双摆 …" autocomplete="off">
   </label>
-  <p class="sr-meta" id="meta"></p>
+  <p class="sr-meta" id="meta" role="status"></p>
   <div id="out"></div>
 </main>
 
@@ -94,7 +97,7 @@
   }
 
   q.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(run, 120); });
-  q.focus();
+  if(window.matchMedia("(pointer:fine)").matches)q.focus({preventScroll:true});
   run();
 })();
 </script>

@@ -44,3 +44,6 @@
  .study .go{display:none}.study nav a[href="#books"]{display:none}
 }
 @media(max-width:390px){header .go{display:none}header .brand{font-size:15px}}
+#noteAnchor{display:block;max-width:100%;width:100%;min-height:44px;margin:8px 0 20px;border:1px solid #406477;background:#102836;color:#eef8f8;font:inherit;border-radius:8px}
+#paper mark{background:#ffe19a;color:#182a2b}
+#me blockquote{margin:12px 0;padding:8px 14px;color:#b4d9da;border-left:2px solid var(--a)}

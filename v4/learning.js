@@ -16,7 +16,7 @@ function create(courses,open=()=>localStorage){
    step:x=>[0,1,2,3].includes(x),noteStep:x=>[0,1,2,3].includes(x),scroll:x=>Number.isFinite(x)&&x>=0,
    pre:x=>Number.isInteger(x)&&x>=0&&x<c.opts.length,
    post:x=>Number.isInteger(x)&&x>=0&&x<c.answers.length,
-   note:x=>typeof x==='string',favorite:x=>typeof x==='boolean',
+   note:x=>typeof x==='string',noteAnchor:x=>x===null||(isObject(x)&&Object.keys(x).length===2&&Number.isSafeInteger(x.index)&&x.index>=0&&typeof x.quote==='string'&&x.quote.length>0&&x.quote.length<=1000),favorite:x=>typeof x==='boolean',
    visited:stamp,updated:stamp,reviewed:stamp,self:x=>['初识','理解','能独立应用'].includes(x),
    events:x=>Array.isArray(x)&&x.every(e=>isObject(e)&&stamp(e.at)&&
     ['pre','post'].includes(e.kind)&&e.version===1&&tests[e.kind](e.choice)&&

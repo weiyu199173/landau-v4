@@ -109,7 +109,11 @@ function render({courses,learning,route,reportSave}){
     const row=block();
     row.innerHTML=label(x)+'<p class="myText"></p><a href="#'+x.c.key+'/note">回到笔记位置 ↗</a>';
     row.querySelector('.myText').textContent=x.r.note;
-    return {row,text:[x.c.key,x.c.title,x.r.note].join(' ').toLowerCase()}
+    if(x.r.noteAnchor){
+     const quote=document.createElement('blockquote');quote.textContent=x.r.noteAnchor.quote;
+     row.querySelector('.myText').before(quote)
+    }
+    return {row,text:[x.c.key,x.c.title,x.r.note,x.r.noteAnchor?.quote].join(' ').toLowerCase()}
    });
    el('noteSearch').oninput=e=>{
     const q=e.target.value.trim().toLowerCase();

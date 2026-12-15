@@ -105,3 +105,11 @@ test('收藏、自评、目标和中文笔记可导出恢复',()=>{
  const db=fixture().load();db.update(a,{favorite:true,self:'理解',note:'<b>笔记</b>'});db.goal(5);
  const other=fixture().load();other.replace(db.exportText());assert.deepEqual(other.data(),db.data());assert.throws(()=>other.goal(8));
 });
+test('笔记原句与索引零可以随备份恢复，异常坐标拒绝写入',()=>{
+ const db=fixture().load(),noteAnchor={index:0,quote:'把向右定为正方向。'};
+ db.update(a,{note:'方向',noteAnchor,noteStep:0});
+ const other=fixture().load();other.replace(db.exportText());
+ assert.deepEqual(other.get(a).noteAnchor,noteAnchor);
+ assert.throws(()=>other.update(a,{noteAnchor:{index:-1,quote:'异常'}}));
+ assert.equal(other.get(a).noteStep,0);
+});

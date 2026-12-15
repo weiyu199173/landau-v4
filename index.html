@@ -6,8 +6,9 @@
 <link rel="stylesheet" href="v4/center.css?v=434">
 <link rel="stylesheet" href="v4/space.css?v=437">
 <link rel="stylesheet" href="sample/assets/katex.css"><link rel="stylesheet" href="v4/reading.css">
+<link rel="stylesheet" href="v4/cinema.css">
 <body>
-<header><a class="brand" href="#home"><i>◎</i> LANDAU <em>IV</em></a><nav><a href="#lessons">互动课程</a><a href="#waves">实验室</a><a href="#books">全书检索</a><a href="#me">我的学习</a></nav><a id="courseBack" href="#lessons">← 返回课程</a><a class="go" id="resume" href="#L0-01">开始学习 ↗</a></header>
+<header><a class="brand" href="#home"><i>◎</i> LANDAU <em>IV</em></a><nav><a href="#lessons">互动课程</a><a href="#waves">实验室</a><a href="#books">全书课堂</a><a href="#me">我的学习</a></nav><a id="courseBack" href="#lessons">← 返回课程</a><a class="go" id="resume" href="#L0-01">开始学习 ↗</a></header>
 <div id="saveAlert" role="alert" hidden></div>
 <main id="me" class="wrap" hidden></main>
 <main id="home">
@@ -18,18 +19,18 @@
 <a class="cta" href="#lessons">选择一节课　 ↗</a> <a class="quiet" href="#waves">体验波的叠加 ↓</a></div>
 <div class="caption wrap"><a href="#waves">↓　滚动探索</a><small>01　/　引力与光　·　概念影像</small><button id="motion">暂停动效</button></div>
 </div></div>
-<section id="waves" class="wrap"><div class="eyebrow">02　/　波动实验室</div><h2>两列波相遇，<br>为什么会安静下来？</h2>
+<section id="waves" class="wrap"><div class="backdrop" aria-hidden="true" data-film="5"></div><div class="eyebrow">02　/　波动实验室</div><h2>两列波相遇，<br>为什么会安静下来？</h2>
 <p>两列同频、等幅、同向传播的波。拖动相位差，让白色的合成波消失。</p>
 <div class="scope"><div class="line"><span>第一列波</span><em>第二列波</em><b>合成振幅　<output id="amp"></output></b></div>
 <svg id="wave" viewBox="0 0 900 250" role="img" aria-label="两列正弦波和它们的叠加"></svg>
 <div class="line"><label for="phase">相位差　<output id="angle"></output></label><input type="range" id="phase" min="0" max="360" value="90"><div><button data-p="0">0°</button> <button data-p="180">180°</button> <button data-p="360">360°</button></div></div></div>
 <p id="why"></p><a href="#lessons">进入互动课程 ↓</a></section>
-<section id="lessons" class="wrap"><div class="eyebrow">03　/　互动课程</div><h2>从你最想弄懂的问题开始。</h2><div id="cards"></div><button id="moreLessons" style="margin-top:24px" aria-controls="cards" hidden>查看全部互动短课</button></section>
-<section id="books" class="wrap"><div class="eyebrow">04　/　原版教材</div><h2>八卷，从数轴到场论。</h2><div id="atlas" hidden></div><div id="finder" hidden>
+<section id="lessons" class="wrap"><div class="backdrop" aria-hidden="true" data-film="2"></div><div class="eyebrow">03　/　互动课程</div><h2>从你最想弄懂的问题开始。</h2><div id="cards"></div><button id="moreLessons" style="margin-top:24px" aria-controls="cards" hidden>查看全部互动短课</button></section>
+<section id="books" class="wrap"><div class="backdrop" aria-hidden="true" data-film="6"></div><div class="eyebrow">04　/　全书课堂</div><h2>八卷，从数轴到场论。</h2><div id="atlas" hidden></div><div id="finder" hidden>
 <div class="filters"><input id="query" type="search" aria-label="检索全书" placeholder="输入标题、知识点或课号，如 光速、L1-03">
 <select id="volume" aria-label="按卷筛选"><option value="">全部八卷</option></select>
 <button id="only" aria-pressed="false">只看互动课</button><button id="clear">清空</button></div>
-<div class="line"><p role="status" id="matches"></p><a href="#volumes">浏览卷目录 ↓</a></div>
+<div class="line"><p role="status" id="matches"></p><a href="#volumes">按卷探索 ↓</a></div>
 <div id="results"></div><button id="more">加载更多 ↓</button></div>
 <div class="readerLinks"><a href="search.html">检索教材正文 ↗</a><a href="symbols.html">查看符号表 ↗</a><a href="spec.html">阅读与操作说明 ↗</a></div><div id="volumes"></div></section>
 <footer class="wrap">LANDAU IV　·　数理炼气篇　 /　朱纯 著　　<a href="#home">返回顶部 ↑</a></footer></main>
@@ -45,5 +46,5 @@
 <script src="v4/center.js?v=437"></script>
 <script src="v4/courses.js?v=437"></script>
 <script src="v4/experiments.js?v=437"></script>
-<script src="sample/assets/katex.min.js"></script><script src="v4/math.js"></script><script src="v4/reading.js"></script>
-<script src="v4/studio.js?v=438"></script></body></html>
+<script src="sample/assets/katex.min.js"></script><script src="v4/math.js"></script><script src="v4/reading.js?v=439"></script>
+<script src="v4/cinema.js"></script><script src="v4/studio.js?v=439"></script></body></html>

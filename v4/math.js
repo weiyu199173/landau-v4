@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "N = d²(d²−1)/12":"N=\\frac{d^2(d^2-1)}{12}",
+ "Δα = S/R²":"\\Delta\\alpha=S/R^2",
  "s = Rθ":"s=R\\theta",
  "Γᶿᵣθ = 1/r":"\\Gamma^\\theta_{r\\theta}=1/r",
  "ω(v) = ωᵢvⁱ":"\\omega(v)=\\omega_i v^i",

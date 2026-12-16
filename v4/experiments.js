@@ -599,6 +599,14 @@ function render(model,n){
   const a=n/1,f=x=>x*Math.PI/180-2*Math.sin(x*Math.PI/360),lo=0/1,hi=90/1,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
   return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'圆心角（度） · 弧弦差',(X,Y,c,m)=>c(f)+m(a,f(a))),'弧弦差 '+fmt(f(a))+' · 圆心角（度） '+fmt(a));
  }
+ if(model==='sphereTransport'){
+  const a=n/10,f=x=>x/4,lo=0/10,hi=30/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'围成面积 · 转角（弧度）',(X,Y,c,m)=>c(f)+m(a,f(a))),'转角（弧度） '+fmt(f(a))+' · 围成面积 '+fmt(a));
+ }
+ if(model==='curvatureCount'){
+  const a=n/1,f=x=>Math.round(x*x*(x*x-1)/12),lo=2/1,hi=8/1,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'空间维数 · 独立分量',(X,Y,c,m)=>c(f)+m(a,f(a))),'独立分量 '+fmt(f(a))+' · 空间维数 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

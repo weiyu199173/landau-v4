@@ -109,8 +109,8 @@
 |L3-22|4|[变分法：驻值、自然边界与 Rayleigh–Ritz](../vol4/L3-22.html)|第四卷 10|[互动短课](../index.html#L3-22)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-23|4|[综合：从弦振动到场](../vol4/L3-23.html)|第四卷 11|[互动短课](../index.html#L3-23)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-01|5|[相对性原理与光速不变](../vol5/L4-01.html)|试样|[样板](https://weiyu199173.github.io/landau-v4/#L4-01)|待迁移|—|—|—|
-|L4-02|5|[同时性的相对性](../vol5/L4-02.html)|按章|—|待迁移|—|—|—|
-|L4-03|5|[时间膨胀与双生子佯谬](../vol5/L4-03.html)|按章|—|待迁移|—|—|—|
+|L4-02|5|[同时性的相对性](../vol5/L4-02.html)|第五卷 01|[互动短课](../index.html#L4-02)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L4-03|5|[时间膨胀与双生子佯谬](../vol5/L4-03.html)|第五卷 01|[互动短课](../index.html#L4-03)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-04|5|[长度收缩与杆–洞佯谬](../vol5/L4-04.html)|按章|—|待迁移|—|—|—|
 |L4-05|5|[洛伦兹变换的推导](../vol5/L4-05.html)|按章|—|待迁移|—|—|—|
 |L4-06|5|[速度合成与光行差](../vol5/L4-06.html)|按章|—|待迁移|—|—|—|

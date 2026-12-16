@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "Δt = Δτ/√(1−β²)":"\\Delta t=\\frac{\\Delta\\tau}{\\sqrt{1-\\beta^2}}",
+ "Δt′ = −γvΔx/c²":"\\Delta t'=-\\gamma v\\Delta x/c^2",
  "K/E = sin² φ，U/E = cos² φ":"\\frac KE=\\sin^2\\varphi,\\qquad\\frac UE=\\cos^2\\varphi",
  "R(a) = (1+4a²)/(1+a²)":"R(a)=\\frac{1+4a^2}{1+a^2}",
  "exp[−λ(x²+x⁴)] ≈ exp(−λx²)":"e^{-\\lambda(x^2+x^4)}\\approx e^{-\\lambda x^2}",

@@ -12,7 +12,7 @@
  .card .trailer{margin:0 -22px;order:-1;border-radius:0}
  .card small{position:absolute;left:16px;top:16px;z-index:1;background:#070f1dcc;color:#f4e3c0;padding:4px 10px;border:1px solid #ffffff2e;border-radius:20px}
  .trailer:after,.reel:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0c1525,transparent 44%)}
- .trailer .orbitImage,.atlasView .orbitImage{z-index:-3}
+ .coursePlate .orbitImage,.trailer .orbitImage,.atlasView .orbitImage{z-index:-3}
  #atlasView{min-height:clamp(380px,40vw,570px)}
  #atlasView:after{background:linear-gradient(0deg,#050b18 2%,#060d1dbd 24%,transparent 68%)}
  #atlasView a:first-child{background:#99f2df;color:#031e28;border-radius:26px;padding:0 18px}
@@ -58,4 +58,16 @@
  #results .result>.short{position:relative}
  #results .result:focus-within{outline:1px solid #83e7e0;border-radius:12px}
  .cover#intro{scroll-margin-top:80px}
+}
+@media screen{
+ #paper .coursePlate{height:clamp(136px,17vw,225px)}
+ #paper .coursePlate .filmPlate{object-position:64% 40%}
+ #paper .fineTune{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+ #paper .fineTune button{min-width:44px;padding:7px 12px;font-size:15px}
+ #paper .fineTune input{min-width:0;width:92px;max-width:100%;min-height:44px;border-radius:10px;background:#102338;border:1px solid #7188a2;color:#f4faff;font:16px system-ui;padding:5px}
+ #paper .fineTune button:disabled{opacity:.55;cursor:default}
+ #paper #labNotice,#paper #compareReadout{color:#ffe5ad;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+ #paper #compareReadout{padding:12px;background:#1b2a43;border-left:2px solid #ffcc83}
+ #paper #clearValue{margin:8px 0;font-size:14px}
+ #paper #reading{display:block}
 }

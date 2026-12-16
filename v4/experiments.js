@@ -471,6 +471,14 @@ function render(model,n){
   const r=n/10,f=x=>1-x*x;
   return result(f(r),chart2(0,2,-3,1,'场强比 · 归一化不变量',(X,Y,c,m)=>c(f)+m(r,f(r))),(r===1?'零型 · 无消场系':r<1?'磁型 · 消电速度比 '+fmt(r):'电型 · 消磁速度比 '+fmt(1/r))+' · 不变量比 '+fmt(f(r)));
  }
+ if(model==='chargeFlux'){
+  const i=n/10,f=x=>1-x;
+  return result(f(i),chart2(-3,3,-2,4,'右端电流 (A) · 电荷变化率',(X,Y,c,m)=>c(f)+m(i,f(i))),'变化率 '+fmt(f(i))+' C/s · 左端 1 A');
+ }
+ if(model==='slowAction'){
+  const b=n/100,f=x=>1-Math.sqrt(1-x*x),g=x=>x*x/2;
+  return result(f(b),chart2(0,.95,0,.75,'速度比 · 移去常数后的量',(X,Y,c,m)=>c(f)+c(g,gold)+m(b,f(b),mint)+m(b,g(b))),'精确 '+fmt(f(b))+' · 近似 '+fmt(g(b))+' · 差 '+fmt(f(b)-g(b)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

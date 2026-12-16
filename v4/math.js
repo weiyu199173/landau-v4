@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "J = ∮ p dq / (2π) = E/ω":"J=\\frac{1}{2\\pi}\\oint p\\,dq=\\frac{E}{\\omega}",
+ "q(t) = q₀ + p₀t，p(t) = p₀":"q(t)=q_0+p_0t,\\qquad p(t)=p_0",
  "E − H = mu²":"E-H=mu^2",
  "q̇ = p，ṗ = −q，q² + p² = 1":"\\dot q=p,\\qquad\\dot p=-q,\\qquad q^2+p^2=1",
  "H(p) = pv − v² = p²/4":"H(p)=pv-v^2=\\frac{p^2}{4}",

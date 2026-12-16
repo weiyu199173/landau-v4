@@ -314,6 +314,14 @@ function render(model,n){
   const u=n/10,e=x=>2+x*x/2,h=x=>2-x*x/2;
   return result(e(u)-h(u),chart2(-3,3,-3,7,'竖直速度 · 能量 (J)',(X,Y,c,m)=>c(e)+c(h,gold)+line(X(u),Y(e(u)),X(u),Y(h(u)),'white')+m(u,e(u),mint)+m(u,h(u))),'差值 '+fmt(e(u)-h(u))+' J · E '+fmt(e(u))+' · H '+fmt(h(u)));
  }
+ if(model==='phaseShear'){
+  const t=n/10,box=(s,c)=>{const x=100+96*s;return line(100,180,196,180,c)+line(196,180,x+96,84,c)+line(x+96,84,x,84,c)+line(x,84,100,180,c)},a=(1+t)-t;
+  return result(a,txt(300,31,'横轴位置 · 纵轴动量')+box(0,mint)+box(t,gold)+txt(300,226,'底 1 · 高 1'),'面积 '+fmt(a)+' · 水平跨度 '+fmt(1+t));
+ }
+ if(model==='orbitAction'){
+  const e=n/10,b=Math.sqrt(2*e),a=b/2,area=Math.PI*a*b,ellipse=(r,c)=>trace(t=>[300+17*r*Math.cos(t),128-34*r*Math.sin(t)],0,2*Math.PI,c);
+  return result(area/(2*Math.PI),txt(300,22,'相平面 · 固定角频率 2')+line(160,128,440,128,axisColor)+line(300,30,300,232,axisColor)+ellipse(Math.SQRT2,mint)+ellipse(b,gold)+dot(300+34*a,128,'white')+txt(460,135,'q')+txt(328,51,'p'),'作用量 '+fmt(area/(2*Math.PI))+' · 面积 '+fmt(area));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

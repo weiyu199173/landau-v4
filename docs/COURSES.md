@@ -83,8 +83,8 @@
 |L2-15|3|[勒让德变换：从速度到动量](../vol3/L2-15.html)|第三卷 07|[互动短课](../index.html#L2-15)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L2-16|3|[哈密顿正则方程与相空间](../vol3/L2-16.html)|第三卷 08|[互动短课](../index.html#L2-16)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L2-17|3|[哈密顿量为什么不必等于能量](../vol3/L2-17.html)|第三卷 08|[互动短课](../index.html#L2-17)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L2-18|3|[泊松括号、守恒量与刘维尔定理](../vol3/L2-18.html)|按章|—|待迁移|—|—|—|
-|L2-19|3|[正则变换与作用量–角变量](../vol3/L2-19.html)|按章|—|待迁移|—|—|—|
+|L2-18|3|[泊松括号、守恒量与刘维尔定理](../vol3/L2-18.html)|第三卷 09|[互动短课](../index.html#L2-18)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L2-19|3|[正则变换与作用量–角变量](../vol3/L2-19.html)|第三卷 09|[互动短课](../index.html#L2-19)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-01|4|[复数、复平面与欧拉公式](../vol4/L3-01.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L3-01)|待迁移|Codex IV-local|—|仅短课，整课待审|
 |L3-02|4|[解析函数与柯西–黎曼条件](../vol4/L3-02.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L3-02)|待迁移|Codex IV-local|—|仅短课，整课待审|
 |L3-03|4|[复积分与柯西定理](../vol4/L3-03.html)|按章|—|待迁移|—|—|—|

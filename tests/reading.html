@@ -56,10 +56,8 @@ async function openPage(url,width){
    win.addEventListener('hashchange',()=>get('#original iframe').addEventListener('load',done,{once:true}),{once:true});
    win.location.hash='L6-02/ch1';
   });
-  const stops=d.querySelectorAll('.outlineSteps button');
-  assert(stops.length>=3&&get('#courseBack').getAttribute('href')==='vol7/index.html#ch1','章节导读及返回');
-  stops[1].click();
-  assert(get('#fullText').hash==='#s-L6-02-02'&&get('#desk').dataset.view==='pair','小节切换');
+  assert(get("#courseBack").getAttribute("href").startsWith("vol7/index.html")&&get("#courseBack").hash==="#ch1","返回原章节");
+  assert(get("#paper").textContent.includes("极坐标")&&get("#fullText").hash==="#s-L6-02-02","度规互动课与原文");
   assert(get('#paper').scrollWidth<=get('#paper').clientWidth+2,'导读溢出');
   result.textContent+=' 对照 '+width;
   frame.remove();

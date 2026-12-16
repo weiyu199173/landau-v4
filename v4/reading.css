@@ -27,3 +27,6 @@
 }
 }
 @media print{.readingModes,#original{display:none}}
+#original{position:relative;min-height:0}
+#original iframe{position:absolute;inset:0}
+.readerStatus{position:absolute;inset:8px 10px auto;background:#102138;color:#cdece9;padding:10px 14px;border-radius:10px;font-size:14px;pointer-events:none}

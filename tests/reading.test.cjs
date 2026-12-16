@@ -46,3 +46,22 @@ test('全书 178 节可以在课堂按第一段定位，八卷目录只用有效
  assert.ok(studio.includes("link.href='#'+d.id"));
  assert.ok(!studio.includes('link.href=d.path'));
 });
+test('首次打开原文立即对照，字体迟到、手动阅读和隐藏恢复',async()=>{
+ const queue=[],events={},controls=['text','pair','guide'].map(read=>({dataset:{read},setAttribute(){}}));
+ let offset=300,resolve;
+ const win={scrollY:0,scrollTo({top}){this.scrollY=top}};
+ const heading={isConnected:true,getBoundingClientRect:()=>({top:offset-win.scrollY})};
+ const doc={getElementById:()=>heading,fonts:{ready:new Promise(r=>resolve=r)},addEventListener:(t,f)=>events[t]=f,
+  documentElement:{clientWidth:360},elementFromPoint:()=>({closest:()=>heading})};
+ const frame={contentDocument:doc,contentWindow:win,clientHeight:300,isConnected:true,setAttribute(){},removeAttribute(){}};
+ const nodes={desk:{dataset:{},querySelectorAll:()=>controls,querySelector:()=>controls[2]},original:{replaceChildren(){},append(){}},fullText:{},pinText:{}};
+ const context={window:{},document:{getElementById:k=>nodes[k],createElement:t=>t==='iframe'?frame:{remove(){},setAttribute(){}}},requestAnimationFrame:f=>queue.push(f)};
+ require('node:vm').runInNewContext(read('v4/reading.js'),context);
+ context.window.LandauReading({key:'L2-02',url:'vol3',anchor:'s-L2-02-03'});
+ const flush=()=>{while(queue.length)queue.shift()()};
+ controls[0].onclick();controls[1].onclick();frame.onload();flush();
+ assert.equal(win.scrollY,284);
+ offset=480;resolve();await Promise.resolve();flush();assert.equal(win.scrollY,464);
+ win.scrollY=550;controls[2].onclick();offset=600;controls[1].onclick();flush();assert.equal(win.scrollY,670);
+ nodes.pinText.onclick();events.wheel();win.scrollY=730;flush();assert.equal(win.scrollY,730);
+});

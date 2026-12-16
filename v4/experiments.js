@@ -194,6 +194,14 @@ function render(model,n){
   const a=1-1/n;
   return result(a,chart2(1,20,0,1,'横轴 x · 平方倒数',(X,Y,c,m)=>c(x=>1/(x*x))+line(X(n),Y(0),X(n),Y(1/n**2),gold)+m(n,1/n**2,gold)),'已积 '+fmt(a)+' · 尾部 '+fmt(1/n));
  }
+ if(model==='gradientWalk'){
+  const a=n*Math.PI/180,v=3*Math.cos(a)+4*Math.sin(a);
+  return result(v,wheel(a,Math.atan2(4,3)),'坡度 '+fmt(v)+' · 最大值 5');
+ }
+ if(model==='chainPath'){
+  const a=n/10,p=a*a,v=p+2*a*a;
+  return result(v,chart2(-2,2,0,12,'时间 t · 第一项与总变化率',(X,Y,c,m)=>c(t=>t*t)+c(t=>3*t*t,gold)+line(X(a),Y(p),X(a),Y(v),'white')+m(a,p,mint)+m(a,v)),'总变化率 '+fmt(v)+' · 分项 '+fmt(p)+' + '+fmt(2*p));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

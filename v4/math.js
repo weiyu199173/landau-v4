@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "dz/dt = y x′ + x y′ = 3t²":"\\frac{dz}{dt}=y\\,x'+x\\,y'=3t^2",
+ "Dᵤf = 3 cos θ + 4 sin θ":"D_{\\mathbf u}f=3\\cos\\theta+4\\sin\\theta",
  "∫₁ᴿ x⁻² dx = 1 − 1/R":"\\int_1^R x^{-2}\\,dx=1-\\frac1R",
  "A(b) = ∫₀ᵇ (x − x²) dx":"A(b)=\\int_0^b(x-x^2)\\,dx",
  "∫ x exp(x) dx = (b−1)exp(b)+1 （0 到 b）":"\\int_0^b xe^x\\,dx=(b-1)e^b+1",

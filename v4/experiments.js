@@ -169,6 +169,15 @@ function render(model,n){
   const x=n/10,s=[];let v=0;for(let i=0;i<12;i++){v+=x**i;s.push(v)}
   return result(v,chart2(1,12,Math.floor(Math.min(0,...s)),Math.ceil(Math.max(2,...s)),'项数 → 部分和',(X,Y,c,m)=>s.map((y,i)=>m(i+1,y,i%2?gold:mint)).join('')),(n===-10?'交替':Math.abs(n)<10?'收敛':'发散')+' · 第 12 个部分和 '+fmt(v));
  }
+ if(model==='primitive'){
+  const a=n/10;
+  return result(4+a,chart2(0,3,-3,12,'时间 (s) → 位置 (m)',(X,Y,c,m)=>c(t=>t*t)+c(t=>t*t+a,gold)+m(2,4+a)),'第 2 秒末 '+fmt(4+a)+' m · 速度 4 m/s');
+ }
+ if(model==='riemann'){
+  let s=0;
+  const svg=chart2(0,1,0,1,'右端点矩形与平方曲线',(X,Y,c)=>{let r='';for(let k=1;k<=n;k++){const h=(k/n)**2;s+=h/n;r+='<rect x="'+X((k-1)/n)+'" y="'+Y(h)+'" width="'+458/n+'" height="'+154*h+'" fill="#ffbf7733" stroke="#ffbf77"/>'}return r+c(t=>t*t)});
+  return result(s,svg,'右端点和 '+fmt(s)+' · 高估 '+fmt(s-1/3));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

@@ -26,6 +26,16 @@ function wheel(a,b=0){
   line(300,122,X(a),Y(a),gold)+line(X(a),Y(a),X(a),122,'#936938')+dot(X(a),Y(a),gold)+txt(455,129,'x')+txt(328,26,'y');
 }
 const axisColor='#708694';
+// Volume II. Use fixed scales, with a movable marker for the current parameter.
+function chart2(lo,hi,min,max,label,draw){
+ const X=x=>68+470*(x-lo)/(hi-lo),Y=y=>204-154*(y-min)/(max-min);
+ const grid=line(68,50,68,204,axisColor)+line(68,204,538,204,axisColor)+
+ (min<0&&max>0?line(68,Y(0),538,Y(0),axisColor):'')+
+ (lo<0&&hi>0?line(X(0),50,X(0),204,axisColor):'');
+ const curve=(f,c=mint,a=lo,b=hi)=>trace(t=>[X(t),Y(f(t))],a,b,c);
+ const mark=(x,y,c=gold)=>dot(X(x),Y(y),c);
+ return txt(300,26,label)+grid+txt(33,56,fmt(max))+txt(33,210,fmt(min))+txt(68,234,fmt(lo))+txt(538,234,fmt(hi))+draw(X,Y,curve,mark);
+}
 function render(model,n){
  const rad=n*Math.PI/180,axis='#708694';
  if(model==='intersect'){
@@ -127,6 +137,14 @@ function render(model,n){
  if(model==='pendulumScale'){
   const scale=Math.sqrt(n/1000),T=2*Math.PI*scale;
   return result(T,txt(85,80,'尺度')+txt(85,160,'周期')+line(145,74,145+100*scale,74,mint)+line(145,154,145+100*T,154,gold)+txt(300,219,'同一标度 · 每格 1 秒')+[0,1,2,3,4].map(i=>txt(145+i*100,44,i)).join(''),'尺度 '+fmt(scale)+' s · 周期 '+fmt(T)+' s · 比值 '+fmt(T/scale));
+ }
+ if(model==='patchPoint'){
+  const h=n/10;
+  return result(Math.abs(h-2),chart2(0,2,-1,4,'输入 x → 函数值',(X,Y,c,m)=>c(t=>1+t)+circle(X(1),Y(2),10)+m(1,h)),'极限 2 · 补入 '+h+' · '+(n===20?'连续':'未接上'));
+ }
+ if(model==='productRule'){
+  const t=n/10,w=1+2*t,l=2+t;
+  return result(w+2*l,chart2(0,4,0,22,'时间 (s) → 面积增长率 (m²/s)',(X,Y,c,m)=>c(s=>1+2*s)+c(s=>4+2*s,gold)+c(s=>5+4*s,'white')+m(t,w+2*l,'white')),'青 '+fmt(w)+' · 金 '+fmt(2*l)+' · 合计 '+fmt(w+2*l)+' m²/s');
  }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.

@@ -53,12 +53,12 @@ async function openPage(url,width){
   const win=frame.contentWindow;
   await new Promise(done=>{
    win.addEventListener('hashchange',()=>get('#original iframe').addEventListener('load',done,{once:true}),{once:true});
-   win.location.hash='L1-02/ch1';
+   win.location.hash='L2-02/ch1';
   });
   const stops=d.querySelectorAll('.outlineSteps button');
-  assert(stops.length>=3&&get('#courseBack').getAttribute('href')==='vol2/index.html#ch1','章节导读及返回');
+  assert(stops.length>=3&&get('#courseBack').getAttribute('href')==='vol3/index.html#ch1','章节导读及返回');
   stops[1].click();
-  assert(get('#fullText').hash==='#s-L1-02-02'&&get('#desk').dataset.view==='pair','小节切换');
+  assert(get('#fullText').hash==='#s-L2-02-02'&&get('#desk').dataset.view==='pair','小节切换');
   assert(get('#paper').scrollWidth<=get('#paper').clientWidth+2,'导读溢出');
   result.textContent+=' 对照 '+width;
   frame.remove();

@@ -39,9 +39,9 @@
 |L0-29|1|[鼓包往前跑](../sample/L0-29.html)|双课 14|[互动短课](../index.html#L0-29)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-30|1|[单位先开口](../sample/L0-30.html)|双课 14|[互动短课](../index.html#L0-30)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-01|2|[越来越近，算不上一句话](../vol2/L1-01.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L1-01)|待迁移|Codex IV-local|—|仅短课，整课待审|
-|L1-02|2|[在哪儿断，就在哪儿补](../vol2/L1-02.html)|按章|—|待迁移|—|—|—|
+|L1-02|2|[在哪儿断，就在哪儿补](../vol2/L1-02.html)|第二卷 01|[互动短课](../index.html#L1-02)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-03|2|[切线从哪儿来](../vol2/L1-03.html)|试样|[样板](https://weiyu199173.github.io/landau-v4/#L1-03)|待迁移|—|—|—|
-|L1-04|2|[四则运算的导数账本](../vol2/L1-04.html)|按章|—|待迁移|—|—|—|
+|L1-04|2|[四则运算的导数账本](../vol2/L1-04.html)|第二卷 01|[互动短课](../index.html#L1-04)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-05|2|[再导一次](../vol2/L1-05.html)|按章|—|待迁移|—|—|—|
 |L1-06|2|[山顶在哪儿](../vol2/L1-06.html)|按章|—|待迁移|—|—|—|
 |L1-07|2|[用多项式冒充一切](../vol2/L1-07.html)|按章|—|待迁移|—|—|—|

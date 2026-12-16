@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "(uv)′ = u′v + uv′":"(uv)'=u'v+uv'",
+ "lim (x²−1)/(x−1) = 2":"\\lim_{x\\to1}\\frac{x^2-1}{x-1}=2",
  "T = C√(L/g)":"T=C\\sqrt{\\frac{L}{g}}",
  "v = fλ":"v=f\\lambda",
  "x = 2 cos(πt/2)":"x=2\\cos\\left(\\frac{\\pi t}{2}\\right)",

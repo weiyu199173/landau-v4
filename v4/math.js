@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "B/Bₛ 分段取 x 或 1/x":"\\frac{B}{B_s}=\\begin{cases}x&0\\le x\\le1\\\\1/x&x>1\\end{cases}",
+ "B(z)/B(0) = (1+u²)⁻³ᐟ²":"\\frac{B(z)}{B(0)}=(1+u^2)^{-3/2}",
  "I = n abs(q) A vᴅ":"I=n\\lvert q\\rvert A v_d",
  "∇·A + (1/c)∂φ/∂t = 0":"\\nabla\\cdot\\mathbf A+\\frac1c\\frac{\\partial\\phi}{\\partial t}=0",
  "E = −∇φ − (1/c)∂A/∂t":"\\mathbf E=-\\nabla\\phi-\\frac1c\\frac{\\partial\\mathbf A}{\\partial t}",

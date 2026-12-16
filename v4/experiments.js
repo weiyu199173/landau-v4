@@ -362,6 +362,14 @@ function render(model,n){
   const a=Math.abs(n-8*Math.round(n/8)),f=k=>t=>Math.cos(2*Math.PI*k*t);
   return result(a,chart2(0,1,-1.2,1.2,'时间 (s) · 采样与折叠',(X,Y,c,m)=>c(f(n))+c(f(a),gold)+Array.from({length:9},(_,i)=>m(i/8,f(n)(i/8),'white')).join('')),'折回 '+a+' Hz · 采样率 8 Hz');
  }
+ if(model==='pdeKind'){
+  const a=n/10,d=-a,s=Math.sqrt(Math.max(d,0));
+  return result(d,chart2(-2,2,-2,6,'特征斜率 · 特征多项式',(X,Y,c,m)=>c(t=>t*t+a)+(d<0?'':m(s,0)+m(-s,0))),(d>0?'双曲型':d<0?'椭圆型':'抛物型')+' · 判别式 '+fmt(d));
+ }
+ if(model==='splitWave'){
+  const t=n/10,f=x=>Math.max(0,1-Math.abs(x))/2,l=x=>f(x+t),r=x=>f(x-t),u=x=>l(x)+r(x);
+  return result(u(0),chart2(-4,4,0,1.1,'位置 · 弦位移',(X,Y,c,m)=>c(l,mint,-t-1,1-t)+c(r,gold,t-1,t+1)+'<g stroke-dasharray="6 5">'+c(u,'white')+'</g>'+m(-t,u(-t),mint)+m(t,u(t))),'中心 '+fmt(u(0))+' · 两分量中心间距 '+fmt(2*t));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

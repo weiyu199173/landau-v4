@@ -97,8 +97,8 @@
 |L3-10|4|[拉普拉斯变换](../vol4/L3-10.html)|第四卷 04|[互动短课](../index.html#L3-10)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-11|4|[用变换法解微分方程](../vol4/L3-11.html)|第四卷 05|[互动短课](../index.html#L3-11)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-12|4|[采样定理与不确定性](../vol4/L3-12.html)|第四卷 05|[互动短课](../index.html#L3-12)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L3-13|4|[二阶线性偏微分方程的分类](../vol4/L3-13.html)|按章|—|待迁移|—|—|—|
-|L3-14|4|[波动方程与达朗贝尔解](../vol4/L3-14.html)|按章|—|待迁移|—|—|—|
+|L3-13|4|[二阶线性偏微分方程的分类](../vol4/L3-13.html)|第四卷 06|[互动短课](../index.html#L3-13)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L3-14|4|[波动方程与达朗贝尔解](../vol4/L3-14.html)|第四卷 06|[互动短课](../index.html#L3-14)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-15|4|[热传导方程与分离变量](../vol4/L3-15.html)|按章|—|待迁移|—|—|—|
 |L3-16|4|[拉普拉斯方程与边值问题](../vol4/L3-16.html)|按章|—|待迁移|—|—|—|
 |L3-17|4|[Sturm–Liouville 理论：本征函数的统一框架](../vol4/L3-17.html)|按章|—|待迁移|—|—|—|

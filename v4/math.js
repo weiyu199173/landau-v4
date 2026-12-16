@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "u(x,t) = [f(x−t)+f(x+t)]/2":"u(x,t)=\\frac{f(x-t)+f(x+t)}2",
+ "D = B² − AC = −C":"D=B^2-AC=-C",
  "fₐ = minₘ abs(f − 8m)":"f_a=\\min_{m\\in\\mathbb Z}\\lvert f-8m\\rvert",
  "A(k,t) = exp(−k²t)":"A(k,t)=e^{-k^2 t}",
  "F(s) = 1/(s−1)":"F(s)=\\frac{1}{s-1},\\quad\\Re s>1",

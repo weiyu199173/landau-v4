@@ -575,6 +575,14 @@ function render(model,n){
   const a=n/10,f=x=>(1-x*x)/(1+x*x);
   return result(f(a),chart2(0,2,-1,1,'反向波振幅比 · 能流比',(X,Y,c,m)=>c(f)+m(a,f(a))),'能流比 '+fmt(f(a))+' · 总能量密度比 '+fmt(1+a*a));
  }
+ if(model==='larmorHarmonic'){
+  const a=n/10,f=x=>x**4,g=x=>x*x;
+  return result(f(a),chart2(.5,2,0,16,'频率比 · 功率与加速度振幅比',(X,Y,c,m)=>c(f)+c(g,gold)+m(a,f(a),mint)+m(a,g(a))),'功率比 '+fmt(f(a))+' · 加速度振幅比 '+fmt(g(a)));
+ }
+ if(model==='beamingWidth'){
+  const a=1/n,y=420*Math.tan(a);
+  return result(a,txt(300,25,'瞬时速度方向与特征半角')+line(82,135,502,135,mint)+line(82,135,502,135-y,gold)+line(82,135,502,135+y,gold)+dot(82,135,mint),'半角约 '+fmt(a)+' rad · 全角约 '+fmt(2*a)+' rad');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

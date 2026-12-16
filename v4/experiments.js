@@ -543,6 +543,14 @@ function render(model,n){
   const a=n/10,f=x=>1/x;
   return result(f(a),chart2(.5,4,0,2,'截面积比 · 漂移速率比',(X,Y,c,m)=>c(f)+m(a,f(a))),'漂移速率比 '+fmt(f(a))+' · 电流比 '+fmt(a*f(a)));
  }
+ if(model==='loopAxis'){
+  const a=n/10,f=x=>1/(1+x*x)**1.5;
+  return result(f(a),chart2(-3,3,0,1.1,'轴向距离比 · 磁场比',(X,Y,c,m)=>c(f)+m(a,f(a))),'磁场比 '+fmt(f(a)));
+ }
+ if(model==='wireProfile'){
+  const a=n/10,f=x=>x<=1?x:1/x;
+  return result(f(a),chart2(0,3,0,1.1,'径向距离比 · 场强比',(X,Y,c,m)=>c(f,mint,0,1)+c(f,gold,1,3)+m(a,f(a))),'场强比 '+fmt(f(a))+' · 电流占比 '+fmt(Math.min(1,a*a)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

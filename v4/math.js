@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "tᵣ = t − R/c":"t_r=t-\\frac{R}{c}",
+ "U = LI²/(2c²)":"U=\\frac{LI^2}{2c^2}",
  "B/Bₛ 分段取 x 或 1/x":"\\frac{B}{B_s}=\\begin{cases}x&0\\le x\\le1\\\\1/x&x>1\\end{cases}",
  "B(z)/B(0) = (1+u²)⁻³ᐟ²":"\\frac{B(z)}{B(0)}=(1+u^2)^{-3/2}",
  "I = n abs(q) A vᴅ":"I=n\\lvert q\\rvert A v_d",

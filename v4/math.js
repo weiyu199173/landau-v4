@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "v = (4 + u)/3":"v=\\frac{4+u}{3}",
+ "v = √(2gh)":"v=\\sqrt{2gh}",
  "N = m(g + a)":"N=m(g+a)",
  "v̄ = Δx/Δt":"\\bar v=\\frac{\\Delta x}{\\Delta t}",
  "W = Fs cos θ":"W=Fs\\cos\\theta",

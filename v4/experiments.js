@@ -226,6 +226,14 @@ function render(model,n){
   const f=t=>2+(n/10-2)*Math.exp(-t);
   return result(f(1),chart2(0,5,-1,5,'时间 t · 储量 y',(X,Y,c,m)=>c(()=>2,gold)+c(f)+m(1,f(1))),'一个时间单位后 '+fmt(f(1))+' · 平衡值 2');
  }
+ if(model==='initialSpeed'){
+  const v=n/10,f=t=>Math.cos(t)+v*Math.sin(t),a=Math.hypot(1,v);
+  return result(a,chart2(0,6.3,-2.5,2.5,'时间 t · 振动位移',(X,Y,c,m)=>c(Math.cos)+c(f,gold)+m(Math.PI/2,v)),'振幅 '+fmt(a)+' · 四分之一周期位移 '+fmt(v));
+ }
+ if(model==='responsePeak'){
+  const f=w=>1/Math.hypot(1-w*w,.4*w),w=n/100;
+  return result(f(w),chart2(0,2,0,3,'驱动角频率 · 稳态位移振幅',(X,Y,c,m)=>line(X(1),Y(0),X(1),Y(3),axisColor)+c(f)+m(w,f(w))),'振幅 '+fmt(f(w))+' · 固有角频率 1');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

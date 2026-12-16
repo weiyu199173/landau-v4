@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "vᵍ = k/√(k²+m²)":"v_g=\\frac{k}{\\sqrt{k^2+m^2}}",
+ "Δs² = Δt² − Δx²":"\\Delta s^2=\\Delta t^2-\\Delta x^2",
  "S = R²(α+β+γ−π)":"S=R^2(\\alpha+\\beta+\\gamma-\\pi)",
  "ΔLₓ − ΔLᵧ = hL":"\\Delta L_x-\\Delta L_y=hL",
  "q = (1+3w)/2":"q=\\frac{1+3w}{2}",

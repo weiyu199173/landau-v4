@@ -186,6 +186,14 @@ function render(model,n){
   const b=n/10,A=t=>t*Math.exp(t),B=t=>A(t)-Math.expm1(t);
   return result(B(b),chart2(0,2,0,15,'上限 b → 边界项与积分',(X,Y,c,m)=>c(A)+c(B,gold)+line(X(b),Y(A(b)),X(b),Y(B(b)),'white')+m(b,B(b))),'边界 '+fmt(A(b))+' · 扣除 '+fmt(Math.expm1(b))+' · 积分 '+fmt(B(b)));
  }
+ if(model==='areaGap'){
+  const b=n/100,A=b*b/2-b**3/3;
+  return result(A,chart2(0,1,0,1,'横轴 x · 直线与平方曲线',(X,Y,c,m)=>trace(t=>[X(t),Y(t)],0,b,'#47888e')+Array.from({length:65},(_,i)=>{const x=b*i/64;return line(X(x),Y(x),X(x),Y(x*x),'#346071')}).join('')+c(t=>t)+c(t=>t*t,gold)+line(X(b),Y(b),X(b),Y(b*b),'white')),'面积 '+fmt(A)+' · 高度差 '+fmt(b-b*b));
+ }
+ if(model==='tailArea'){
+  const a=1-1/n;
+  return result(a,chart2(1,20,0,1,'横轴 x · 平方倒数',(X,Y,c,m)=>c(x=>1/(x*x))+line(X(n),Y(0),X(n),Y(1/n**2),gold)+m(n,1/n**2,gold)),'已积 '+fmt(a)+' · 尾部 '+fmt(1/n));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

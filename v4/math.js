@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "∫₁ᴿ x⁻² dx = 1 − 1/R":"\\int_1^R x^{-2}\\,dx=1-\\frac1R",
+ "A(b) = ∫₀ᵇ (x − x²) dx":"A(b)=\\int_0^b(x-x^2)\\,dx",
  "∫ x exp(x) dx = (b−1)exp(b)+1 （0 到 b）":"\\int_0^b xe^x\\,dx=(b-1)e^b+1",
  "∫ 2x cos(x²) dx = sin(b²) （0 到 b）":"\\int_0^b 2x\\cos(x^2)\\,dx=\\sin(b^2)",
  "Sₙ = Σ (k/n)²/n":"S_n=\\frac1n\\sum_{k=1}^n\\left(\\frac{k}{n}\\right)^2",

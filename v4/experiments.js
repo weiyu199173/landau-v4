@@ -6,6 +6,30 @@ function path(fn,color,width=3,max=600){let pts='';for(let x=0;x<=max;x+=2)pts+=
 const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+c+'"/>',txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" font-size="21" fill="#d5ebef" text-anchor="middle">'+s+'</text>',line=(x,y,u,v,c)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="3"/>';
 function render(model,n){
  const rad=n*Math.PI/180,axis='#708694';
+ if(model==='flight'){
+  const x=t=>60+120*t,y=h=>210-7*h;
+  const delta=Math.sqrt(Math.max(0,(20-n)/5));
+  const times=n>20?[]:n===20?[2]:[2-delta,2+delta];
+  const curve='<path d="M60 210 Q300 -70 540 210" fill="none" stroke="'+mint+'" stroke-width="4"/>';
+  const marks=times.map(t=>line(x(t),y(n),x(t),210,'#8cabc1')+dot(x(t),y(n),gold)).join('');
+  const ticks=[0,1,2,3,4].map(t=>txt(x(t),238,t)).join('');
+  const svg=line(60,210,551,210,axis)+line(60,210,60,24,axis)+txt(54,19,'高度 / m')+txt(577,238,'t/s')+ticks+curve+
+    line(60,y(n),540,y(n),gold)+txt(31,y(n)+7,n)+marks;
+  return [svg,'目标 '+n+' m　·　'+(times.length?times.length+' 个时刻　'+times.map(t=>+t.toFixed(3)+' s').join('、'):'无交点，最高只有 20 m')];
+ }
+ if(model==='tolerance'){
+  // All comparisons use tenths of a millimetre, including both endpoints.
+  const d=n-5000,ok=Math.abs(d)<=10,x=300+12*d;
+  const ticks=[498,499,500,501,502].map(l=>{
+   const u=300+120*(l-500);
+   return line(u,128,u,151,axis)+txt(u,179,l);
+  }).join('');
+  const svg=txt(300,32,'允许范围 499 – 501 mm')+
+   '<rect x="180" y="63" width="240" height="80" rx="4" fill="#16434c"/>'+
+   line(45,139,555,139,axis)+ticks+line(180,139,420,139,mint)+dot(180,139,mint)+dot(420,139,mint)+
+   line(300,85,x,85,gold)+line(x,85,x,130,gold)+dot(x,85,gold)+txt(x,70,(n/10).toFixed(1))+txt(300,225,'实测长度 / mm');
+  return [svg,'偏差 '+(d>0?'+':'')+d/10+' mm　·　距离 '+Math.abs(d)/10+' mm　·　'+(ok?'合格':'超差')];
+ }
  if(model==='pendulum'){
   const x=Math.sin(rad),y=Math.cos(rad);
   return ['<path d="M100 26a200 200 0 0 0 400 0" fill="none" stroke="'+axis+'"/>'+line(300,26,300,226,axis)+line(300,26,300+x*200,26+y*200,mint)+dot(300,26,gold)+dot(300+x*200,26+y*200,gold)+txt(470,222,'ℓ = 1 m'),

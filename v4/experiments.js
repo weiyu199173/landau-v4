@@ -104,6 +104,14 @@ function render(model,n){
   const F=60*(10+n/10);
   return result(F,txt(92,85,'重力')+txt(92,163,'支持力')+line(160,78,400,78,mint)+line(160,156,160+.4*F,156,gold)+txt(300,220,'线长表示力的大小 · 单位 N'),'重力 600 N · 支持力 '+F.toFixed(0)+' N');
  }
+ if(model==='energyDrop'){
+  const k=2*n,v=Math.sqrt(k);
+  return result(v,txt(300,55,'机械能 100 J')+line(60,120,540,120,mint)+line(60,120,60+4.8*k,120,gold)+dot(60+4.8*k,120,gold)+txt(300,184,'动能 '+k+' J · 势能 '+(100-k)+' J'),'动能 '+k+' J · 势能 '+(100-k)+' J · 速率 '+fmt(v)+' m/s');
+ }
+ if(model==='stick'){
+  const u=n/10,v=(4+u)/3,b=4+u*u/2,a=1.5*v*v;
+  return result(v,txt(300,40,'总动量 '+fmt(4+u)+' kg·m/s')+txt(83,107,'碰前')+txt(83,171,'碰后')+line(140,100,140+33*b,100,mint)+line(140,164,140+33*a,164,gold)+txt(300,226,'动能 (J) · 同一比例'),'共同速度 '+fmt(v)+' m/s · 动能 '+fmt(b)+' → '+fmt(a)+' J');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

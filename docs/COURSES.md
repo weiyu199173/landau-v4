@@ -127,8 +127,8 @@
 |L4-17|5|[场强张量与两个不变量](../vol5/L4-17.html)|第五卷 08|[互动短课](../index.html#L4-17)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-18|5|[麦克斯韦方程的四维形式](../vol5/L4-18.html)|第五卷 09|[互动短课](../index.html#L4-18)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-19|5|[相对论作用量与通往电动力学](../vol5/L4-19.html)|第五卷 09|[互动短课](../index.html#L4-19)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L4-20|5|[能量、动量与能动张量](../vol5/L4-20.html)|按章|—|待迁移|—|—|—|
-|L4-21|5|[加速电荷为什么辐射](../vol5/L4-21.html)|按章|—|待迁移|—|—|—|
+|L4-20|5|[能量、动量与能动张量](../vol5/L4-20.html)|第五卷 10|[互动短课](../index.html#L4-20)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L4-21|5|[加速电荷为什么辐射](../vol5/L4-21.html)|第五卷 10|[互动短课](../index.html#L4-21)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-22|5|[相对论性流体：从粒子到连续介质](../vol5/L4-22.html)|按章|—|待迁移|—|—|—|
 |L4-23|5|[全卷复盘：四维语言的最小清单](../vol5/L4-23.html)|按章|—|待迁移|—|—|—|
 |L5-01|6|[超距作用为什么不可接受：场的引入](../vol6/L5-01.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L5-01)|待迁移|Codex IV-local|—|仅短课，整课待审|

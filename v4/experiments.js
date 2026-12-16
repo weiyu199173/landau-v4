@@ -479,6 +479,14 @@ function render(model,n){
   const b=n/100,f=x=>1-Math.sqrt(1-x*x),g=x=>x*x/2;
   return result(f(b),chart2(0,.95,0,.75,'速度比 · 移去常数后的量',(X,Y,c,m)=>c(f)+c(g,gold)+m(b,f(b),mint)+m(b,g(b))),'精确 '+fmt(f(b))+' · 近似 '+fmt(g(b))+' · 差 '+fmt(f(b)-g(b)));
  }
+ if(model==='fluidBoost'){
+  const b=n/100,g=x=>1/(1-x*x),f=x=>4*g(x)/3-1/3;
+  return result(f(b),chart2(-.8,.8,0,3.6,'速度比 · 实验室能量密度',(X,Y,c,m)=>c(f)+c(g,gold)+m(b,f(b),mint)+m(b,g(b))),'能量密度 '+fmt(f(b))+' · 无压 '+fmt(g(b)));
+ }
+ if(model==='larmorRatio'){
+  const a=n/10,f=x=>x*x;
+  return result(f(a),chart2(-3,3,0,9,'加速度比 · 总辐射功率比',(X,Y,c,m)=>c(f)+m(a,f(a))),'功率比 '+fmt(f(a))+' · 加速度比 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

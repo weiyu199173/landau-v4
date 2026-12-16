@@ -34,8 +34,8 @@
 |L0-24|1|[九成的错在漏画一个力](../sample/L0-24.html)|双课 11|[互动短课](../index.html#L0-24)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-25|1|[只看两头的账](../sample/L0-25.html)|双课 12|[互动短课](../index.html#L0-25)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-26|1|[两本账，各管一段](../sample/L0-26.html)|双课 12|[互动短课](../index.html#L0-26)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L0-27|1|[箭头一直在转](../sample/L0-27.html)|按章|—|待迁移|—|—|—|
-|L0-28|1|[影子在来回走](../sample/L0-28.html)|按章|—|待迁移|—|—|—|
+|L0-27|1|[箭头一直在转](../sample/L0-27.html)|双课 13|[互动短课](../index.html#L0-27)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L0-28|1|[影子在来回走](../sample/L0-28.html)|双课 13|[互动短课](../index.html#L0-28)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-29|1|[鼓包往前跑](../sample/L0-29.html)|按章|—|待迁移|—|—|—|
 |L0-30|1|[单位先开口](../sample/L0-30.html)|按章|—|待迁移|—|—|—|
 |L1-01|2|[越来越近，算不上一句话](../vol2/L1-01.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L1-01)|待迁移|Codex IV-local|—|仅短课，整课待审|

@@ -378,6 +378,14 @@ function render(model,n){
   const f=r=>r**n;
   return result(f(.5),chart2(0,1,0,1,'半径 · 温差',(X,Y,c,m)=>c(r=>r)+c(f,gold)+m(.5,f(.5),'white')),'中间半径温差 '+fmt(f(.5)));
  }
+ if(model==='orthogonalModes'){
+  const f=x=>Math.sin(Math.PI*x),g=x=>f(n*x),v=Array.from({length:256},(_,i)=>f(i/256)*g(i/256)).reduce((a,b)=>a+b,0)*Math.PI/256;
+  return result(v,chart2(0,1,-1.1,1.1,'相对位置 · 模式与乘积',(X,Y,c,m)=>c(f)+c(g,gold)+'<g stroke-dasharray="5 4">'+c(x=>f(x)*g(x),'white')+'</g>'),'内积 '+fmt(v)+(n===1?' · 同阶':' · 正交'));
+ }
+ if(model==='greenPoint'){
+  const a=n/100,h=a*(1-a);
+  return result(h,chart2(0,1,0,.3,'位置 · 点源响应',(X,Y,c,m)=>c(x=>x*(1-a),mint,0,a)+c(x=>a*(1-x),mint,a,1)+m(a,h)),'峰值 '+fmt(h)+' · 斜率跳跃 −1');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

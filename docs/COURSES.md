@@ -101,8 +101,8 @@
 |L3-14|4|[波动方程与达朗贝尔解](../vol4/L3-14.html)|第四卷 06|[互动短课](../index.html#L3-14)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-15|4|[热传导方程与分离变量](../vol4/L3-15.html)|第四卷 07|[互动短课](../index.html#L3-15)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-16|4|[拉普拉斯方程与边值问题](../vol4/L3-16.html)|第四卷 07|[互动短课](../index.html#L3-16)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L3-17|4|[Sturm–Liouville 理论：本征函数的统一框架](../vol4/L3-17.html)|按章|—|待迁移|—|—|—|
-|L3-18|4|[格林函数：点源响应与解的积分表示](../vol4/L3-18.html)|按章|—|待迁移|—|—|—|
+|L3-17|4|[Sturm–Liouville 理论：本征函数的统一框架](../vol4/L3-17.html)|第四卷 08|[互动短课](../index.html#L3-17)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L3-18|4|[格林函数：点源响应与解的积分表示](../vol4/L3-18.html)|第四卷 08|[互动短课](../index.html#L3-18)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-19|4|[Legendre 与 Bessel：球与柱的基底](../vol4/L3-19.html)|按章|—|待迁移|—|—|—|
 |L3-20|4|[Hermite 与 Laguerre：谐振子与氢原子](../vol4/L3-20.html)|按章|—|待迁移|—|—|—|
 |L3-21|4|[渐近方法：Laplace、驻相与鞍点](../vol4/L3-21.html)|按章|—|待迁移|—|—|—|

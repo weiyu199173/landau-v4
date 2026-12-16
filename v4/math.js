@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "G(x,ξ) = min(x,ξ)[1−max(x,ξ)]":"G(x,\\xi)=\\min(x,\\xi)[1-\\max(x,\\xi)]",
+ "Iₙ = ∫₀π sin x sin(nx) dx":"I_n=\\int_0^\\pi\\sin x\\sin(nx)\\,dx",
  "u(r,θ) = rⁿ cos(nθ)":"u(r,\\theta)=r^n\\cos(n\\theta)",
  "u = e⁻ᵗ sin x + ½e⁻⁹ᵗ sin 3x":"u=e^{-t}\\sin x+\\tfrac12 e^{-9t}\\sin(3x)",
  "u(x,t) = [f(x−t)+f(x+t)]/2":"u(x,t)=\\frac{f(x-t)+f(x+t)}2",

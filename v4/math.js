@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "ε = −(1/c) dΦᵦ/dt":"\\mathcal E=-\\frac1c\\frac{d\\Phi_B}{dt}",
+ "Iᴅ = (1/4π) dΦᴇ/dt":"I_{\\rm D}=\\frac{1}{4\\pi}\\frac{d\\Phi_E}{dt}",
  "Φᵦ = BS cos θ":"\\Phi_B=BS\\cos\\theta",
  "Φ = 4πr²E = 4πq":"\\Phi=4\\pi r^2 E=4\\pi q",
  "Eₓ(0) = 1 − q":"E_x(0)=1-q",

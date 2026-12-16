@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "K = 48M²/r⁶":"K=\\frac{48M^2}{r^6}",
+ "V ∝ (1−rₛ/r)/r²":"V\\propto\\frac{1-r_s/r}{r^2}",
  "ν∞/νₑ = √(1−rₛ/r)":"\\frac{\\nu_\\infty}{\\nu_e}=\\sqrt{1-r_s/r}",
  "α ≈ 4GM/(bc²)":"\\alpha\\simeq\\frac{4GM}{bc^2}",
  "f(r) = 1 − rₛ/r":"f(r)=1-r_s/r",

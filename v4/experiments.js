@@ -631,6 +631,14 @@ function render(model,n){
   const a=n/10,f=x=>Math.sqrt(1-1/x),lo=11/10,hi=100/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
   return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'发射半径比 · 远方频率比',(X,Y,c,m)=>c(f)+m(a,f(a))),'远方频率比 '+fmt(f(a))+' · 发射半径比 '+fmt(a));
  }
+ if(model==='photonPeak'){
+  const a=n/10,f=x=>6.75*(x-1)/x**3,lo=10/10,hi=50/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'半径比 · 归一化势',(X,Y,c,m)=>c(f)+m(a,f(a))),'归一化势 '+fmt(f(a))+' · 半径比 '+fmt(a));
+ }
+ if(model==='horizonScalar'){
+  const a=n/10,f=x=>x**(-6),lo=8/10,hi=30/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'半径比 · 曲率平方比',(X,Y,c,m)=>c(f)+m(a,f(a))),'曲率平方比 '+fmt(f(a))+' · 半径比 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

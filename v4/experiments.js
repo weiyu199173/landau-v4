@@ -202,6 +202,14 @@ function render(model,n){
   const a=n/10,p=a*a,v=p+2*a*a;
   return result(v,chart2(-2,2,0,12,'时间 t · 第一项与总变化率',(X,Y,c,m)=>c(t=>t*t)+c(t=>3*t*t,gold)+line(X(a),Y(p),X(a),Y(v),'white')+m(a,p,mint)+m(a,v)),'总变化率 '+fmt(v)+' · 分项 '+fmt(p)+' + '+fmt(2*p));
  }
+ if(model==='annulusBand'){
+  const r=n/10,a=Math.PI*(2*r+1);
+  return result(a,txt(105,125,'环宽 1 m')+circle(300,124,105)+'<circle cx="300" cy="124" r="'+(21*r+10.5)+'" fill="none" stroke="'+gold+'" stroke-width="21"/>'+line(300,124,300+21*r,124,mint)+dot(300,124,mint),'面积 '+fmt(a)+' m² · 外半径 '+fmt(r+1)+' m');
+ }
+ if(model==='pathWork'){
+  const a=n/100,y=205-164*a;
+  return result(a,txt(300,25,'单位正方形 · 左下到右上')+line(218,205,382,41,mint)+line(218,205,218,y,gold)+line(218,y,382,y,gold)+line(382,y,382,41,gold)+dot(218,205,mint)+dot(382,41,mint)+txt(300,237,'水平位移 1'),'折线功 '+fmt(a)+' · 对角线功 0.5');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

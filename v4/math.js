@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "W = ∫Ｃ y dx = a":"W=\\int_C y\\,dx=a",
+ "A = ∫₀²π ∫ᵣʳ⁺¹ ρ dρ dθ = π(2r+1)":"A=\\int_0^{2\\pi}\\int_r^{r+1}\\rho\\,d\\rho\\,d\\theta=\\pi(2r+1)",
  "dz/dt = y x′ + x y′ = 3t²":"\\frac{dz}{dt}=y\\,x'+x\\,y'=3t^2",
  "Dᵤf = 3 cos θ + 4 sin θ":"D_{\\mathbf u}f=3\\cos\\theta+4\\sin\\theta",
  "∫₁ᴿ x⁻² dx = 1 − 1/R":"\\int_1^R x^{-2}\\,dx=1-\\frac1R",

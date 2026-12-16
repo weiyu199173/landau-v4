@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "∇ᵃGₐᵦ = 0":"\\nabla^a G_{ab}=0",
+ "ℛ = 2/R²":"\\mathcal R=2/R^2",
  "N = d²(d²−1)/12":"N=\\frac{d^2(d^2-1)}{12}",
  "Δα = S/R²":"\\Delta\\alpha=S/R^2",
  "s = Rθ":"s=R\\theta",

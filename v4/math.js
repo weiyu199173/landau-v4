@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "u(r,θ) = rⁿ cos(nθ)":"u(r,\\theta)=r^n\\cos(n\\theta)",
+ "u = e⁻ᵗ sin x + ½e⁻⁹ᵗ sin 3x":"u=e^{-t}\\sin x+\\tfrac12 e^{-9t}\\sin(3x)",
  "u(x,t) = [f(x−t)+f(x+t)]/2":"u(x,t)=\\frac{f(x-t)+f(x+t)}2",
  "D = B² − AC = −C":"D=B^2-AC=-C",
  "fₐ = minₘ abs(f − 8m)":"f_a=\\min_{m\\in\\mathbb Z}\\lvert f-8m\\rvert",

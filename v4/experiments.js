@@ -370,6 +370,14 @@ function render(model,n){
   const t=n/10,f=x=>Math.max(0,1-Math.abs(x))/2,l=x=>f(x+t),r=x=>f(x-t),u=x=>l(x)+r(x);
   return result(u(0),chart2(-4,4,0,1.1,'位置 · 弦位移',(X,Y,c,m)=>c(l,mint,-t-1,1-t)+c(r,gold,t-1,t+1)+'<g stroke-dasharray="6 5">'+c(u,'white')+'</g>'+m(-t,u(-t),mint)+m(t,u(t))),'中心 '+fmt(u(0))+' · 两分量中心间距 '+fmt(2*t));
  }
+ if(model==='rodCooling'){
+  const t=n/10,f=x=>Math.exp(-t)*Math.sin(Math.PI*x),u=x=>f(x)+.5*Math.exp(-9*t)*Math.sin(3*Math.PI*x);
+  return result(u(.5),chart2(0,1,0,1.3,'相对位置 · 温度',(X,Y,c,m)=>c(f)+c(u,gold)+m(.5,u(.5),'white')),'中心温度 '+fmt(u(.5)));
+ }
+ if(model==='diskMode'){
+  const f=r=>r**n;
+  return result(f(.5),chart2(0,1,0,1,'半径 · 温差',(X,Y,c,m)=>c(r=>r)+c(f,gold)+m(.5,f(.5),'white')),'中间半径温差 '+fmt(f(.5)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

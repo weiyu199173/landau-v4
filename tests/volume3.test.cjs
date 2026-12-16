@@ -14,3 +14,5 @@ function check(key,reference,pre,post,expect){
 }
 test('L2-02 · 含时坐标',()=>check('L2-02',n=>(20+n)/10,1,0,'地面速度 1'));
 test('L2-03 · 回复方向',()=>check('L2-03',n=>1-2*Math.sin(n/200)**2,2,1,'回复 0.5403'));
+test('L2-04 · 欧拉–拉格朗日方程',()=>check('L2-04',n=>-n/5,1,2,'加速度 -2'));
+test('L2-05 · 旋转圆环的平衡',()=>check('L2-05',n=>Math.acos(1/Math.max(1,n*n/100))*180/Math.PI,0,1,'75.5225'));

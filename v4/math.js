@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "U = 1 − cos θ − r² sin² θ / 2":"U=1-\\cos\\theta-\\frac{r^2}{2}\\sin^2\\theta",
+ "d/dt (∂L/∂ẋ) = ∂L/∂x":"\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot x}=\\frac{\\partial L}{\\partial x}",
  "L = T − V ⇒ θ″ = −θ":"L=T-V\\quad\\Rightarrow\\quad\\theta^{\\prime\\prime}=-\\theta",
  "x = q + ut，ẋ = q̇ + u":"x=q+ut,\\qquad \\dot x=\\dot q+u",
  "y = a e⁻ᵗ，y′ + y = 0，y(0) − 2 = a − 2":"y=ae^{-t},\\quad y'+y=0,\\quad y(0)-2=a-2",

@@ -258,6 +258,14 @@ function render(model,n){
   return result(a,chart2(0,2,-1,4,'归一化时间 · 摆角 (°)',(X,Y,c,m)=>c(Math.cos)+c(Math.cosh,gold)+m(t,a,mint)+m(t,b)),'回复 '+fmt(a)+'° · 反号 '+fmt(b)+'°');
 
  }
+ if(model==='springEL'){
+  const x=n/10,a=-4*x/2;
+  return result(a,chart2(-2,2,-8,8,'位移 (m) · 合力 (N)',(X,Y,c,m)=>c(t=>-4*t)+m(x,2*a)),'加速度 '+fmt(a)+' m/s² · 合力 '+fmt(2*a)+' N');
+ }
+ if(model==='spinningHoop'){
+  const r=n/10,a=r>1?Math.acos(1/r**2)*180/Math.PI:0,f=x=>1-Math.cos(x*Math.PI/180)-r*r*Math.sin(x*Math.PI/180)**2/2;
+  return result(a,chart2(-180,180,-4,2,'角度 (°) · 有效势',(X,Y,c,m)=>c(f)+m(a,f(a))+m(-a,f(-a))),'稳定角 '+(a?'±':'')+fmt(a)+'°');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

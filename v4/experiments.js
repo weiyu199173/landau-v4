@@ -495,6 +495,14 @@ function render(model,n){
   const b=n/10,e=x=>(5-3*x)/Math.sqrt(1-x*x),p=x=>(3-5*x)/Math.sqrt(1-x*x),mass=Math.sqrt(e(b)**2-p(b)**2);
   return result(mass,chart2(-.8,.8,-2,13,'速度比 · 总能量、动量与质量',(X,Y,c,m)=>c(()=>4,'white')+c(e)+c(p,gold)+m(b,e(b),mint)+m(b,p(b))),'系统质量 '+fmt(mass)+' · 总能 '+fmt(e(b))+' · 总动量 '+fmt(p(b)));
  }
+ if(model==='esuForce'){
+  const r=n/10,f=x=>1/(x*x);
+  return result(f(r),chart2(.5,4,0,4,'距离 (cm) · 斥力 (dyn)',(X,Y,c,m)=>c(f)+m(r,f(r))),'斥力 '+fmt(f(r))+' dyn · 乘距离平方 '+fmt(f(r)*r*r));
+ }
+ if(model==='fieldPair'){
+  const q=n/10,arrow=(y,v,c,s)=>{const x=300+68*v,d=9*Math.sign(v);return txt(88,y+6,s)+line(300,y,x,y,c)+(v?line(x-d,y-6,x,y,c)+line(x-d,y+6,x,y,c):dot(x,y,c))};
+  return result(1-q,line(300,18,300,230,axisColor)+arrow(46,1,mint,'左源')+arrow(124,-q,gold,'右源')+arrow(202,1-q,'white','合场'),'合场 '+fmt(1-q)+' · 右源贡献 '+fmt(-q));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

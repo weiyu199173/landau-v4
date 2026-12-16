@@ -14,3 +14,5 @@ function check(key,reference,pre,post,expect){
 }
 test('L4-02 · 同时性的相对性',()=>check('L4-02',n=>-n/Math.sqrt(100-n*n),1,0,'-0.75'));
 test('L4-03 · 光钟与时间膨胀',()=>check('L4-03',n=>10/Math.sqrt(100-(n/10)**2),1,2,'1.25'));
+test('L4-04 · 纵向长度收缩',()=>check('L4-04',n=>Math.sqrt(100-n*n/100),1,2,'长度 6'));
+test('L4-05 · 洛伦兹变换',()=>check('L4-05',n=>(30-5*n)/Math.sqrt(100-n*n),0,1,'位置 0'));

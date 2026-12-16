@@ -415,6 +415,14 @@ function render(model,n){
   const b=n/100,t=1/Math.sqrt(1-b*b),d=t*b,s=Math.min(144,350/(d||1)),x=135+s*d;
   return result(t,txt(300,28,'实验室 · 单程光路')+line(135,198,x,198,mint)+line(x,198,x,198-s,'white')+line(135,198,x,198-s,gold)+dot(x,198-s,gold)+txt(300,235,'横移 '+fmt(d)+' 光秒'),'单程 '+fmt(t)+' s · 往返 '+fmt(2*t)+' s');
  }
+ if(model==='rodMeasure'){
+  const b=n/100,l=10*Math.sqrt(1-b*b);
+  return result(l,txt(300,38,'静止长度 · 10 m')+line(90,75,510,75,mint)+line(90,162,90+42*l,162,gold)+dot(90,162,gold)+dot(90+42*l,162,gold)+txt(300,215,'实验室同时标记两端'),'测得长度 '+fmt(l)+' m');
+ }
+ if(model==='boostEvent'){
+  const b=n/10,X=t=>(3-5*t)/Math.sqrt(1-t*t),T=t=>(5-3*t)/Math.sqrt(1-t*t),x=X(b),y=T(b);
+  return result(x,chart2(-2,12,0,13,'位置与时间坐标 (光秒)',(A,B,c,m)=>trace(t=>[A(X(t)),B(T(t))],-.8,.8)+m(x,y)),'位置 '+fmt(x)+' 光秒 · 时刻 '+fmt(y)+' s · 平方差 '+fmt(y*y-x*x));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

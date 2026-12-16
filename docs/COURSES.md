@@ -111,8 +111,8 @@
 |L4-01|5|[相对性原理与光速不变](../vol5/L4-01.html)|试样|[样板](https://weiyu199173.github.io/landau-v4/#L4-01)|待迁移|—|—|—|
 |L4-02|5|[同时性的相对性](../vol5/L4-02.html)|第五卷 01|[互动短课](../index.html#L4-02)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-03|5|[时间膨胀与双生子佯谬](../vol5/L4-03.html)|第五卷 01|[互动短课](../index.html#L4-03)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L4-04|5|[长度收缩与杆–洞佯谬](../vol5/L4-04.html)|按章|—|待迁移|—|—|—|
-|L4-05|5|[洛伦兹变换的推导](../vol5/L4-05.html)|按章|—|待迁移|—|—|—|
+|L4-04|5|[长度收缩与杆–洞佯谬](../vol5/L4-04.html)|第五卷 02|[互动短课](../index.html#L4-04)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L4-05|5|[洛伦兹变换的推导](../vol5/L4-05.html)|第五卷 02|[互动短课](../index.html#L4-05)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-06|5|[速度合成与光行差](../vol5/L4-06.html)|按章|—|待迁移|—|—|—|
 |L4-07|5|[时空间隔与因果结构](../vol5/L4-07.html)|按章|—|待迁移|—|—|—|
 |L4-08|5|[四维矢量与指标约定](../vol5/L4-08.html)|按章|—|待迁移|—|—|—|

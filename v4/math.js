@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "fₐ = minₘ abs(f − 8m)":"f_a=\\min_{m\\in\\mathbb Z}\\lvert f-8m\\rvert",
+ "A(k,t) = exp(−k²t)":"A(k,t)=e^{-k^2 t}",
  "F(s) = 1/(s−1)":"F(s)=\\frac{1}{s-1},\\quad\\Re s>1",
  "h(t) = max(0, 2 − abs(t))":"h(t)=\\max(0,2-\\lvert t\\rvert)",
  "F(ω) = 2 sin(aω)/ω":"F(\\omega)=\\frac{2\\sin(a\\omega)}{\\omega}",

@@ -354,6 +354,14 @@ function render(model,n){
   const s=n/10,f=t=>Math.exp((1-s)*t),v=1/(s-1);
   return result(v,chart2(0,8,0,1,'时间 · 加权信号',(X,Y,c,m)=>c(f)+m(5,f(5))),'总面积 '+fmt(v)+' · 时刻 5 高度 '+fmt(f(5)));
  }
+ if(model==='heatMode'){
+  const f=t=>Math.exp(-n*n*t);
+  return result(f(.25),chart2(0,1,0,1,'时间 · 模式幅度',(X,Y,c,m)=>c(t=>Math.exp(-t))+c(f,gold)+m(.25,f(.25))),'幅度 '+fmt(f(.25))+' · 半衰时间 '+fmt(Math.LN2/n**2));
+ }
+ if(model==='aliasWave'){
+  const a=Math.abs(n-8*Math.round(n/8)),f=k=>t=>Math.cos(2*Math.PI*k*t);
+  return result(a,chart2(0,1,-1.2,1.2,'时间 (s) · 采样与折叠',(X,Y,c,m)=>c(f(n))+c(f(a),gold)+Array.from({length:9},(_,i)=>m(i/8,f(n)(i/8),'white')).join('')),'折回 '+a+' Hz · 采样率 8 Hz');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

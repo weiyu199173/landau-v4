@@ -69,8 +69,8 @@
 |L2-01|3|[为什么重述力学：约束力与自由度](../vol3/L2-01.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L2-01)|待迁移|Codex IV-local|—|仅短课，整课待审|
 |L2-02|3|[广义坐标与位形空间](../vol3/L2-02.html)|第三卷 01|[互动短课](../index.html#L2-02)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L2-03|3|[拉格朗日量：为什么是 T−V](../vol3/L2-03.html)|第三卷 01|[互动短课](../index.html#L2-03)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L2-04|3|[欧拉–拉格朗日方程的两种推导](../vol3/L2-04.html)|按章|—|待迁移|—|—|—|
-|L2-05|3|[第一批算例：单摆、双摆与旋转圆环](../vol3/L2-05.html)|按章|—|待迁移|—|—|—|
+|L2-04|3|[欧拉–拉格朗日方程的两种推导](../vol3/L2-04.html)|第三卷 02|[互动短课](../index.html#L2-04)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L2-05|3|[第一批算例：单摆、双摆与旋转圆环](../vol3/L2-05.html)|第三卷 02|[互动短课](../index.html#L2-05)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L2-06|3|[变分法：δ 与 d 的区别](../vol3/L2-06.html)|按章|—|待迁移|—|—|—|
 |L2-07|3|[最小作用量原理：路径的驻值](../vol3/L2-07.html)|按章|—|待迁移|—|—|—|
 |L2-08|3|[从作用量原理推出欧拉–拉格朗日方程](../vol3/L2-08.html)|按章|—|待迁移|—|—|—|

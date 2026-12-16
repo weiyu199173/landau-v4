@@ -395,6 +395,14 @@ function render(model,n){
   const roots=[];for(let j=-100;j<100;j++){let l=j/20,r=(j+1)/20;if(f(l)===0)roots.push(l);else if(f(l)*f(r)<0){for(let k=0;k<20;k++){const u=(l+r)/2;if(f(l)*f(u)<=0)r=u;else l=u}roots.push((l+r)/2)}}
   return result(roots.length,chart2(-5,5,-.8,.8,'位置 · 波函数',(X,Y,c,m)=>c(f)+roots.map(x=>m(x,0)).join('')),'节点数 '+roots.length+' · 中心值 '+fmt(f(0)));
  }
+ if(model==='peakWidth'){
+  const w=1/Math.sqrt(n),f=x=>Math.exp(-n*x*x),g=x=>f(x)*Math.exp(-n*x**4);
+  return result(w,chart2(-1.5,1.5,0,1.1,'位置 · 精确峰与高斯近似',(X,Y,c,m)=>c(f)+c(g,gold)+m(w,f(w),'white')+m(w,g(w))),'半宽 '+fmt(w)+' · 高度差 '+fmt(f(w)-g(w)));
+ }
+ if(model==='ritzBound'){
+  const a=n/10,f=x=>Math.sin(Math.PI*x),g=x=>f(x)+a*f(2*x),v=(1+4*a*a)/(1+a*a);
+  return result(v,chart2(0,1,-3,3,'相对位置 · 试探曲线',(X,Y,c,m)=>c(f)+c(g,gold)),'上界 '+fmt(v)+' · 超出 '+fmt(v-1));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

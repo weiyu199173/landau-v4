@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "R(a) = (1+4a²)/(1+a²)":"R(a)=\\frac{1+4a^2}{1+a^2}",
+ "exp[−λ(x²+x⁴)] ≈ exp(−λx²)":"e^{-\\lambda(x^2+x^4)}\\approx e^{-\\lambda x^2}",
  "ψₙ(x) ∝ Hₙ(x)e^(−x²/2)":"\\psi_n(x)\\propto H_n(x)e^{-x^2/2}",
  "Pℓ(−x) = (−1)ℓ Pℓ(x)":"P_\\ell(-x)=(-1)^\\ell P_\\ell(x)",
  "G(x,ξ) = min(x,ξ)[1−max(x,ξ)]":"G(x,\\xi)=\\min(x,\\xi)[1-\\max(x,\\xi)]",

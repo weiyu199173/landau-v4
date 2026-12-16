@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "W = Fs cos θ":"W=Fs\\cos\\theta",
+ "x′ = 3 cos θ + 4 sin θ":"x'=3\\cos\\theta+4\\sin\\theta",
  "Fₓ = F cos θ":"F_x=F\\cos\\theta",
  "(x, y) = (r cos θ, r sin θ)":"(x,y)=(r\\cos\\theta,r\\sin\\theta)",
  "PF₁ + PF₂ = 2a":"PF_1+PF_2=2a",

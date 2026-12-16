@@ -87,6 +87,15 @@ function render(model,n){
   const x=100*Math.cos(rad),y=100*Math.sin(rad),u=205+1.68*x,v=204-1.68*y;
   return result(x,line(95,204,510,204,axis)+line(205,204,u,204,mint)+line(u,204,u,v,mint)+line(205,204,u,v,gold)+dot(u,v,gold)+txt(300,236,'水平向右')+txt(108,44,'100 N'),'水平 '+fmt(x)+' N · 竖直 '+fmt(y)+' N');
  }
+ if(model==='rotateAxes'){
+  const u=Math.cos(rad),v=Math.sin(rad),x=3*u+4*v,y=4*u-3*v;
+  const axisAt=(a,b,col)=>line(300-100*a,125+100*b,300+100*a,125-100*b,col);
+  return result(x,txt(94,60,'金色 · 固定')+txt(495,206,'青点 · 新横轴')+axisAt(u,v,mint)+axisAt(-v,u,axis)+dot(300+100*u,125-100*v,mint)+line(300,125,354,53,gold)+dot(354,53,gold)+'<path d="M354 53 L'+(300+18*x*u)+' '+(125-18*x*v)+'" stroke="white" stroke-dasharray="5 4" fill="none"/>','新分量 ('+fmt(x)+', '+fmt(y)+') · 长度 '+fmt(Math.hypot(x,y)));
+ }
+ if(model==='workAngle'){
+  const x=155*Math.cos(rad),y=155*Math.sin(rad),w=1000*Math.cos(rad);
+  return result(w,line(300,195,544,195,mint)+line(300,195,300+x,195-y,gold)+dot(300+x,195-y,gold)+line(300,211,300+x,211,'white')+txt(491,235,'向右 20 m')+txt(89,43,'力 50 N'),'沿程分量 '+fmt(w/20)+' N · 功 '+fmt(w)+' J');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

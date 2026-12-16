@@ -25,3 +25,5 @@ test('L0-17 · 把位置写成两个数',()=>check('L0-17',n=>Math.sqrt(n*n/100+
 test('L0-18 · 一个焦点，一条准线',()=>check('L0-18',n=>5+3*Math.cos(n*Math.PI/180),0,1));
 test('L0-19 · 用两个数描述整条曲线',()=>check('L0-19',n=>6*Math.cos((90-n)*Math.PI/180),1,0));
 test('L0-20 · 有方向的量',()=>check('L0-20',n=>100*Math.sin((90-n)*Math.PI/180),2,1));
+test('L0-21 · 换个方向看同一个箭头',()=>check('L0-21',n=>5*Math.cos(Math.atan2(4,3)-n*Math.PI/180),1,0));
+test('L0-22 · 顺着多少，绕着多少',()=>check('L0-22',n=>1000*Math.sin((90-n)*Math.PI/180),2,0));

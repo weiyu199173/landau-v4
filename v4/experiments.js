@@ -463,6 +463,14 @@ function render(model,n){
   const b=n/100,v=x=>Math.sqrt(1-x*x),d=x=>1/v(x);
   return result(d(b),chart2(0,.95,0,3.5,'速度比 · 密度与体积比',(X,Y,c,m)=>c(d)+c(v,gold)+c(()=>1,'white')+m(b,d(b),mint)+m(b,v(b))),'密度比 '+fmt(d(b))+' · 体积比 '+fmt(v(b))+' · 总量比 '+fmt(d(b)*v(b)));
  }
+ if(model==='gaugeShift'){
+  const a=n/10,f=x=>1+x,g=x=>-x;
+  return result(g(a),chart2(-2,2,-2,3,'规范参数 · 电场分项',(X,Y,c,m)=>c(f)+c(g,gold)+c(()=>1,'white')+m(a,f(a),mint)+m(a,g(a))),'矢势项 '+fmt(g(a))+' · 标势项 '+fmt(f(a))+' · 总场 '+fmt(f(a)+g(a)));
+ }
+ if(model==='fieldClass'){
+  const r=n/10,f=x=>1-x*x;
+  return result(f(r),chart2(0,2,-3,1,'场强比 · 归一化不变量',(X,Y,c,m)=>c(f)+m(r,f(r))),(r===1?'零型 · 无消场系':r<1?'磁型 · 消电速度比 '+fmt(r):'电型 · 消磁速度比 '+fmt(1/r))+' · 不变量比 '+fmt(f(r)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

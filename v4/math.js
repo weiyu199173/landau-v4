@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "q = (1+3w)/2":"q=\\frac{1+3w}{2}",
+ "ρᵣ/ρₘ = aₑq/a":"\\frac{\\rho_r}{\\rho_m}=\\frac{a_{\\rm eq}}a",
  "1 + z = a₀/aₑ":"1+z=\\frac{a_0}{a_e}",
  "S = kᵦA/(4ℓₚ²)":"S=\\frac{k_B A}{4\\ell_P^2}",
  "K = 48M²/r⁶":"K=\\frac{48M^2}{r^6}",

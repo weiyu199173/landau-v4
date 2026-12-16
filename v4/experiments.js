@@ -647,6 +647,14 @@ function render(model,n){
   const a=n/10,f=x=>1/x-1,lo=2/10,hi=20/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
   return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'发射尺度因子 · 红移量',(X,Y,c,m)=>c(f)+m(a,f(a))),'红移量 '+fmt(f(a))+' · 发射尺度因子 '+fmt(a));
  }
+ if(model==='radiationMatter'){
+  const a=n/10,f=x=>1/x,lo=2/10,hi=40/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'相对尺度因子 · 辐射物质密度比',(X,Y,c,m)=>c(f)+m(a,f(a))),'辐射物质密度比 '+fmt(f(a))+' · 相对尺度因子 '+fmt(a));
+ }
+ if(model==='cosmicQ'){
+  const a=n/10,f=x=>(1+3*x)/2,lo=-15/10,hi=10/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'状态参数 · 减速参数',(X,Y,c,m)=>c(f)+m(a,f(a))),'减速参数 '+fmt(f(a))+' · 状态参数 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

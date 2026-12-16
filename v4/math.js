@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "N = m(g + a)":"N=m(g+a)",
+ "v̄ = Δx/Δt":"\\bar v=\\frac{\\Delta x}{\\Delta t}",
  "W = Fs cos θ":"W=Fs\\cos\\theta",
  "x′ = 3 cos θ + 4 sin θ":"x'=3\\cos\\theta+4\\sin\\theta",
  "Fₓ = F cos θ":"F_x=F\\cos\\theta",

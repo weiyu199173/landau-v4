@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "Sₙ = Σ (k/n)²/n":"S_n=\\frac1n\\sum_{k=1}^n\\left(\\frac{k}{n}\\right)^2",
+ "∫ 2t dt = t² + C":"\\int 2t\\,dt=t^2+C",
  "Σ xᵏ = 1/(1−x) (abs(x)＜1)":"\\sum_{k=0}^{\\infty}x^k=\\frac{1}{1-x},\\quad \\lvert x\\rvert<1",
  "Sₙ = 1 − 2⁻ⁿ":"S_n=1-2^{-n}",
  "sin x ≈ x":"\\sin x\\approx x",

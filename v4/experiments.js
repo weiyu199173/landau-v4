@@ -120,6 +120,14 @@ function render(model,n){
   const t=n/100,b=Math.PI*t/2,x=2*Math.cos(b),u=300+48*x,v=122-96*Math.sin(b);
   return result(x,circle(300,122,96)+line(180,122,420,122,axis)+line(u,122,u,v,mint)+dot(u,v,mint)+dot(u,122,gold)+txt(140,130,'−2 m')+txt(462,130,'2 m'),'位置 '+fmt(x)+' m · 水平速度 '+fmt(-Math.PI*Math.sin(b))+' m/s');
  }
+ if(model==='wavelength'){
+  const L=12/n;
+  return result(L,line(48,124,552,124,axis)+trace(x=>[48+42*x,124-64*Math.cos(2*Math.PI*x/L)],0,12)+dot(48,60,gold)+dot(48+42*L,60,gold)+txt(300,28,'相邻波峰间距 '+fmt(L)+' m')+txt(48,225,'0')+txt(300,225,'位置 (m)')+txt(552,225,'12'),'波长 '+fmt(L)+' m · 波速 12 m/s');
+ }
+ if(model==='pendulumScale'){
+  const scale=Math.sqrt(n/1000),T=2*Math.PI*scale;
+  return result(T,txt(85,80,'尺度')+txt(85,160,'周期')+line(145,74,145+100*scale,74,mint)+line(145,154,145+100*T,154,gold)+txt(300,219,'同一标度 · 每格 1 秒')+[0,1,2,3,4].map(i=>txt(145+i*100,44,i)).join(''),'尺度 '+fmt(scale)+' s · 周期 '+fmt(T)+' s · 比值 '+fmt(T/scale));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

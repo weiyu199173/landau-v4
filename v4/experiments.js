@@ -146,6 +146,14 @@ function render(model,n){
   const t=n/10,w=1+2*t,l=2+t;
   return result(w+2*l,chart2(0,4,0,22,'时间 (s) → 面积增长率 (m²/s)',(X,Y,c,m)=>c(s=>1+2*s)+c(s=>4+2*s,gold)+c(s=>5+4*s,'white')+m(t,w+2*l,'white')),'青 '+fmt(w)+' · 金 '+fmt(2*l)+' · 合计 '+fmt(w+2*l)+' m²/s');
  }
+ if(model==='bend'){
+  const x=n/10,k=3*x*x;
+  return result(6*x,chart2(-2,2,-9,9,'立方函数与局部切线',(X,Y,c,m)=>c(t=>t**3)+c(t=>x**3+k*(t-x),gold,Math.max(-2,x-.5),Math.min(2,x+.5))+m(x,x**3)),'斜率 '+fmt(k)+' · 二阶 '+fmt(6*x).replace('-','−'));
+ }
+ if(model==='stationary'){
+  const x=n/10;
+  return result(4*x*x*x,chart2(-2,2,-8,16,'青色三次方 · 金色四次方',(X,Y,c,m)=>c(t=>t**3)+c(t=>t**4,gold)+m(x,x**3,mint)+m(x,x**4)),'青线斜率 '+fmt(3*x*x)+' · 金线斜率 '+fmt(4*x**3));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

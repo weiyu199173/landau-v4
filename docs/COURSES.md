@@ -42,8 +42,8 @@
 |L1-02|2|[在哪儿断，就在哪儿补](../vol2/L1-02.html)|第二卷 01|[互动短课](../index.html#L1-02)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-03|2|[切线从哪儿来](../vol2/L1-03.html)|试样|[样板](https://weiyu199173.github.io/landau-v4/#L1-03)|待迁移|—|—|—|
 |L1-04|2|[四则运算的导数账本](../vol2/L1-04.html)|第二卷 01|[互动短课](../index.html#L1-04)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L1-05|2|[再导一次](../vol2/L1-05.html)|按章|—|待迁移|—|—|—|
-|L1-06|2|[山顶在哪儿](../vol2/L1-06.html)|按章|—|待迁移|—|—|—|
+|L1-05|2|[再导一次](../vol2/L1-05.html)|第二卷 02|[互动短课](../index.html#L1-05)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L1-06|2|[山顶在哪儿](../vol2/L1-06.html)|第二卷 02|[互动短课](../index.html#L1-06)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-07|2|[用多项式冒充一切](../vol2/L1-07.html)|按章|—|待迁移|—|—|—|
 |L1-08|2|[近似值能信到第几位](../vol2/L1-08.html)|按章|—|待迁移|—|—|—|
 |L1-09|2|[一直加下去会怎样](../vol2/L1-09.html)|按章|—|待迁移|—|—|—|

@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "S = R²(α+β+γ−π)":"S=R^2(\\alpha+\\beta+\\gamma-\\pi)",
+ "ΔLₓ − ΔLᵧ = hL":"\\Delta L_x-\\Delta L_y=hL",
  "q = (1+3w)/2":"q=\\frac{1+3w}{2}",
  "ρᵣ/ρₘ = aₑq/a":"\\frac{\\rho_r}{\\rho_m}=\\frac{a_{\\rm eq}}a",
  "1 + z = a₀/aₑ":"1+z=\\frac{a_0}{a_e}",

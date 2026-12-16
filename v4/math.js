@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "ν∞/νₑ = √(1−rₛ/r)":"\\frac{\\nu_\\infty}{\\nu_e}=\\sqrt{1-r_s/r}",
+ "α ≈ 4GM/(bc²)":"\\alpha\\simeq\\frac{4GM}{bc^2}",
  "f(r) = 1 − rₛ/r":"f(r)=1-r_s/r",
  "κ = 8πG/c⁴":"\\kappa=8\\pi G/c^4",
  "∇ᵃGₐᵦ = 0":"\\nabla^a G_{ab}=0",

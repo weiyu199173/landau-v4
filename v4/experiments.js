@@ -623,6 +623,14 @@ function render(model,n){
   const a=n/10,f=x=>1-1/x,lo=10/10,hi=100/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
   return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'半径与视界半径比 · 时间项因子',(X,Y,c,m)=>c(f)+m(a,f(a))),'时间项因子 '+fmt(f(a))+' · 半径与视界半径比 '+fmt(a));
  }
+ if(model==='weakBending'){
+  const a=n/1,f=x=>20/x,lo=10/1,hi=100/1,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'碰撞参数比 · 偏折角（毫弧度）',(X,Y,c,m)=>c(f)+m(a,f(a))),'偏折角（毫弧度） '+fmt(f(a))+' · 碰撞参数比 '+fmt(a));
+ }
+ if(model==='staticClock'){
+  const a=n/10,f=x=>Math.sqrt(1-1/x),lo=11/10,hi=100/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'发射半径比 · 远方频率比',(X,Y,c,m)=>c(f)+m(a,f(a))),'远方频率比 '+fmt(f(a))+' · 发射半径比 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

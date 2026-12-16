@@ -218,6 +218,14 @@ function render(model,n){
   const a=n/10,v=a+2*a;
   return result(v,chart2(0,3,0,6,'位置 x · 高度 a + x',(X,Y,c,m)=>Array.from({length:80},(_,i)=>{const x=a*i/80;return line(X(x),Y(0),X(x),Y(a+x),'#305469')}).join('')+c(t=>t+a,mint,0,a)+line(X(a),Y(0),X(a),Y(2*a),gold)+m(a,2*a)),'变化率 '+fmt(v)+' · 内部 '+fmt(a)+' · 边界 '+fmt(2*a));
  }
+ if(model==='decayFamily'){
+  const f=t=>n/10*Math.exp(-t);
+  return result(f(1),chart2(0,4,-3,3,'时间 t · 偏差 y',(X,Y,c,m)=>c(f)+m(1,f(1))),'一个时间单位后 '+fmt(f(1))+' · 初值 '+fmt(f(0)));
+ }
+ if(model==='forcedLinear'){
+  const f=t=>2+(n/10-2)*Math.exp(-t);
+  return result(f(1),chart2(0,5,-1,5,'时间 t · 储量 y',(X,Y,c,m)=>c(()=>2,gold)+c(f)+m(1,f(1))),'一个时间单位后 '+fmt(f(1))+' · 平衡值 2');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ 'h(t) = 20 − 5(t − 2)²':'h(t)=20-5(t-2)^2',
+ '|L − 500| ≤ 1':tex`\lvert L-500\rvert\le 1`,
  's = v₀² / (2a)':tex`s=\frac{v_0^2}{2a}`,
  's = |v₀|² / (2a)':tex`s=\frac{|v_0|^2}{2a}`,
  '|v₀| / a':tex`\frac{|v_0|}{a}`,'|v₀| / 2':tex`\frac{|v_0|}{2}`,

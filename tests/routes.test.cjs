@@ -1,7 +1,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
 const test=require('node:test'),path=require('node:path');
 // Strictly a DOM stub. Layout, native keyboard events and scrolling need tests/viewport.html.
-test('模拟交互 · 八卷切换、十二课答题、专注、星图、续学及首页顺序',()=>{
+test('模拟交互 · 八卷切换、全量课答题、专注、星图、续学及首页顺序',()=>{
 const els={},calls={},disk=new Map();
 class Node {
  constructor(){this.value='';this.children=[];this.attrs={};this.dataset={};this.handlers={};this.state=new Set();this.classList={add:k=>this.state.add(k),remove:k=>this.state.delete(k),toggle:(k,v)=>{if(v??!this.state.has(k))this.state.add(k);else this.state.delete(k)}}}
@@ -74,7 +74,23 @@ for(const c of ctx.LandauCourses){
  if(i>0)assert.ok(els.paper.innerHTML.includes('href="#'+ordered[i-1]+'">← 上节'));
  if(i+1<ordered.length)assert.ok(els.paper.innerHTML.includes('href="#'+ordered[i+1]+'">下节'));
  assert.ok(els.paper.innerHTML.includes('scenes/'+(1+Number(c.key[1]))+'.svg'));
+ assert.ok(els.paper.innerHTML.includes('data-film="'+c.key[1]+'" data-take="'+c.key.slice(-2)+'"'));
+ assert.equal(els.compareReadout.hidden,true);
+ els.exactValue.valueAsNumber=c.min/c.scale;els.exactValue.onchange();
+ assert.equal(+els.slider.value,c.min);assert.ok(els.stepLess.disabled);
+ els.holdValue.click();const fixed=els.compareReadout.textContent;
+ els.stepMore.click();assert.equal(+els.slider.value,c.min+1);
+ assert.equal(els.compareReadout.textContent,fixed);
+ for(const raw of [NaN,(c.min+.5)/c.scale,(c.max+1)/c.scale]){
+  els.exactValue.valueAsNumber=raw;els.exactValue.onchange();
+  assert.equal(+els.slider.value,c.min+1);
+  assert.ok(els.labNotice.textContent);
+ }
+ els.reset.click();assert.equal(+els.slider.value,c.init);
  els.slider.oninput({target:{value:c.max}});
+ assert.ok(els.stepMore.disabled);
+ assert.equal(+els.exactValue.value,c.max/c.scale);
+ els.clearValue.click();assert.ok(els.compareReadout.hidden);
  assert.equal(+els.slider.value,c.max);
  els.focusMode.onclick();assert.ok(els.desk.state.has('focusReading'));els.focusMode.onclick();
  els.post.children[(c.right+1)%3].onclick();assert.ok(els.finish.hidden);

@@ -222,7 +222,38 @@ function showTool(name){
  side(name);$('right').scrollTop=0;
  if(compact.matches)$('right').querySelector('.active').focus({preventScroll:true});
 }
+function controls(){
+ const field=$('exactValue'), compare=$('compareReadout');
+ const adjust=n=>{
+  if(!Number.isInteger(n)||n<c.min||n>c.max)return;
+  s.n=n;chart()
+ };
+ field.min=c.min/c.scale;field.max=c.max/c.scale;field.step=1/c.scale;
+ field.setAttribute('aria-label',c.label+'，单位'+(c.unit||'无量纲'));
+ function commit(){
+  const raw=field.valueAsNumber*c.scale;
+  if(!Number.isFinite(raw)||Math.abs(raw-Math.round(raw))>1e-7||raw<c.min||raw>c.max){
+   $('labNotice').textContent='请输入 '+field.min+' 到 '+field.max+' 之间的数，间隔 '+field.step+'。';
+   field.value=s.n/c.scale;return
+  }
+  adjust(Math.round(raw))
+ }
+ field.onchange=commit;
+ field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();commit()}};
+ on('stepLess',()=>adjust(s.n-1));on('stepMore',()=>adjust(s.n+1));
+ on('holdValue',()=>{
+  compare.textContent='已固定　'+s.n/c.scale+c.unit+'　·　'+$('reading').textContent;
+  compare.hidden=false;$('clearValue').hidden=false;
+ });
+ on('clearValue',()=>{
+  compare.hidden=true;compare.textContent='';$('clearValue').hidden=true;$('holdValue').focus();
+ });
+}
 function chart(){
+ $('exactValue').value=s.n/c.scale;
+ $('stepLess').disabled=s.n===c.min;$('stepMore').disabled=s.n===c.max;
+ $('labNotice').textContent='';
+ $('slider').setAttribute('aria-valuetext',s.n/c.scale+c.unit);
  const [svg,read]=graph(c,s.n);
  $('plot').innerHTML=svg;$('plot').setAttribute('aria-label',read);$('reading').textContent=read;
  $('number').textContent=(s.n/c.scale)+c.unit;$('slider').value=s.n;save()
@@ -252,13 +283,13 @@ function lesson(i){
  $('left').innerHTML='<small>互动短课　 /　'+String(courses.length).padStart(2,'0')+'</small>'+courses.map((d,j)=>'<a '+(i===j?'class="active" aria-current="page" ':'')+'href="#'+d.key+'"><span>'+d.key+'</span>'+d.title+'</a>').join('')+'<small>本课步骤</small>'+steps.map((v,j)=>'<button data-step="'+j+'">0'+(j+1)+'　'+v+'</button>').join('')+'<a href="#books">原版八卷目录 ↗</a>';
  $('desk').classList.remove('focusReading');
  const volumeIndex=Number(c.key[1]);
- const cues={rotate:"青色弧线标出转过的角度。比较 0° 和 360°，坐标相同时，轨迹有什么不同？",delay:"上方刻度表示光到达各位置所需的时间。"};
- $('paper').innerHTML='<div><div class="coursePlate" aria-hidden="true">'+sceneImage(volumeIndex)+'<small>'+places[volumeIndex]+'　/　概念影像</small></div><div class="eyebrow">'+c.book+'　/　'+c.key+'　·　互动短课</div><h2>'+c.q+'</h2><p data-readable>'+c.intro+'</p><details class="objective"><summary>学习目标与前置知识</summary><p>'+c.objective+'</p><p>建议先掌握：'+c.skill+'</p>'+c.requires.map(key=>'<a href="'+(key.startsWith('L0-')?'sample':'vol'+(+key[1]+1))+'/'+key+'.html">'+key+' ↗</a>　').join('')+'<a href="'+c.url+'/'+c.key+'.html#'+c.anchor+'">同屏对照原文</a></details><div class="line"><button id="term" aria-controls="right">'+c.term+'　＋</button><a href="'+c.url+'/'+c.key+'.html">阅读原版全文 ↗</a></div>'+
+ const cues={flight:'青线表示高度随时间的变化。金色水平线是目标高度，交点标出到达时刻。',tolerance:'青色线段包含两个实心端点。金色标记表示实测值。',rotate:"青色弧线标出转过的角度。比较 0° 和 360°，坐标相同时，轨迹有什么不同？",delay:"上方刻度表示光到达各位置所需的时间。"};
+ $('paper').innerHTML='<div><div class="coursePlate" data-film="'+volumeIndex+'" data-take="'+c.key.slice(-2)+'" aria-hidden="true">'+sceneImage(volumeIndex)+'<small>'+places[volumeIndex]+'　/　概念影像</small></div><div class="eyebrow">'+c.book+'　/　'+c.key+'　·　互动短课</div><h2>'+c.q+'</h2><p data-readable>'+c.intro+'</p><details class="objective"><summary>学习目标与前置知识</summary><p>'+c.objective+'</p><p>建议先掌握：'+c.skill+'</p>'+c.requires.map(key=>'<a href="'+(key.startsWith('L0-')?'sample':'vol'+(+key[1]+1))+'/'+key+'.html">'+key+' ↗</a>　').join('')+'<a href="'+c.url+'/'+c.key+'.html#'+c.anchor+'">同屏对照原文</a></details><div class="line"><button id="term" aria-controls="right">'+c.term+'　＋</button><a href="'+c.url+'/'+c.key+'.html">阅读原版全文 ↗</a></div>'+
  '<h3 id="s0">01　先做预测</h3><p data-readable>'+c.ask+'</p><div id="pre" class="choices"></div><p role="status" class="reply" id="preMsg"></p>'+
- '<h3 id="s1">02　动手验证</h3><p data-readable>'+c.task+'</p><div class="lab"><div class="line"><label for="slider">'+c.label+'　<b id="number"></b></label><button id="reset">恢复初值</button></div><svg id="plot" role="img" class="graph" viewBox="0 0 600 250"></svg><input id="slider" aria-describedby="reading" type="range" min="'+c.min+'" max="'+c.max+'"><b id="reading" aria-live="polite"></b>'+(cues[c.model]?'<p class="cue">'+cues[c.model]+'</p>':'')+'</div>'+
+ '<h3 id="s1">02　动手验证</h3><p data-readable>'+c.task+'</p><div class="lab"><div class="line"><label for="slider">'+c.label+'　<b id="number"></b></label><button id="reset">恢复初值</button></div><svg id="plot" role="img" class="graph" viewBox="0 0 600 250"></svg><input id="slider" aria-describedby="reading" type="range" min="'+c.min+'" max="'+c.max+'"><div class="fineTune"><button id="stepLess" aria-label="减小一格">−</button><input id="exactValue" type="number" inputmode="decimal"><span>'+c.unit+'</span><button id="stepMore" aria-label="增加一格">＋</button><button id="holdValue">固定读数</button></div><div id="labNotice" role="status"></div><div id="compareReadout" role="status" hidden></div><button id="clearValue" hidden>移除对照</button><b id="reading" aria-live="polite"></b>'+(cues[c.model]?'<p class="cue">'+cues[c.model]+'</p>':'')+'</div>'+
  '<h3 id="s2">03　逐步推导</h3><div class="eq">'+c.eq+'</div>'+c.steps.map((v,j)=>'<details '+(j===0?'open':'')+'><summary>第 '+(j+1)+' 步　'+c.stepsTitle[j]+'</summary><p data-readable>'+v+'</p></details>').join('')+'<button id="derive" aria-controls="right">对照全部推导</button> <button id="notes">写笔记</button>'+
  '<h3 id="s3">04　独立练习</h3><p data-readable>'+c.quiz+'</p><div id="post" class="choices"></div><p role="status" class="reply" id="postMsg"></p><div id="finish" hidden><h3>本节练习已通过</h3><p>'+c.summary+'</p><div class="continueLinks">'+(i?'<a href="#'+courses[i-1].key+'">← 上节短课 · '+courses[i-1].title+'</a>':'')+'<a href="#'+(courses[i+1]?.key||'me')+'">'+(i+1<courses.length?'下节短课 · '+courses[i+1].title:'回到学习星图')+' →</a></div></div></div>';
- panel('L',compact.matches);panel('R',compact.matches);side('解释');choices('pre');choices('post');chart();
+ panel('L',compact.matches);panel('R',compact.matches);side('解释');choices('pre');choices('post');controls();chart();
  on('term',()=>showTool('解释'));on('notes',()=>showTool('笔记'));on('derive',()=>showTool('推导'));on('reset',()=>{s.n=c.init;chart()});
  $('slider').oninput=e=>{s.n=+e.target.value;chart()};
  const paper=$('paper');

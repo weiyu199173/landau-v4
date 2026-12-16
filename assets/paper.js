@@ -21,7 +21,7 @@
     }
   })();
   // Rebuilt by v4/build_courses.cjs. Keep original lessons lightweight.
-  var SHORT_COURSES = ["L0-01","L0-07","L1-01","L1-03","L2-01","L3-01","L3-02","L4-01","L5-01","L6-01","L6-11","L7-01"];
+  var SHORT_COURSES = ["L0-01","L0-02","L0-03","L0-07","L1-01","L1-03","L2-01","L3-01","L3-02","L4-01","L5-01","L6-01","L6-11","L7-01"];
   var KEY_MODE = 'ld-mode';
   var KEY_PAL = 'ld-palette';
 

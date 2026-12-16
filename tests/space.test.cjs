@@ -78,7 +78,7 @@ test('每一节试样原文可回到同一短课，其他原文没有虚构入�
  }
  assert.deepEqual(reader(root+'vol2/L1-14.html').links,['books','me'].map(k=>root+'index.html#'+k));
 });
-test('十二课概念卡内容完整、原文定位与延伸课号有效',()=>{
+test('全量短课概念卡内容完整、原文定位与延伸课号有效',()=>{
  const sandbox={window:{}};
  vm.runInNewContext(read('v4/catalog.js'),sandbox);
  const rows=sandbox.window.landauIndex;
@@ -96,7 +96,7 @@ test('十二课概念卡内容完整、原文定位与延伸课号有效',()=>{
   assert.ok(read(other[4]).includes('class="lesson"'));
   assert.equal(read(c.url+'/'+c.key+'.html').split('id="'+c.anchor+'"').length,2);
  }
- assert.equal(titles.size,12);
+ assert.equal(titles.size,courses.length);
 });
 test('新入口落在自由度、速度合成和球面角盈的对应章节',()=>{
  for(const [key,term] of [['L2-01','fig-dof'],['L6-01','fig-excess'],['L4-01','速度合成']]){

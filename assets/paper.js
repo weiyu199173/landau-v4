@@ -4,6 +4,8 @@
   var root = document.documentElement;
   var SELF = (document.currentScript && document.currentScript.src) || '';
   /* 站点根：统一去掉卷目录与 assets/paper.js，避免生成 /volN/search.html 这类死链 */
+  // A versioned volume must open the matching classroom, not a cached batch.
+  const courseQuery=SELF.match(/[?]courses=[a-f0-9]+$/)?.[0]||'';
   var SITE = (function () {
     try {
       var u = new URL(SELF, location.href);
@@ -146,7 +148,7 @@
       if(item.classList.contains('toc-ch')){chapter=item.id;return}
       const key=item.getAttribute('href').match(/^(L[0-7]-\d{2})\.html$/)?.[1];
       if(!key)return;
-      item.href=SITE+'index.html#'+key+'/'+chapter;
+      item.href=SITE+'index.html'+courseQuery+'#'+key+'/'+chapter;
       item.dataset.film=String(volume-1);item.dataset.take=key.slice(-2);
       const tag=document.createElement('span');tag.className='courseMode';
       tag.textContent=SHORT_COURSES.includes(key)?'互动实验 →':'章节导读 →';

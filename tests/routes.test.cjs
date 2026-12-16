@@ -34,6 +34,7 @@ document.getElementById=k=>els[k]||null;
 const ctx={document,console,matchMedia:()=>new Node(),cancelAnimationFrame(){},performance,clearTimeout,setTimeout,scrollTo(){},location:{hash:'#books'},Option:Node,Event,
  addEventListener(k,fn){calls[k]=fn},localStorage:{getItem:k=>disk.get(k)??null,setItem:(k,v)=>disk.set(k,v)}};
 ctx.window=ctx;
+document.currentScript={src:'https://example.org/v4/studio.js?v=545'};
 vm.createContext(ctx);
 for(const f of ['catalog','learning','center','courses','experiments','studio']){
  vm.runInContext(fs.readFileSync(path.join(__dirname,'..','v4',f+'.js'),'utf8'),ctx,{filename:f+'.js'});
@@ -64,6 +65,20 @@ for(let i=0;i<8;i++){
  assert.ok(els.atlasView.innerHTML.includes('scenes/'+(i+1)+'.svg'));
  els.filterBook.onclick();
  assert.equal(els.volume.value,String(i));assert.ok(!els.matches.textContent.includes('没有'));
+}
+// Use the actual chapter links, including the chapter suffix, independently of the course list.
+const volume=fs.readFileSync(path.join(__dirname,'../vol5/index.html'),'utf8');
+const paper=fs.readFileSync(path.join(__dirname,'../assets/paper.js'),'utf8');
+const ids=JSON.parse(paper.match(/var SHORT_COURSES = (.*);/)[1]);
+const keys=[...volume.split('id="ch3"')[1].matchAll(/class="toc-item" href="(L4-\d+)[.]html"/g)].map(m=>m[1]);
+assert.deepEqual(keys,Array.from({length:10},(_,i)=>'L4-'+(14+i)));
+assert.match(volume,/data-reader-theme="1" src="..\/assets\/paper[.]js[?]courses=[a-f0-9]{12}"/);
+for(const key of keys){
+ assert.ok(ids.includes(key),key+' must show an experiment');
+ visit('#'+key+'/ch3');
+ assert.equal(els.desk.state.has('outlineMode'),false,key);
+ assert.ok(els.paper.innerHTML.includes(ctx.LandauCourses.find(c=>c.key===key).q));
+ assert.equal(els.courseBack.href,'vol5/index.html?v=545#ch3');
 }
 for(const c of ctx.LandauCourses){
  visit('#'+c.key);

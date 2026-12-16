@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "s² = c²Δt² − Δx²":"s^2=c^2\\Delta t^2-\\Delta x^2",
+ "u/c = (b+0.6)/(1+0.6b)":"\\frac uc=\\frac{b+0.6}{1+0.6b}",
  "x′ = γ(x−βct)，ct′ = γ(ct−βx)":"x'=\\gamma(x-\\beta ct),\\qquad ct'=\\gamma(ct-\\beta x)",
  "L = L₀√(1−β²)":"L=L_0\\sqrt{1-\\beta^2}",
  "Δt = Δτ/√(1−β²)":"\\Delta t=\\frac{\\Delta\\tau}{\\sqrt{1-\\beta^2}}",

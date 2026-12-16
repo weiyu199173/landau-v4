@@ -96,6 +96,14 @@ function render(model,n){
   const x=155*Math.cos(rad),y=155*Math.sin(rad),w=1000*Math.cos(rad);
   return result(w,line(300,195,544,195,mint)+line(300,195,300+x,195-y,gold)+dot(300+x,195-y,gold)+line(300,211,300+x,211,'white')+txt(491,235,'向右 20 m')+txt(89,43,'力 50 N'),'沿程分量 '+fmt(w/20)+' N · 功 '+fmt(w)+' J');
  }
+ if(model==='returnTrip'){
+  const t=n/10,f=s=>8-2*Math.abs(s-4);
+  return result(f(t)/t,plot(t,0,8,0,8,f,'时间 (s) → 位置 (m)'),'位置 '+fmt(f(t))+' m · 路程 '+fmt(t*2)+' m · 平均速度 '+fmt(f(t)/t)+' m/s');
+ }
+ if(model==='elevator'){
+  const F=60*(10+n/10);
+  return result(F,txt(92,85,'重力')+txt(92,163,'支持力')+line(160,78,400,78,mint)+line(160,156,160+.4*F,156,gold)+txt(300,220,'线长表示力的大小 · 单位 N'),'重力 600 N · 支持力 '+F.toFixed(0)+' N');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

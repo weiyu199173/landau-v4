@@ -607,6 +607,14 @@ function render(model,n){
   const a=n/1,f=x=>Math.round(x*x*(x*x-1)/12),lo=2/1,hi=8/1,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
   return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'空间维数 · 独立分量',(X,Y,c,m)=>c(f)+m(a,f(a))),'独立分量 '+fmt(f(a))+' · 空间维数 '+fmt(a));
  }
+ if(model==='sphereScalar'){
+  const a=n/10,f=x=>2/x**2,lo=5/10,hi=40/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'球半径 · 标量曲率',(X,Y,c,m)=>c(f)+m(a,f(a))),'标量曲率 '+fmt(f(a))+' · 球半径 '+fmt(a));
+ }
+ if(model==='bianchiCancel'){
+  const a=n/10,f=x=>.5-x,lo=0/10,hi=20/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'迹项系数 · 散度系数',(X,Y,c,m)=>c(f)+m(a,f(a))),'散度系数 '+fmt(f(a))+' · 迹项系数 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

@@ -161,8 +161,8 @@
 |L6-05|7|[测地线：自由落体的“最直”路径](../vol7/L6-05.html)|第七卷 02|[互动短课](../index.html#L6-05)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L6-06|7|[黎曼曲率张量：绕一圈回来差多少](../vol7/L6-06.html)|第七卷 03|[互动短课](../index.html#L6-06)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L6-07|7|[黎曼的张量结构：对称性、独立分量与 Bianchi](../vol7/L6-07.html)|第七卷 03|[互动短课](../index.html#L6-07)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L6-08|7|[里奇张量与标量曲率：把曲率缩成一个“体积账”](../vol7/L6-08.html)|按章|—|待迁移|—|—|—|
-|L6-09|7|[爱因斯坦张量与比安基恒等式：哪个二阶张量自动守恒](../vol7/L6-09.html)|按章|—|待迁移|—|—|—|
+|L6-08|7|[里奇张量与标量曲率：把曲率缩成一个“体积账”](../vol7/L6-08.html)|第七卷 04|[互动短课](../index.html#L6-08)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L6-09|7|[爱因斯坦张量与比安基恒等式：哪个二阶张量自动守恒](../vol7/L6-09.html)|第七卷 04|[互动短课](../index.html#L6-09)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L6-10|7|[爱因斯坦场方程：从作用量变分到 8πG](../vol7/L6-10.html)|按章|—|待迁移|—|—|—|
 |L6-11|7|[牛顿极限：从 G00 回到 ∇²Φ = 4πGρ](../vol7/L6-11.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L6-11)|待迁移|Codex IV-local|—|仅短课，整课待审|
 |L6-12|7|[史瓦西解：静态球对称真空](../vol7/L6-12.html)|按章|—|待迁移|—|—|—|

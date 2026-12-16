@@ -503,6 +503,14 @@ function render(model,n){
   const q=n/10,arrow=(y,v,c,s)=>{const x=300+68*v,d=9*Math.sign(v);return txt(88,y+6,s)+line(300,y,x,y,c)+(v?line(x-d,y-6,x,y,c)+line(x-d,y+6,x,y,c):dot(x,y,c))};
   return result(1-q,line(300,18,300,230,axisColor)+arrow(46,1,mint,'左源')+arrow(124,-q,gold,'右源')+arrow(202,1-q,'white','合场'),'合场 '+fmt(1-q)+' · 右源贡献 '+fmt(-q));
  }
+ if(model==='gaussSphere'){
+  const r=n/10,e=x=>1/(x*x),a=x=>x*x,v=4*Math.PI*a(r)*e(r);
+  return result(v,chart2(.5,4,0,16,'半径 · 场强与面积因子',(X,Y,c,m)=>c(e)+c(a,gold)+c(()=>1,'white')+m(r,e(r),mint)+m(r,a(r))),'通量 '+fmt(v)+' · 场强 '+fmt(e(r))+' · 面积因子 '+fmt(a(r)));
+ }
+ if(model==='magneticTilt'){
+  const t=n*Math.PI/180,x=Math.cos(t),y=Math.sin(t);
+  return result(x,line(75,127,165,127,mint)+line(152,118,165,127,mint)+line(152,136,165,127,mint)+txt(120,165,'磁场')+line(310-97*y,127-97*x,310+97*y,127+97*x,'white')+line(310,127,310+82*x,127-82*y,gold)+dot(310+82*x,127-82*y,gold)+txt(485,135,'正法线'),'磁通 '+fmt(x)+' · 夹角 '+n+'°');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

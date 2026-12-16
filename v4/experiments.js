@@ -431,6 +431,14 @@ function render(model,n){
   const a=n/10,v=4-a*a;
   return result(v,txt(300,23,'位置 · 光速乘时间')+line(75,210,525,210,axisColor)+line(300,210,300,38,axisColor)+line(140,50,460,50,'#50637b')+line(300,210,140,50,mint)+line(300,210,460,50,mint)+line(95,130,505,130,axisColor)+dot(300,210,'white')+dot(300+40*a,130,gold)+txt(300,240,'原点 · 第一事件'),(v>0?'类时':v<0?'类空':'类光')+' · 间隔平方 '+fmt(v));
  }
+ if(model==='lowerIndex'){
+  const x=n/10,f=t=>9-t*t;
+  return result(f(x),chart2(-5,5,-16,35,'空间分量 · 两种平方和',(X,Y,c,m)=>c(f)+c(t=>9+t*t,gold)+m(x,f(x),mint)+m(x,9+x*x)),'自内积 '+fmt(f(x))+' · 下标分量 '+fmt(-x));
+ }
+ if(model==='properVelocity'){
+  const b=n/100,g=x=>1/Math.sqrt(1-x*x),u=x=>g(x)*x;
+  return result(u(b),chart2(-.95,.95,-3.5,3.5,'速度比 · 四维速度分量',(X,Y,c,m)=>c(g)+c(u,gold)+m(b,g(b),mint)+m(b,u(b))),'空间 '+fmt(u(b))+' · 时间 '+fmt(g(b))+' · 平方差 '+fmt(g(b)**2-u(b)**2));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

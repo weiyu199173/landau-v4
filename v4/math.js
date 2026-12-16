@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "U⁰/c = γ，U¹/c = γβ":"\\frac{U^0}{c}=\\gamma,\\quad\\frac{U^1}{c}=\\gamma\\beta",
+ "A₁ = −A¹，Aμ A^μ = 9 − (A¹)²":"A_1=-A^1,\\qquad A_\\mu A^\\mu=9-(A^1)^2",
  "s² = c²Δt² − Δx²":"s^2=c^2\\Delta t^2-\\Delta x^2",
  "u/c = (b+0.6)/(1+0.6b)":"\\frac uc=\\frac{b+0.6}{1+0.6b}",
  "x′ = γ(x−βct)，ct′ = γ(ct−βx)":"x'=\\gamma(x-\\beta ct),\\qquad ct'=\\gamma(ct-\\beta x)",

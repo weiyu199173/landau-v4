@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "E = 400/r²":"E=\\frac{400}{r^2}",
+ "h = 20 − 5(t − 2)²":"h=20-5(t-2)^2",
  "C = 10 + 2.4 max(0, d − 3)":"C=10+2.4\\max(0,d-3)",
  "x = 1/(1 − k)":"x=\\frac{1}{1-k},\\quad k\\ne1",
  'N = 100 × 2ⁿ':tex`N=100\times 2^n`,

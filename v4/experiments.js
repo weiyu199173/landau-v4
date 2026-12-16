@@ -31,6 +31,14 @@ function render(model,n){
   const d=n/10,cost=t=>10+2.4*Math.max(0,t-3);
   return result(cost(d),plot(d,0,15,0,40,cost,'路程 (km) → 车费 (元)',(X,Y)=>dot(X(3),Y(10),'white')),'计费增量 '+fmt(Math.max(0,d-3))+' km · '+fmt(cost(d))+' 元');
  }
+ if(model==='windowMax'){
+  const end=n/10,t=Math.min(2,end),h=x=>20-5*(x-2)**2;
+  return result(h(t),plot(t,0,4,0,20,h,'时间 (s) → 高度 (m)',(X,Y)=>trace(x=>[X(x),Y(h(x))],0,end,gold)+dot(X(end),Y(h(end)),'white')),'最高 '+fmt(h(t))+' m · 结束时 '+fmt(h(end))+' m');
+ }
+ if(model==='lux'){
+  const r=n/10,E=x=>400/x**2;
+  return result(E(r),plot(r,1,6,0,400,E,'距离 (m) → 照度 (lx)'),fmt(E(r))+' lx · 照度乘距离平方 '+fmt(E(r)*r*r)+' lx·m²');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

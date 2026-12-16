@@ -16,8 +16,8 @@
 |L0-06|1|[两条直线什么时候不相交](../sample/L0-06.html)|双课 03|[互动短课](../index.html#L0-06)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-07|1|[一台机器，一条曲线](../sample/L0-07.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L0-07)|待迁移|Codex IV-local|—|仅短课，整课待审|
 |L0-08|1|[每公里 2.4 元](../sample/L0-08.html)|双课 03|[互动短课](../index.html#L0-08)|待迁移|Codex 短课|—|Issue #3|
-|L0-09|1|[最高点在对称轴上](../sample/L0-09.html)|按章|—|待迁移|—|—|—|
-|L0-10|1|[距离加倍，效应四分之一](../sample/L0-10.html)|按章|—|待迁移|—|—|—|
+|L0-09|1|[最高点在对称轴上](../sample/L0-09.html)|双课 04|[互动短课](../index.html#L0-09)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L0-10|1|[距离加倍，效应四分之一](../sample/L0-10.html)|双课 04|[互动短课](../index.html#L0-10)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-11|1|[底数固定，指数在变](../sample/L0-11.html)|按章|—|待迁移|—|—|—|
 |L0-12|1|[直角三角形的三把尺](../sample/L0-12.html)|按章|—|待迁移|—|—|—|
 |L0-13|1|[把角放到圆上](../sample/L0-13.html)|按章|—|待迁移|—|—|—|

@@ -64,8 +64,8 @@
 |L1-24|2|[一阶线性方程与积分因子](../vol2/L1-24.html)|第二卷 11|[互动短课](../index.html#L1-24)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-25|2|[二阶常系数线性方程](../vol2/L1-25.html)|第二卷 12|[互动短课](../index.html#L1-25)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-26|2|[阻尼振动、受迫振动与共振](../vol2/L1-26.html)|第二卷 12|[互动短课](../index.html#L1-26)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L1-27|2|[复数与欧拉公式](../vol2/L1-27.html)|按章|—|待迁移|—|—|—|
-|L1-28|2|[综合训练与工具](../vol2/L1-28.html)|按章|—|待迁移|—|—|—|
+|L1-27|2|[复数与欧拉公式](../vol2/L1-27.html)|第二卷 13|[互动短课](../index.html#L1-27)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L1-28|2|[综合训练与工具](../vol2/L1-28.html)|第二卷 13|[互动短课](../index.html#L1-28)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L2-01|3|[为什么重述力学：约束力与自由度](../vol3/L2-01.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L2-01)|待迁移|Codex IV-local|—|仅短课，整课待审|
 |L2-02|3|[广义坐标与位形空间](../vol3/L2-02.html)|按章|—|待迁移|—|—|—|
 |L2-03|3|[拉格朗日量：为什么是 T−V](../vol3/L2-03.html)|按章|—|待迁移|—|—|—|

@@ -234,6 +234,14 @@ function render(model,n){
   const f=w=>1/Math.hypot(1-w*w,.4*w),w=n/100;
   return result(f(w),chart2(0,2,0,3,'驱动角频率 · 稳态位移振幅',(X,Y,c,m)=>line(X(1),Y(0),X(1),Y(3),axisColor)+c(f)+m(w,f(w))),'振幅 '+fmt(f(w))+' · 固有角频率 1');
  }
+ if(model==='complexOrbit'){
+  const a=n*Math.PI/180,x=Math.cos(a),y=Math.sin(a),X=t=>262+48*t,Y=t=>121-77*t;
+  return result(x,circle(119,121,77)+line(23,121,214,121,axisColor)+line(119,26,119,216,axisColor)+line(119,121,119+77*x,Y(y),gold)+dot(119+77*x,Y(y),gold)+line(262,121,X(2*Math.PI),121,axisColor)+line(X(a),39,X(a),203,'white')+trace(t=>[X(t),Y(Math.cos(t))],0,2*Math.PI)+trace(t=>[X(t),Y(Math.sin(t))],0,2*Math.PI,gold)+dot(X(a),Y(x),mint)+dot(X(a),Y(y),gold)+txt(119,239,'复平面')+txt(410,239,'0° 到 360°'),'实部 '+fmt(x)+' · 虚部 '+fmt(y)+' · 模长 1');
+ }
+ if(model==='solutionAudit'){
+  const a=n/10,f=t=>a*Math.exp(-t),b=a-2;
+  return result(b,chart2(0,4,-2,4,'时间 t · 目标解与候选解',(X,Y,c,m)=>c(t=>2*Math.exp(-t))+c(f,gold)+m(0,2,mint)+m(0,a)),'方程残差 0 · 初值偏差 '+fmt(b)+' · 极限 0');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

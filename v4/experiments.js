@@ -112,6 +112,14 @@ function render(model,n){
   const u=n/10,v=(4+u)/3,b=4+u*u/2,a=1.5*v*v;
   return result(v,txt(300,40,'总动量 '+fmt(4+u)+' kg·m/s')+txt(83,107,'碰前')+txt(83,171,'碰后')+line(140,100,140+33*b,100,mint)+line(140,164,140+33*a,164,gold)+txt(300,226,'动能 (J) · 同一比例'),'共同速度 '+fmt(v)+' m/s · 动能 '+fmt(b)+' → '+fmt(a)+' J');
  }
+ if(model==='centripetal'){
+  const v=n/10,a=v*v/8;
+  return result(a,circle(272,128,94)+dot(272,128,'white')+line(366,128,366,128-10*v,mint)+line(366,128,366-7*a,128,gold)+dot(366,128,'#fcf9ee')+txt(482,50,'切向速度')+txt(480,166,'径向加速度'),'向心加速度 '+fmt(a)+' m/s² · 角速度 '+fmt(v/8)+' rad/s');
+ }
+ if(model==='harmonic'){
+  const t=n/100,b=Math.PI*t/2,x=2*Math.cos(b),u=300+48*x,v=122-96*Math.sin(b);
+  return result(x,circle(300,122,96)+line(180,122,420,122,axis)+line(u,122,u,v,mint)+dot(u,v,mint)+dot(u,122,gold)+txt(140,130,'−2 m')+txt(462,130,'2 m'),'位置 '+fmt(x)+' m · 水平速度 '+fmt(-Math.PI*Math.sin(b))+' m/s');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

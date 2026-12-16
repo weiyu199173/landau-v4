@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "x = 2 cos(πt/2)":"x=2\\cos\\left(\\frac{\\pi t}{2}\\right)",
+ "a = v²/r":"a=\\frac{v^2}{r}",
  "v = (4 + u)/3":"v=\\frac{4+u}{3}",
  "v = √(2gh)":"v=\\sqrt{2gh}",
  "N = m(g + a)":"N=m(g+a)",

@@ -2,6 +2,7 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "P/P₀ = (a₀/a)⁵":"\\frac{P}{P_0}=\\left(\\frac{a_0}{a}\\right)^5",
  "νᵣ/νₑ = √(fₑ/fᵣ)":"\\frac{\\nu_r}{\\nu_e}=\\sqrt{\\frac{f(r_e)}{f(r_r)}}",
  "S′ = λ²S":"S'_{\\rm bulk}=\\lambda^2 S_{\\rm bulk}",
  "ε = λ/L":"\\varepsilon=\\frac{\\lambda}{L}",

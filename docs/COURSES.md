@@ -185,4 +185,4 @@
 |L7-07|8|[电磁波与光的传播：从平面波到程函](../vol8/L7-07.html)|第八卷 03|[互动短课](../index.html#L7-07)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L7-08|8|[引力场作为场论：作用量与场方程](../vol8/L7-08.html)|第八卷 04|[互动短课](../index.html#L7-08)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L7-09|8|[引力场方程与史瓦西解](../vol8/L7-09.html)|第八卷 04|[互动短课](../index.html#L7-09)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L7-10|8|[引力波、宇宙学与结课](../vol8/L7-10.html)|按章|—|待迁移|—|—|—|
+|L7-10|8|[引力波、宇宙学与结课](../vol8/L7-10.html)|第八卷 05|[互动短课](../index.html#L7-10)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|

@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "sin x ≈ x":"\\sin x\\approx x",
+ "Pₙ(1) = Σ 1/k!":"P_n(1)=\\sum_{k=0}^{n}\\frac{1}{k!}",
  "f′(a) = 0":"f'(a)=0",
  "(x³)″ = 6x":"\\frac{d^2}{dx^2}x^3=6x",
  "(uv)′ = u′v + uv′":"(uv)'=u'v+uv'",

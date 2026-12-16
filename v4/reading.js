@@ -4,9 +4,47 @@ window.LandauReading = function(c){
  const url=c.url+'/'+c.key+'.html', target=url+'?iv=embed#'+c.anchor;
  const controls=[...desk.querySelectorAll('[data-read]')];
  if(!c.ready)desk.querySelector("[data-read=guide]").textContent="互动导学";
- let frame;
+ let frame, loaded=false, position=null, revision=0;
+ const status=document.createElement('div');
+ status.className='readerStatus';
+ status.setAttribute('role','status');
+ status.textContent='正在载入教材原文…';
+ // Keep a paragraph rather than an absolute pixel offset when columns reflow.
+ function remember(){
+  if(!loaded||!frame.clientHeight)return;
+  try{
+   const doc=frame.contentDocument;
+   if(!doc)return;
+   const node=doc.elementFromPoint(doc.documentElement.clientWidth/2,20)?.closest('p,h2,h3,li,figure,blockquote,pre');
+   const anchor=node||doc.getElementById(c.anchor);
+   if(anchor)position={node:anchor,top:anchor.getBoundingClientRect().top};
+  }catch{} // Cross-origin file preview still uses native fragment navigation.
+ }
+ function align(){
+  const token=++revision;
+  if(!loaded||desk.dataset.view==='guide'||!frame.isConnected)return;
+  const doc=frame.contentDocument;
+  if(!doc)return;
+  const node=position?.node||doc.getElementById(c.anchor);
+  if(!node)return;
+  const top=position?.top??16;
+  const place=()=>{
+   if(token!==revision||!frame.isConnected||!frame.clientHeight||!node.isConnected)return;
+   const win=frame.contentWindow;
+   win.scrollTo({top:Math.max(0,win.scrollY+node.getBoundingClientRect().top-top),behavior:'instant'});
+  };
+  place();
+  requestAnimationFrame(()=>{
+   if(token!==revision||!frame.isConnected)return;
+   place();
+   doc.fonts?.ready.then(()=>requestAnimationFrame(place));
+  });
+ }
  host.replaceChildren();
  function view(mode,locate=false){
+  if(desk.dataset.view!=='guide')remember();
+  if(locate)position=null;
+  ++revision;
   desk.dataset.view=mode;
   controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.read===mode)));
   if(mode==='guide')return;
@@ -14,15 +52,28 @@ window.LandauReading = function(c){
    frame=document.createElement('iframe');
    frame.title=c.title+' · 教材原文';
    frame.src=target;
-   frame.onload=()=>{jump();if(c.ready&&frame.isConnected)c.ready(frame,view)};
-   host.append(frame);
-  }else if(locate)jump();
- }
- function jump(){
-  try{
-   const section=frame.contentDocument.getElementById(c.anchor);
-   if(section)frame.contentWindow.scrollTo(0,Math.max(0,section.getBoundingClientRect().top+frame.contentWindow.scrollY-16));
-  }catch{} // Local file origins may be isolated. Native fragment navigation still works.
+   frame.onload=()=>{
+    if(!frame.isConnected)return;
+    const doc=frame.contentDocument;
+    if(doc?.URL==='about:blank')return;
+    frame.removeAttribute('aria-busy');
+    if(doc&&!doc.getElementById(c.anchor)){
+     status.textContent='未找到原文段落，可用上方「独立阅读」打开教材。';
+     return;
+    }
+    loaded=true;
+    status.remove();
+    if(doc){
+     for(const type of ['wheel','touchstart','pointerdown','keydown']){
+      doc.addEventListener(type,()=>{++revision},{capture:true,passive:true});
+     }
+    }
+    align();
+    if(c.ready)c.ready(frame,view);
+   };
+   frame.setAttribute('aria-busy','true');
+   host.append(frame,status);
+  }else align();
  }
  controls.forEach(b=>b.onclick=()=>view(b.dataset.read));
  document.getElementById('fullText').href=url+'#'+c.anchor;

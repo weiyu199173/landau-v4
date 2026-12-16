@@ -242,6 +242,22 @@ function render(model,n){
   const a=n/10,f=t=>a*Math.exp(-t),b=a-2;
   return result(b,chart2(0,4,-2,4,'时间 t · 目标解与候选解',(X,Y,c,m)=>c(t=>2*Math.exp(-t))+c(f,gold)+m(0,2,mint)+m(0,a)),'方程残差 0 · 初值偏差 '+fmt(b)+' · 极限 0');
  }
+ if(model==='movingRail'){
+
+  const v=n/10,u=2+v;
+  const arrow=(y,s,c,label)=>{
+   const end=275+45*s,d=Math.sign(s)*9;
+   return txt(85,y+7,label)+line(275,y,end,y,c)+(s?line(end-d,y-7,end,y,c)+line(end-d,y+7,end,y,c):dot(end,y,c));
+  };
+  return result(u,line(275,18,275,232,axisColor)+arrow(48,2,mint,'杆速')+arrow(125,v,gold,'相对速度')+arrow(202,u,'white','地面速度'),'地面速度 '+fmt(u)+' m/s');
+
+ }
+ if(model==='pendulumSign'){
+
+  const t=n/100,a=Math.cos(t),b=Math.cosh(t);
+  return result(a,chart2(0,2,-1,4,'归一化时间 · 摆角 (°)',(X,Y,c,m)=>c(Math.cos)+c(Math.cosh,gold)+m(t,a,mint)+m(t,b)),'回复 '+fmt(a)+'° · 反号 '+fmt(b)+'°');
+
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "L = T − V ⇒ θ″ = −θ":"L=T-V\\quad\\Rightarrow\\quad\\theta^{\\prime\\prime}=-\\theta",
+ "x = q + ut，ẋ = q̇ + u":"x=q+ut,\\qquad \\dot x=\\dot q+u",
  "y = a e⁻ᵗ，y′ + y = 0，y(0) − 2 = a − 2":"y=ae^{-t},\\quad y'+y=0,\\quad y(0)-2=a-2",
  "eⁱᶿ = cos θ + i sin θ":"e^{i\\theta}=\\cos\\theta+i\\sin\\theta",
  "A = 1/√((1−ω²)² + 0.16ω²)":"A=\\frac{1}{\\sqrt{(1-\\omega^2)^2+0.16\\omega^2}}",

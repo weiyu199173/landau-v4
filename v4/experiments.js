@@ -39,6 +39,16 @@ function render(model,n){
   const r=n/10,E=x=>400/x**2;
   return result(E(r),plot(r,1,6,0,400,E,'距离 (m) → 照度 (lx)'),fmt(E(r))+' lx · 照度乘距离平方 '+fmt(E(r)*r*r)+' lx·m²');
  }
+ if(model==='powerRace'){
+  let svg=txt(300,25,'轮次 x · 青色平方 · 金色指数');
+  for(let j=0;j<=10;j+=2)svg+=line(76,204-16*j,550,204-16*j,axis)+txt(39,211-16*j,2**j);
+  for(let j=1;j<=n;j++)svg+=dot(42+48*j,204-32*Math.log2(j),mint)+dot(56+48*j,204-16*j,gold)+txt(49+48*j,235,j);
+  return result(2**n/n**2,svg,'平方 '+n*n+' · 指数 '+2**n+' · 比值 '+fmt(2**n/n**2));
+ }
+ if(model==='shadow'){
+  const L=n/10,H=L*2/1.5,tri=(x,l,h,c)=>line(x,207,x,207-11*h,c)+line(x,207-11*h,x+11*l,207,c)+line(x,207,x+11*l,207,c);
+  return result(H,tri(85,1.5,2,mint)+tri(290,L,H,gold)+txt(95,236,'标杆 2 m')+txt(360,236,'树影 '+L+' m')+txt(182,29,'树高 '+fmt(H)+' m'),'树高 '+fmt(H)+' m · 放大 '+fmt(L/1.5)+' 倍');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

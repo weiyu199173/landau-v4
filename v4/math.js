@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "θᶜ ≈ 1/γ":"\\theta_{\\rm c}\\sim\\frac{1}{\\gamma}",
+ "⟨P⟩ = q²A²ω⁴/(3c³)":"\\langle P\\rangle=\\frac{q^2 A^2\\omega^4}{3c^3}",
  "⟨Sₓ⟩/(c⟨u⟩) = (1−r²)/(1+r²)":"\\frac{\\langle S_x\\rangle}{c\\langle u\\rangle}=\\frac{1-r^2}{1+r^2}",
  "ℒ = (E² − B²)/(8π)":"\\mathcal L_{\\rm field}=\\frac{E^2-B^2}{8\\pi}",
  "E′² − B′² = E² − B²":"{E'}^2-{B'}^2=E^2-B^2",

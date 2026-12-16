@@ -152,8 +152,8 @@
 |L5-19|6|[电磁场的四维形式：张量与规范](../vol6/L5-19.html)|第六卷 09|[互动短课](../index.html#L5-19)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L5-20|6|[电磁场的拉格朗日量与作用量](../vol6/L5-20.html)|第六卷 10|[互动短课](../index.html#L5-20)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L5-21|6|[电磁场的能动张量](../vol6/L5-21.html)|第六卷 10|[互动短课](../index.html#L5-21)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L5-22|6|[拉莫尔公式与辐射阻尼](../vol6/L5-22.html)|按章|—|待迁移|—|—|—|
-|L5-23|6|[相对论性运动电荷的场与同步辐射](../vol6/L5-23.html)|按章|—|待迁移|—|—|—|
+|L5-22|6|[拉莫尔公式与辐射阻尼](../vol6/L5-22.html)|第六卷 11|[互动短课](../index.html#L5-22)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L5-23|6|[相对论性运动电荷的场与同步辐射](../vol6/L5-23.html)|第六卷 11|[互动短课](../index.html#L5-23)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L6-01|7|[为什么平直空间不够：从第五公设到内蕴曲率](../vol7/L6-01.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L6-01)|待迁移|Codex IV-local|—|仅短课，整课待审|
 |L6-02|7|[度规：把“距离”写成一个二次型](../vol7/L6-02.html)|按章|—|待迁移|—|—|—|
 |L6-03|7|[张量：为什么必须带指标](../vol7/L6-03.html)|按章|—|待迁移|—|—|—|

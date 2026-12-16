@@ -170,8 +170,8 @@
 |L6-14|7|[史瓦西坐标的物理：固有时、固有距离与引力红移](../vol7/L6-14.html)|第七卷 06|[互动短课](../index.html#L6-14)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L6-15|7|[光线与行星轨道：有效势与轨道方程](../vol7/L6-15.html)|第七卷 07|[互动短课](../index.html#L6-15)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L6-16|7|[事件视界与坐标奇点：r=2M 处到底发生了什么](../vol7/L6-16.html)|第七卷 07|[互动短课](../index.html#L6-16)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L6-17|7|[黑洞热力学：面积、温度与熵](../vol7/L6-17.html)|按章|—|待迁移|—|—|—|
-|L6-18|7|[宇宙学基础：FRW 度规与膨胀](../vol7/L6-18.html)|按章|—|待迁移|—|—|—|
+|L6-17|7|[黑洞热力学：面积、温度与熵](../vol7/L6-17.html)|第七卷 08|[互动短课](../index.html#L6-17)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L6-18|7|[宇宙学基础：FRW 度规与膨胀](../vol7/L6-18.html)|第七卷 08|[互动短课](../index.html#L6-18)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L6-19|7|[弗里德曼方程与宇宙组分](../vol7/L6-19.html)|按章|—|待迁移|—|—|—|
 |L6-20|7|[暗能量、加速膨胀与宇宙命运](../vol7/L6-20.html)|按章|—|待迁移|—|—|—|
 |L6-21|7|[前沿：引力波、黑洞并合与量子引力](../vol7/L6-21.html)|按章|—|待迁移|—|—|—|

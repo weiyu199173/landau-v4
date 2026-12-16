@@ -639,6 +639,14 @@ function render(model,n){
   const a=n/10,f=x=>x**(-6),lo=8/10,hi=30/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
   return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'半径比 · 曲率平方比',(X,Y,c,m)=>c(f)+m(a,f(a))),'曲率平方比 '+fmt(f(a))+' · 半径比 '+fmt(a));
  }
+ if(model==='horizonEntropy'){
+  const a=n/10,f=x=>x*x,lo=5/10,hi=40/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'质量比 · 熵比',(X,Y,c,m)=>c(f)+m(a,f(a))),'熵比 '+fmt(f(a))+' · 质量比 '+fmt(a));
+ }
+ if(model==='cosmicStretch'){
+  const a=n/10,f=x=>1/x-1,lo=2/10,hi=20/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'发射尺度因子 · 红移量',(X,Y,c,m)=>c(f)+m(a,f(a))),'红移量 '+fmt(f(a))+' · 发射尺度因子 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

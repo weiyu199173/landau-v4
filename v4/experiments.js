@@ -567,6 +567,14 @@ function render(model,n){
   const a=n/10,e=x=>1/Math.sqrt(1-x*x),b=x=>-x*e(x);
   return result(b(a),chart2(-.9,.9,-2.4,2.4,'速度比 · 场分量',(X,Y,c,m)=>c(e)+c(b,gold)+m(a,e(a),mint)+m(a,b(a))),'磁场分量 '+String(fmt(b(a))).replace('-','−')+' · 电场 '+fmt(e(a))+' · 平方差 '+fmt(e(a)**2-b(a)**2));
  }
+ if(model==='fieldAction'){
+  const a=n/10,f=x=>1-x*x,u=x=>1+x*x;
+  return result(f(a),chart2(0,2,-3,5,'磁电比 · 两种密度',(X,Y,c,m)=>c(f)+c(u,gold)+m(a,f(a),mint)+m(a,u(a))),'场项 '+fmt(f(a))+' · 能量密度 '+fmt(u(a)));
+ }
+ if(model==='counterFlux'){
+  const a=n/10,f=x=>(1-x*x)/(1+x*x);
+  return result(f(a),chart2(0,2,-1,1,'反向波振幅比 · 能流比',(X,Y,c,m)=>c(f)+m(a,f(a))),'能流比 '+fmt(f(a))+' · 总能量密度比 '+fmt(1+a*a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

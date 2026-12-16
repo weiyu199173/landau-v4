@@ -172,8 +172,8 @@
 |L6-16|7|[事件视界与坐标奇点：r=2M 处到底发生了什么](../vol7/L6-16.html)|第七卷 07|[互动短课](../index.html#L6-16)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L6-17|7|[黑洞热力学：面积、温度与熵](../vol7/L6-17.html)|第七卷 08|[互动短课](../index.html#L6-17)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L6-18|7|[宇宙学基础：FRW 度规与膨胀](../vol7/L6-18.html)|第七卷 08|[互动短课](../index.html#L6-18)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L6-19|7|[弗里德曼方程与宇宙组分](../vol7/L6-19.html)|按章|—|待迁移|—|—|—|
-|L6-20|7|[暗能量、加速膨胀与宇宙命运](../vol7/L6-20.html)|按章|—|待迁移|—|—|—|
+|L6-19|7|[弗里德曼方程与宇宙组分](../vol7/L6-19.html)|第七卷 09|[互动短课](../index.html#L6-19)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L6-20|7|[暗能量、加速膨胀与宇宙命运](../vol7/L6-20.html)|第七卷 09|[互动短课](../index.html#L6-20)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L6-21|7|[前沿：引力波、黑洞并合与量子引力](../vol7/L6-21.html)|按章|—|待迁移|—|—|—|
 |L6-22|7|[全卷复盘：依赖图、必推清单与误区](../vol7/L6-22.html)|按章|—|待迁移|—|—|—|
 |L7-01|8|[从质点力学到场论：为什么需要拉格朗日密度](../vol8/L7-01.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L7-01)|待迁移|Codex IV-local|—|仅短课，整课待审|

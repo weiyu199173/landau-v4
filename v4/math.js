@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "⟨Sₓ⟩/(c⟨u⟩) = (1−r²)/(1+r²)":"\\frac{\\langle S_x\\rangle}{c\\langle u\\rangle}=\\frac{1-r^2}{1+r^2}",
+ "ℒ = (E² − B²)/(8π)":"\\mathcal L_{\\rm field}=\\frac{E^2-B^2}{8\\pi}",
  "E′² − B′² = E² − B²":"{E'}^2-{B'}^2=E^2-B^2",
  "PΩ(θ)/PΩ(90°) = sin²θ":"\\frac{dP/d\\Omega(\\theta)}{(dP/d\\Omega)_{\\max}}=\\sin^2\\theta",
  "tᵣ = t − R/c":"t_r=t-\\frac{R}{c}",

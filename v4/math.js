@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "Fₓ = F cos θ":"F_x=F\\cos\\theta",
+ "(x, y) = (r cos θ, r sin θ)":"(x,y)=(r\\cos\\theta,r\\sin\\theta)",
  "PF₁ + PF₂ = 2a":"PF_1+PF_2=2a",
  "d = √(x² + 16)":"d=\\sqrt{x^2+16}",
  "c² = a² + b² − 2ab cos C":"c^2=a^2+b^2-2ab\\cos C",

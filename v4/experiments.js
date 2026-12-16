@@ -559,6 +559,14 @@ function render(model,n){
   const a=5-n/10,f=x=>Math.exp(-2*(x-2)**2);
   return result(a,chart2(0,5,0,1.1,'源时间 / s · 源强',(X,Y,c,m)=>c(f)+line(X(a),Y(0),X(a),Y(f(a)),gold)+m(a,f(a))),'源时刻 '+fmt(a)+' s · 源强 '+fmt(f(a)));
  }
+ if(model==='dipoleLobes'){
+  const a=n*Math.PI/180,f=t=>Math.sin(t)**2,p=t=>[300+150*f(t)*Math.sin(t),135-150*f(t)*Math.cos(t)];
+  return result(f(a),txt(300,25,'偶极轴 · 方向功率比')+line(300,38,300,238,axisColor)+trace(p,0,2*Math.PI)+line(300,135,...p(a),gold)+dot(...p(a),gold),'功率比 '+fmt(f(a)));
+ }
+ if(model==='boostPureE'){
+  const a=n/10,e=x=>1/Math.sqrt(1-x*x),b=x=>-x*e(x);
+  return result(b(a),chart2(-.9,.9,-2.4,2.4,'速度比 · 场分量',(X,Y,c,m)=>c(e)+c(b,gold)+m(a,e(a),mint)+m(a,b(a))),'磁场分量 '+String(fmt(b(a))).replace('-','−')+' · 电场 '+fmt(e(a))+' · 平方差 '+fmt(e(a)**2-b(a)**2));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

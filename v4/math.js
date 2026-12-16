@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "1/(1−z) = −∑ₖ₌₁∞ z⁻ᵏ":"\\frac{1}{1-z}=-\\sum_{k=1}^{\\infty}z^{-k}\\quad(\\lvert z\\rvert>1)",
+ "∫Ｃ z̄ dz = 1/2 − ia/3":"\\int_C\\bar z\\,dz=\\frac12-\\frac{ia}{3}",
  "J = ∮ p dq / (2π) = E/ω":"J=\\frac{1}{2\\pi}\\oint p\\,dq=\\frac{E}{\\omega}",
  "q(t) = q₀ + p₀t，p(t) = p₀":"q(t)=q_0+p_0t,\\qquad p(t)=p_0",
  "E − H = mu²":"E-H=mu^2",

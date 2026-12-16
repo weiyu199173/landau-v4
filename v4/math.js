@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "ε = λ/L":"\\varepsilon=\\frac{\\lambda}{L}",
+ "ε = (a/r)²":"\\varepsilon=(a/r)^2",
  "dU/dt = −Pₒᵤₜ − Pₘ":"\\frac{dU}{dt}=-P_{\\rm out}-P_{\\rm matter}",
  "Eₓ = −∂ₓφ − ∂ₜAₓ":"E_x=-\\partial_x\\phi-\\partial_t A_x",
  "vᵍ = k/√(k²+m²)":"v_g=\\frac{k}{\\sqrt{k^2+m^2}}",

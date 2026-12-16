@@ -181,8 +181,8 @@
 |L7-03|8|[标量场：Klein–Gordon 方程与能动张量](../vol8/L7-03.html)|第八卷 01|[互动短课](../index.html#L7-03)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L7-04|8|[电磁场的拉格朗日密度与规范不变](../vol8/L7-04.html)|第八卷 02|[互动短课](../index.html#L7-04)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L7-05|8|[电磁场的能动张量：坡印廷定理与应力](../vol8/L7-05.html)|第八卷 02|[互动短课](../index.html#L7-05)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L7-06|8|[恒定场与多极展开](../vol8/L7-06.html)|按章|—|待迁移|—|—|—|
-|L7-07|8|[电磁波与光的传播：从平面波到程函](../vol8/L7-07.html)|按章|—|待迁移|—|—|—|
+|L7-06|8|[恒定场与多极展开](../vol8/L7-06.html)|第八卷 03|[互动短课](../index.html#L7-06)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L7-07|8|[电磁波与光的传播：从平面波到程函](../vol8/L7-07.html)|第八卷 03|[互动短课](../index.html#L7-07)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L7-08|8|[引力场作为场论：作用量与场方程](../vol8/L7-08.html)|按章|—|待迁移|—|—|—|
 |L7-09|8|[引力场方程与史瓦西解](../vol8/L7-09.html)|按章|—|待迁移|—|—|—|
 |L7-10|8|[引力波、宇宙学与结课](../vol8/L7-10.html)|按章|—|待迁移|—|—|—|

@@ -56,8 +56,8 @@
 |L1-16|2|[反常积分与 Γ 函数](../vol2/L1-16.html)|第二卷 07|[互动短课](../index.html#L1-16)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-17|2|[多元函数、偏导数与梯度](../vol2/L1-17.html)|第二卷 08|[互动短课](../index.html#L1-17)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-18|2|[全微分与链式法则](../vol2/L1-18.html)|第二卷 08|[互动短课](../index.html#L1-18)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L1-19|2|[多重积分](../vol2/L1-19.html)|按章|—|待迁移|—|—|—|
-|L1-20|2|[曲线积分、路径无关与 Green 公式](../vol2/L1-20.html)|按章|—|待迁移|—|—|—|
+|L1-19|2|[多重积分](../vol2/L1-19.html)|第二卷 09|[互动短课](../index.html#L1-19)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L1-20|2|[曲线积分、路径无关与 Green 公式](../vol2/L1-20.html)|第二卷 09|[互动短课](../index.html#L1-20)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-21|2|[曲面积分、通量与散度](../vol2/L1-21.html)|按章|—|待迁移|—|—|—|
 |L1-22|2|[积分号下求导与含参积分](../vol2/L1-22.html)|按章|—|待迁移|—|—|—|
 |L1-23|2|[分离变量与三类解](../vol2/L1-23.html)|按章|—|待迁移|—|—|—|

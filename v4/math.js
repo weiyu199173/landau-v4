@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "E′² − B′² = E² − B²":"{E'}^2-{B'}^2=E^2-B^2",
+ "PΩ(θ)/PΩ(90°) = sin²θ":"\\frac{dP/d\\Omega(\\theta)}{(dP/d\\Omega)_{\\max}}=\\sin^2\\theta",
  "tᵣ = t − R/c":"t_r=t-\\frac{R}{c}",
  "U = LI²/(2c²)":"U=\\frac{LI^2}{2c^2}",
  "B/Bₛ 分段取 x 或 1/x":"\\frac{B}{B_s}=\\begin{cases}x&0\\le x\\le1\\\\1/x&x>1\\end{cases}",

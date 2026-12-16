@@ -50,8 +50,8 @@
 |L1-10|2|[幂级数：半径之内才算数](../vol2/L1-10.html)|第二卷 04|[互动短课](../index.html#L1-10)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-11|2|[原函数与不定积分](../vol2/L1-11.html)|第二卷 05|[互动短课](../index.html#L1-11)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-12|2|[定积分与微积分基本定理](../vol2/L1-12.html)|第二卷 05|[互动短课](../index.html#L1-12)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L1-13|2|[换元积分法](../vol2/L1-13.html)|按章|—|待迁移|—|—|—|
-|L1-14|2|[分部积分法](../vol2/L1-14.html)|按章|—|待迁移|—|—|—|
+|L1-13|2|[换元积分法](../vol2/L1-13.html)|第二卷 06|[互动短课](../index.html#L1-13)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L1-14|2|[分部积分法](../vol2/L1-14.html)|第二卷 06|[互动短课](../index.html#L1-14)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-15|2|[定积分的应用：面积、功、平均值](../vol2/L1-15.html)|按章|—|待迁移|—|—|—|
 |L1-16|2|[反常积分与 Γ 函数](../vol2/L1-16.html)|按章|—|待迁移|—|—|—|
 |L1-17|2|[多元函数、偏导数与梯度](../vol2/L1-17.html)|按章|—|待迁移|—|—|—|

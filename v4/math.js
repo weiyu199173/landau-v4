@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "∫ x exp(x) dx = (b−1)exp(b)+1 （0 到 b）":"\\int_0^b xe^x\\,dx=(b-1)e^b+1",
+ "∫ 2x cos(x²) dx = sin(b²) （0 到 b）":"\\int_0^b 2x\\cos(x^2)\\,dx=\\sin(b^2)",
  "Sₙ = Σ (k/n)²/n":"S_n=\\frac1n\\sum_{k=1}^n\\left(\\frac{k}{n}\\right)^2",
  "∫ 2t dt = t² + C":"\\int 2t\\,dt=t^2+C",
  "Σ xᵏ = 1/(1−x) (abs(x)＜1)":"\\sum_{k=0}^{\\infty}x^k=\\frac{1}{1-x},\\quad \\lvert x\\rvert<1",

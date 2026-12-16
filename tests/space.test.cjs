@@ -76,7 +76,7 @@ test('每一节试样原文可回到同一短课，其他原文没有虚构入�
   const {links}=reader(root+c.url+'/'+c.key+'.html');
   assert.deepEqual(links,[c.key,'books','me'].map(k=>root+'index.html#'+k));
  }
- assert.deepEqual(reader(root+'vol2/L1-14.html').links,['books','me'].map(k=>root+'index.html#'+k));
+ assert.deepEqual(reader(root+'vol3/L2-02.html').links,['books','me'].map(k=>root+'index.html#'+k));
 });
 test('全量短课概念卡内容完整、原文定位与延伸课号有效',()=>{
  const sandbox={window:{}};

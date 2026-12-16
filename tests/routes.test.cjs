@@ -124,6 +124,7 @@ test('原文顶部返回 · 直达、跨卷、从搜索和课堂进入、禁用�
  assert.equal(open(rel,{...entry,reader:'search.html'}).link.href,site+'search.html');
  assert.equal(open(rel,{...entry,reader:'vol4/index.html'}).link.href,site+'vol4/index.html');
  assert.equal(open(rel,{...entry,reader:'https://other.invalid/',hash:'//other.invalid/'}).link.href,site+'index.html#L3-01');
- assert.equal(open('vol2/L1-14.html',entry,true).link.href,site+'vol2/index.html');
+ assert.equal(open('vol2/L1-14.html',entry,true).link.href,site+'index.html#L1-14');
+ assert.equal(open('vol3/L2-02.html',entry,true).link.href,site+'vol3/index.html');
  assert.equal(open('vol4/index.html',null,true).link.href,site+'index.html#books');
 });

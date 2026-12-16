@@ -4,8 +4,33 @@
 const mint='#81e8cf',gold='#ffbf77';
 function path(fn,color,width=3,max=600){let pts='';for(let x=0;x<=max;x+=2)pts+=x+','+fn(x).toFixed(2)+' ';return '<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" points="'+pts+'"/>'}
 const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+c+'"/>',txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" font-size="21" fill="#d5ebef" text-anchor="middle">'+s+'</text>',line=(x,y,u,v,c)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="3"/>';
+// Volume I: deterministic, accessible diagrams with a numeric observable.
+const fmt=v=>String(+v.toFixed(4));
+function result(value,svg,read){return ['<g data-value="'+value+'">'+svg+'</g>',read]}
+function trace(fn,start,end,color=mint){
+ const pts=Array.from({length:141},(_,i)=>fn(start+(end-start)*i/140).map(fmt).join(','));
+ return '<polyline fill="none" stroke-width="3" stroke="'+color+'" points="'+pts.join(' ')+'"/>';
+}
+function plot(x,lo,hi,bottom,top,fn,label,extra=''){
+ const X=t=>72+458*(t-lo)/(hi-lo),Y=v=>202-154*(v-bottom)/(top-bottom);
+ const tick=txt(38,54,fmt(top))+txt(38,208,fmt(bottom))+txt(72,232,fmt(lo))+txt(530,232,fmt(hi));
+ const axes=line(72,48,72,202,'#8096af')+line(72,202,530,202,'#8096af');
+ return txt(300,25,label)+axes+tick+trace(t=>[X(t),Y(fn(t))],lo,hi)+
+  (extra?extra(X,Y):'')+line(X(x),202,X(x),Y(fn(x)),'#b19a68')+dot(X(x),Y(fn(x)),gold);
+}
+const circle=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="#69849d" stroke-width="2" fill="none"/>';
 function render(model,n){
  const rad=n*Math.PI/180,axis='#708694';
+ if(model==='intersect'){
+  const k=n/10,d=1-k,x=d?1/d:null;
+  const grid=line(90,125,510,125,axis)+line(300,15,300,235,axis);
+  const f=(a,b,col)=>{const m=a?Math.max(-6,(-6-b)/a):-6,M=a?Math.min(6,(6-b)/a):6;return line(300+17*m,125-17*(a*m+b),300+17*M,125-17*(a*M+b),col)};
+  return result(d,grid+f(1,0,mint)+f(k,1,gold)+txt(95,28,'纵轴 y')+txt(539,132,'x')+(d&&Math.abs(x)<=6?dot(300+17*x,125-17*x,'white'):''),d?'交点 ('+fmt(x)+', '+fmt(x)+')'+(Math.abs(x)>6?' · 窗口外':''):'平行 · 无交点');
+ }
+ if(model==='fare'){
+  const d=n/10,cost=t=>10+2.4*Math.max(0,t-3);
+  return result(cost(d),plot(d,0,15,0,40,cost,'路程 (km) → 车费 (元)',(X,Y)=>dot(X(3),Y(10),'white')),'计费增量 '+fmt(Math.max(0,d-3))+' km · '+fmt(cost(d))+' 元');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

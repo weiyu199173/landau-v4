@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "C = 10 + 2.4 max(0, d − 3)":"C=10+2.4\\max(0,d-3)",
+ "x = 1/(1 − k)":"x=\\frac{1}{1-k},\\quad k\\ne1",
  'N = 100 × 2ⁿ':tex`N=100\times 2^n`,
  '2ⁿ = 10':'2^n=10',
  'n = log₂ 10 ≈ 3.322':tex`n=\log_2 10\approx3.322`,

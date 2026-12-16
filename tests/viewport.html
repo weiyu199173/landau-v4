@@ -136,14 +136,14 @@ async function runCase(html,width){
  volumes[3].dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
  assert(volumes[4].getAttribute('aria-pressed')==='true','方向键选卷');
  check('切换场景');
- id('moreLessons').click();assert(id('cards').children.length===16,'展开十六课');
+ id('moreLessons').click();assert(id('cards').children.length===win.LandauCourses.length,'展开全部互动课');
  id('moreLessons').click();assert(id('cards').children.length===3,'收起短课');
  for(const p of [0,180,360]){
   id('phase').value=p;id('phase').dispatchEvent(new win.Event('input'));
   assert(id('amp').textContent===(p===180?'0.00 A':'2.00 A'),'合成波 '+p);
  }
  await nav('me');assert(!id('me').hidden&&id('me').textContent.includes('第一课'),'空状态');
- for(const [key,answer,limit,expect] of [['L0-01',0,0,'距离 0 m'],['L0-02',2,25,'无交点'],['L0-03',2,5011,'超差'],['L0-04',1,9,'51200 个光点'],['L0-05',0,100,'原式无定义'],['L1-03',1,1,'2.01'],['L4-01',2,99,'1.99c'],['L0-07',2,-20,'向左'],['L1-01',0,5,'第 21 项'],['L3-01',1,270,'(0, -1)'],['L2-01',1,30,'0.500 m'],['L3-02',2,45,'(0, -1)'],['L5-01',0,900,'3.000 μs'],['L6-01',2,60,'240°'],['L6-11',0,2,'0.2500'],['L7-01',1,8,'0.1250']]){
+ for(const [key,answer,limit,expect] of [['L0-06',2,10,'平行'],['L0-08',0,80,'22 元'],['L0-01',0,0,'距离 0 m'],['L0-02',2,25,'无交点'],['L0-03',2,5011,'超差'],['L0-04',1,9,'51200 个光点'],['L0-05',0,100,'原式无定义'],['L1-03',1,1,'2.01'],['L4-01',2,99,'1.99c'],['L0-07',2,-20,'向左'],['L1-01',0,5,'第 21 项'],['L3-01',1,270,'(0, -1)'],['L2-01',1,30,'0.500 m'],['L3-02',2,45,'(0, -1)'],['L5-01',0,900,'3.000 μs'],['L6-01',2,60,'240°'],['L6-11',0,2,'0.2500'],['L7-01',1,8,'0.1250']]){
   await nav(key);assert(!id('desk').hidden,'未进入 '+key);
   assert(win.getComputedStyle(id('paper')).backgroundColor==='rgb(16, 26, 43)','中栏默认深色');
   assert(id('paper').querySelector('.coursePlate img').src.endsWith('/'+(Number(key[1])+1)+'.svg'),'课文卷图');
@@ -187,11 +187,11 @@ async function runCase(html,width){
  assert(id('courseBack').getAttribute('href')==='#finder','检索返回按钮');
  id('courseBack').click();await waitFrame(win);
  assert(id('query').value==='L3-01'&&!id('home').hidden,'恢复检索');
- await nav('me/notes');assert(doc.querySelectorAll('.myText').length===16,'笔记数量');
+ await nav('me/notes');assert(doc.querySelectorAll('.myText').length===win.LandauCourses.length,'笔记数量');
  doc.querySelector('.meRow a[href$="/note"]').click();await waitFrame(win);
  assert(id('courseBack').getAttribute('href')==='#me/notes','笔记来源');
  id('courseBack').click();await waitFrame(win);
- assert(win.location.hash==='#me/notes'&&doc.querySelectorAll('.myText').length===16,'返回笔记');
+ assert(win.location.hash==='#me/notes'&&doc.querySelectorAll('.myText').length===win.LandauCourses.length,'返回笔记');
  await nav('me/backup');
  const data={format:'landau-iv',version:1,lessons:{'L0-01':{note:'回归测试'}},last:'L0-01',goal:4};
  async function feed(content){
@@ -200,12 +200,12 @@ async function runCase(html,width){
   id('loadData').files=dt.files;await id('loadData').onchange();
  }
  await feed('{');assert(id('backupActions').hidden,'无效文件不能确认');
- await feed(JSON.stringify(data));assert(id('backupResult').textContent.includes('移除 15 节'),'预览移除数量');
+ await feed(JSON.stringify(data));assert(id('backupResult').textContent.includes('移除 '+(win.LandauCourses.length-1)+' 节'),'预览移除数量');
  id('rejectData').click();assert(id('backupActions').hidden,'取消');
  await feed(JSON.stringify(data));id('acceptData').click();
  assert(id('goal').value==='4','替换未生效');
  id('restoreLast').click();id('acceptData').click();assert(id('goal').value==='2','撤销恢复目标');
- await nav('me/notes');assert(doc.querySelectorAll('.myText').length===16,'撤销恢复十六条笔记');
+ await nav('me/notes');assert(doc.querySelectorAll('.myText').length===win.LandauCourses.length,'撤销恢复全部笔记');
 }
 ui('run').onclick=async()=>{
  ui('run').disabled=true;ui('log').replaceChildren();let pass=0;
@@ -217,7 +217,7 @@ ui('run').onclick=async()=>{
   const source=await lesson.text();
   for(const width of [320,390,768,1280,1440]){
    ui('state').textContent='检查 '+width+' px';
-   try{await checkCards(width);await readerCards(width,source);await runCase(html,width);describe(width+' px · 通过卡片日夜主题、名词与公式键盘及长公式、首页、十六课、返回、续学、笔记及备份恢复');pass++}
+   try{await checkCards(width);await readerCards(width,source);await runCase(html,width);describe(width+' px · 通过卡片日夜主题、名词与公式键盘及长公式、首页、全部互动课、返回、续学、笔记及备份恢复');pass++}
    catch(e){describe(width+' px · 未通过：'+e.message)}
   }
   ui('state').textContent=pass+' / 5 通过';

@@ -154,6 +154,13 @@ function render(model,n){
   const x=n/10;
   return result(4*x*x*x,chart2(-2,2,-8,16,'青色三次方 · 金色四次方',(X,Y,c,m)=>c(t=>t**3)+c(t=>t**4,gold)+m(x,x**3,mint)+m(x,x**4)),'青线斜率 '+fmt(3*x*x)+' · 金线斜率 '+fmt(4*x**3));
  }
+ if(model==='taylorExp'){
+  function P(x){let s=1,t=1;for(let k=1;k<=n;k++){t*=x/k;s+=t}return s}
+  return result(P(1),chart2(-1,1,0,3,'指数函数与零点展开',(X,Y,c,m)=>c(Math.exp)+c(P,gold)+m(1,P(1))),'近似 '+fmt(P(1))+' · 绝对误差 '+(Math.E-P(1)).toExponential(3));
+ }
+ if(model==='smallAngle'){
+  return result(rad-Math.sin(rad),chart2(0,Math.PI/2,0,1.6,'弧度 → 正弦与一次近似',(X,Y,c,m)=>c(Math.sin)+c(t=>t,gold)+line(X(rad),Y(rad),X(rad),Y(Math.sin(rad)),'white')+m(rad,Math.sin(rad),mint)+m(rad,rad)),'绝对误差 '+(rad-Math.sin(rad)).toFixed(6));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

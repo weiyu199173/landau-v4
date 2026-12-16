@@ -1,0 +1,15 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+require('../v4/courses');require('../v4/experiments');
+function check(key,reference,pre,post){
+ const c=LandauCourses.find(x=>x.key===key);
+ assert.deepEqual([c.correct,c.right],[pre,post]);
+ for(let n=c.min;n<=c.max;n++){
+  const [svg,text]=LandauExperiments.render(c.model,n);
+  const val=Number(svg.match(/data-value="([^"]+)"/)[1]);
+  const target=reference(n);
+  assert.ok(Math.abs(val-target)<=1e-7*Math.max(1,Math.abs(target)),key+' '+n+' '+val+' vs '+target);
+  assert.ok(text.length>4&&svg.includes('<text'));
+ }
+}
+test('L0-06 · 两条直线什么时候不相交',()=>check('L0-06',n=>(10-n)/10,1,2));
+test('L0-08 · 每公里 2.4 元',()=>check('L0-08',n=>n<=30?10:2.8+.24*n,2,0));

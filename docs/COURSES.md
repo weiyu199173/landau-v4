@@ -60,8 +60,8 @@
 |L1-20|2|[曲线积分、路径无关与 Green 公式](../vol2/L1-20.html)|第二卷 09|[互动短课](../index.html#L1-20)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-21|2|[曲面积分、通量与散度](../vol2/L1-21.html)|第二卷 10|[互动短课](../index.html#L1-21)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-22|2|[积分号下求导与含参积分](../vol2/L1-22.html)|第二卷 10|[互动短课](../index.html#L1-22)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L1-23|2|[分离变量与三类解](../vol2/L1-23.html)|按章|—|待迁移|—|—|—|
-|L1-24|2|[一阶线性方程与积分因子](../vol2/L1-24.html)|按章|—|待迁移|—|—|—|
+|L1-23|2|[分离变量与三类解](../vol2/L1-23.html)|第二卷 11|[互动短课](../index.html#L1-23)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L1-24|2|[一阶线性方程与积分因子](../vol2/L1-24.html)|第二卷 11|[互动短课](../index.html#L1-24)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L1-25|2|[二阶常系数线性方程](../vol2/L1-25.html)|按章|—|待迁移|—|—|—|
 |L1-26|2|[阻尼振动、受迫振动与共振](../vol2/L1-26.html)|按章|—|待迁移|—|—|—|
 |L1-27|2|[复数与欧拉公式](../vol2/L1-27.html)|按章|—|待迁移|—|—|—|

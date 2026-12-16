@@ -306,6 +306,14 @@ function render(model,n){
   const p=n/10,v=p/2,h=p*v-v*v;
   return result(h,chart2(-2,2,-4,4,'速度 · 拉格朗日量与切线',(X,Y,c,m)=>c(x=>x*x)+c(x=>p*x-h,gold,...(p>0?[Math.max(-2,(h-4)/p),2]:p<0?[-2,Math.min(2,(h-4)/p)]:[-2,2]))+m(v,v*v)+m(0,-h)),'哈密顿量 '+fmt(h)+' · 切点速度 '+fmt(v));
  }
+ if(model==='phaseTurn'){
+  const t=n*Math.PI/180,q=Math.cos(t),p=-Math.sin(t);
+  return result(p,line(180,125,420,125,axisColor)+line(300,15,300,235,axisColor)+trace(u=>[300+88*Math.cos(u),125+88*Math.sin(u)],0,2*Math.PI)+dot(300+88*q,125-88*p,gold)+txt(454,132,'位置')+txt(230,30,'动量'),'动量 '+fmt(p)+' · 位置 '+fmt(q)+' · 能量 0.5');
+ }
+ if(model==='wireEnergy'){
+  const u=n/10,e=x=>2+x*x/2,h=x=>2-x*x/2;
+  return result(e(u)-h(u),chart2(-3,3,-3,7,'竖直速度 · 能量 (J)',(X,Y,c,m)=>c(e)+c(h,gold)+line(X(u),Y(e(u)),X(u),Y(h(u)),'white')+m(u,e(u),mint)+m(u,h(u))),'差值 '+fmt(e(u)-h(u))+' J · E '+fmt(e(u))+' · H '+fmt(h(u)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

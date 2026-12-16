@@ -26,3 +26,5 @@ test('L2-12 · 滚动的路径依赖',()=>check('L2-12',n=>n*.4,1,0,'多转 6'))
 test('L2-13 · 瞬时角速度合成',()=>check('L2-13',n=>2*Math.cos(n*Math.PI/360),2,1,'1.4142'));
 test('L2-14 · 惯量张量的主轴',()=>check('L2-14',n=>Math.atan2(Math.sin(n*Math.PI/180)*Math.cos(n*Math.PI/180),1+Math.sin(n*Math.PI/180)**2)*180/Math.PI,1,2,'18.4349'));
 test('L2-15 · 勒让德变换',()=>check('L2-15',n=>n*n/400,0,1,'哈密顿量 1'));
+test('L2-16 · 谐振子相轨道',()=>check('L2-16',n=>Math.cos((90+n)*Math.PI/180),1,0,'动量 -1'));
+test('L2-17 · 含时约束下的哈密顿量',()=>check('L2-17',n=>n*n/100,2,1,'差值 1'));

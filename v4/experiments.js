@@ -6,6 +6,29 @@ function path(fn,color,width=3,max=600){let pts='';for(let x=0;x<=max;x+=2)pts+=
 const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+c+'"/>',txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" font-size="21" fill="#d5ebef" text-anchor="middle">'+s+'</text>',line=(x,y,u,v,c)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="3"/>';
 function render(model,n){
  const rad=n*Math.PI/180,axis='#708694';
+ if(model==='doubling'){
+  // Vertical distance is measured in doublings, not in point counts.
+  const x=i=>116+43*i,y=i=>211-17*i;
+  let svg=txt(135,22,'光点数 · 对数刻度')+txt(365,22,'横轴为轮次');
+  for(let i=0;i<=10;i++){
+   svg+=line(107,y(i),557,y(i),'#253c50');
+   if(i%2===0)svg+=txt(56,y(i)+6,100*2**i)+txt(x(i),239,i);
+  }
+  for(let i=0;i<=n;i++)svg+=dot(x(i),y(i),i===n?gold:mint);
+  return [svg,'第 '+n+' 轮　·　'+(100*2**n)+' 个光点　·　初始数量的 '+2**n+' 倍'];
+ }
+ if(model==='hole'){
+  const x=n/100,value=(n*n+100*n+10000)/10000;
+  const u=t=>210+160*t,v=t=>211-26*t;
+  const svg=line(42,211,550,211,axis)+line(210,211,210,18,axis)+
+   txt(572,219,'x')+txt(178,22,'商')+[-1,0,1,2].map(t=>txt(u(t),239,t)).join('')+
+   [1,3,5,7].map(t=>txt(185,v(t)+6,t)).join('')+
+   '<path d="M50 185 Q290 224 530 29" fill="none" stroke="'+mint+'" stroke-width="4"/>'+
+   line(u(x),211,u(x),v(value),'#99835b')+
+   '<circle cx="370" cy="133" r="10" stroke="'+mint+'" stroke-width="3" fill="#0a1525"/>'+
+   (n===100?txt(434,111,'(1, 3)'):dot(u(x),v(value),gold));
+  return [svg,'输入 '+x+'　·　原式'+(n===100?'无定义':' '+value)+'　·　多项式 '+value];
+ }
  if(model==='flight'){
   const x=t=>60+120*t,y=h=>210-7*h;
   const delta=Math.sqrt(Math.max(0,(20-n)/5));

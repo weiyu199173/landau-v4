@@ -9,10 +9,10 @@
 |课号|卷|原版题名与入口|批次|互动入口|整课状态|制作人|独立复核与日期|验收证据|
 |---|---|---|---|---|---|---|---|---|
 |L0-01|1|[负号管到哪儿](../sample/L0-01.html)|试样|[样板](https://weiyu199173.github.io/landau-v4/#L0-01)|待迁移|—|—|—|
-|L0-02|1|[球什么时候到 15 米](../sample/L0-02.html)|按章|—|待迁移|—|—|—|
-|L0-03|1|[一根杆子的合格范围](../sample/L0-03.html)|按章|—|待迁移|—|—|—|
-|L0-04|1|[翻倍九次之后](../sample/L0-04.html)|按章|—|待迁移|—|—|—|
-|L0-05|1|[把和拆成乘积](../sample/L0-05.html)|按章|—|待迁移|—|—|—|
+|L0-02|1|[球什么时候到 15 米](../sample/L0-02.html)|双课 01|[互动短课](../index.html#L0-02)|待迁移|Codex 短课|—|[本测与部署记录](https://github.com/weiyu199173/landau-v4/issues/3) · 待整轮验收|
+|L0-03|1|[一根杆子的合格范围](../sample/L0-03.html)|双课 01|[互动短课](../index.html#L0-03)|待迁移|Codex 短课|—|[本测与部署记录](https://github.com/weiyu199173/landau-v4/issues/3) · 待整轮验收|
+|L0-04|1|[翻倍九次之后](../sample/L0-04.html)|双课 02|[互动短课](../index.html#L0-04)|待迁移|Codex 短课|—|[本测与部署记录](https://github.com/weiyu199173/landau-v4/issues/3) · 待整轮验收|
+|L0-05|1|[把和拆成乘积](../sample/L0-05.html)|双课 02|[互动短课](../index.html#L0-05)|待迁移|Codex 短课|—|[本测与部署记录](https://github.com/weiyu199173/landau-v4/issues/3) · 待整轮验收|
 |L0-06|1|[两条直线什么时候不相交](../sample/L0-06.html)|按章|—|待迁移|—|—|—|
 |L0-07|1|[一台机器，一条曲线](../sample/L0-07.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L0-07)|待迁移|Codex IV-local|—|仅短课，整课待审|
 |L0-08|1|[每公里 2.4 元](../sample/L0-08.html)|按章|—|待迁移|—|—|—|

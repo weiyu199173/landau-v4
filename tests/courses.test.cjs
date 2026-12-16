@@ -101,3 +101,32 @@ test('L0-03 · 全部 41 个位置逐点核验，左右端点和严格不等号�
  assert.deepEqual([4990,5006,5011].map(n=>read(c.key,n).endsWith('合格')),[true,true,false]);
  assert.deepEqual(c.answers.filter(a=>Math.abs(Math.round(parseFloat(a)*10)-200)<2),[c.answers[c.right]]);
 });
+test('L0-04 · 按轮递推，首轮从零开始，核对严格超出阈值',()=>{
+ const c=byKey('L0-04');let total=100,first=null;
+ for(let n=0;n<=10;n++){
+  const [svg,text]=LandauExperiments.render(c.model,n);
+  assert.equal(+text.match(/(\d+) 个光点/)[1],total);
+  assert.equal((svg.match(/<circle/g)||[]).length,n+1);
+  if(total>1000&&first===null)first=n;
+  total*=2;
+ }
+ assert.equal(first,4);assert.equal(c.opts[c.correct],'51200 个');
+ let round=0;for(let k=50;k<=1600;k*=2)round++;
+ assert.equal(c.answers[c.right],round+' 次');
+});
+test('L0-05 · 301 个输入分别与未约分的商比对，排除点只保留空心圆',()=>{
+ const c=byKey('L0-05');
+ for(let n=-100;n<=200;n++){
+  const x=n/100,[svg,text]=LandauExperiments.render(c.model,n);
+  assert.ok(svg.includes('cx="370" cy="133"'));
+  if(n===100){
+   assert.ok(text.includes('原式无定义')&&text.endsWith('多项式 3'));
+   assert.equal(svg.match(/<circle/g).length,1);
+  }else{
+   const q=(x*x*x-1)/(x-1);
+   assert.ok(Math.abs(q-Number(text.match(/原式 ([\d.]+)/)[1]))<1e-11);
+   assert.equal(svg.match(/<circle/g).length,2);
+  }
+ }
+ assert.equal(c.opts[c.correct],'没有定义');assert.equal(c.answers[c.right],'(2, 4)');
+});

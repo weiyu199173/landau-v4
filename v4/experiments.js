@@ -447,6 +447,14 @@ function render(model,n){
   const a=n/100,x=205*a;
   return result(1-a,txt(300,55,'初始静能 = 1')+line(95,126,505,126,gold)+line(95+x,126,505-x,126,mint)+dot(95+x,126,mint)+dot(505-x,126,mint)+txt(300,190,'两束光各占 '+fmt(a/2)),'剩余质量 '+fmt(1-a)+' · 辐射总能 '+fmt(a));
  }
+ if(model==='mergeMass'){
+  const b=n/100,f=x=>2/Math.sqrt(1-x*x);
+  return result(f(b),chart2(0,.9,0,5,'速率比 · 合体质量',(X,Y,c,m)=>c(()=>2,axisColor)+c(f)+m(b,f(b))),'合体质量 '+fmt(f(b))+' · 增量 '+fmt(f(b)-2));
+ }
+ if(model==='properAccel'){
+  const u=n/10,f=x=>x/Math.hypot(1,x);
+  return result(f(u),chart2(0,5,0,1.2,'实验室时间 · 速度比',(X,Y,c,m)=>c(()=>1,'white')+c(x=>x,gold,0,1.2)+c(f)+m(u,f(u),mint)),'速度比 '+fmt(f(u))+' · 距光速 '+fmt(1-f(u)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

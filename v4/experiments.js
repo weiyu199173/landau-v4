@@ -407,6 +407,14 @@ function render(model,n){
   const k=x=>Math.sin(x*Math.PI/180)**2,u=x=>Math.cos(x*Math.PI/180)**2;
   return result(k(n),chart2(0,360,0,1.1,'相位 (°) · 全弦能量占比',(X,Y,c,m)=>c(()=>1,'white')+c(k)+c(u,gold)+line(X(n),Y(0),X(n),Y(1),axisColor)+m(n,k(n),mint)+m(n,u(n))),'动能 '+fmt(100*k(n))+'% · 势能 '+fmt(100*u(n))+'% · 合计 '+fmt(100*(k(n)+u(n)))+'%');
  }
+ if(model==='flashOrder'){
+  const b=n/10,f=x=>-x/Math.sqrt(1-x*x);
+  return result(f(b),chart2(-.8,.8,-1.5,1.5,'速度比 · 右减左时差 (s)',(X,Y,c,m)=>c(f)+m(b,f(b))),'时差 '+fmt(f(b))+' s · '+(b>0?'右侧先':b<0?'左侧先':'同时'));
+ }
+ if(model==='lightClock'){
+  const b=n/100,t=1/Math.sqrt(1-b*b),d=t*b,s=Math.min(144,350/(d||1)),x=135+s*d;
+  return result(t,txt(300,28,'实验室 · 单程光路')+line(135,198,x,198,mint)+line(x,198,x,198-s,'white')+line(135,198,x,198-s,gold)+dot(x,198-s,gold)+txt(300,235,'横移 '+fmt(d)+' 光秒'),'单程 '+fmt(t)+' s · 往返 '+fmt(2*t)+' s');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

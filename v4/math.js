@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "I/B² = 1 − r²，r = E/(cB)":"\\frac{I}{B^2}=1-r^2,\\qquad r=\\frac{E}{cB}",
+ "Eₓ = −∂ₓφ − ∂ₜAₓ = (1+a) − a":"E_x=-\\partial_x\\phi-\\partial_t A_x=(1+a)-a",
  "ρ = γρ₀，V = V₀/γ，Q = ρ₀V₀":"\\rho=\\gamma\\rho_0,\\quad V=V_0/\\gamma,\\quad Q=\\rho_0 V_0",
  "E′ᵧ = −γvB，B′𝓏 = γB":"E'_y=-\\gamma vB,\\qquad B'_z=\\gamma B",
  "v/c = u/√(1+u²)，u = αt/c":"\\frac vc=\\frac{u}{\\sqrt{1+u^2}},\\qquad u=\\frac{\\alpha t}{c}",

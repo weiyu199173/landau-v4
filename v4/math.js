@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "ψₙ(x) ∝ Hₙ(x)e^(−x²/2)":"\\psi_n(x)\\propto H_n(x)e^{-x^2/2}",
+ "Pℓ(−x) = (−1)ℓ Pℓ(x)":"P_\\ell(-x)=(-1)^\\ell P_\\ell(x)",
  "G(x,ξ) = min(x,ξ)[1−max(x,ξ)]":"G(x,\\xi)=\\min(x,\\xi)[1-\\max(x,\\xi)]",
  "Iₙ = ∫₀π sin x sin(nx) dx":"I_n=\\int_0^\\pi\\sin x\\sin(nx)\\,dx",
  "u(r,θ) = rⁿ cos(nθ)":"u(r,\\theta)=r^n\\cos(n\\theta)",

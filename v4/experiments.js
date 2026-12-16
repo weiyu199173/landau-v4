@@ -386,6 +386,15 @@ function render(model,n){
   const a=n/100,h=a*(1-a);
   return result(h,chart2(0,1,0,.3,'位置 · 点源响应',(X,Y,c,m)=>c(x=>x*(1-a),mint,0,a)+c(x=>a*(1-x),mint,a,1)+m(a,h)),'峰值 '+fmt(h)+' · 斜率跳跃 −1');
  }
+ if(model==='legendreParity'){
+  const f=x=>{let a=1,b=x;for(let j=1;j<n;j++)[a,b]=[b,((2*j+1)*x*b-j*a)/(j+1)];return n?b:a};
+  return result(f(0),chart2(-1,1,-1,1,'余纬余弦 · 勒让德模式',(X,Y,c,m)=>c(f)+m(0,f(0))),'赤道值 '+fmt(f(0))+' · 南极值 '+fmt(f(-1)));
+ }
+ if(model==='hermiteNodes'){
+  const f=x=>{let a=Math.exp(-x*x/2)/Math.PI**.25,b=Math.SQRT2*x*a;for(let k=1;k<n;k++)[a,b]=[b,Math.sqrt(2/(k+1))*x*b-Math.sqrt(k/(k+1))*a];return n?b:a};
+  const roots=[];for(let j=-100;j<100;j++){let l=j/20,r=(j+1)/20;if(f(l)===0)roots.push(l);else if(f(l)*f(r)<0){for(let k=0;k<20;k++){const u=(l+r)/2;if(f(l)*f(u)<=0)r=u;else l=u}roots.push((l+r)/2)}}
+  return result(roots.length,chart2(-5,5,-.8,.8,'位置 · 波函数',(X,Y,c,m)=>c(f)+roots.map(x=>m(x,0)).join('')),'节点数 '+roots.length+' · 中心值 '+fmt(f(0)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

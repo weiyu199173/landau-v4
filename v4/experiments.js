@@ -535,6 +535,14 @@ function render(model,n){
   const a=n/10,f=x=>1+a*x,g=x=>-a*x;
   return result(f(1),chart2(-1,1,-2,3,'位置 · 电场两项与总和',(X,Y,c,m)=>c(f)+c(g,gold)+c(()=>1,'white')+m(1,f(1),mint)+m(1,g(1))),'右端标势项 '+fmt(f(1))+' · 矢势项 '+fmt(g(1))+' · 总场 1');
  }
+ if(model==='lorenzBalance'){
+  const a=n/10,f=x=>x+1;
+  return result(f(a),chart2(-2,2,-2,3,'矢势散度 · 规范条件左端',(X,Y,c,m)=>c(f)+c(x=>x,gold)+m(a,f(a),mint)+m(a,a)),'洛伦兹残差 '+fmt(f(a))+' · 库仑残差 '+fmt(a));
+ }
+ if(model==='driftSpeed'){
+  const a=n/10,f=x=>1/x;
+  return result(f(a),chart2(.5,4,0,2,'截面积比 · 漂移速率比',(X,Y,c,m)=>c(f)+m(a,f(a))),'漂移速率比 '+fmt(f(a))+' · 电流比 '+fmt(a*f(a)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "I = n abs(q) A vᴅ":"I=n\\lvert q\\rvert A v_d",
+ "∇·A + (1/c)∂φ/∂t = 0":"\\nabla\\cdot\\mathbf A+\\frac1c\\frac{\\partial\\phi}{\\partial t}=0",
  "E = −∇φ − (1/c)∂A/∂t":"\\mathbf E=-\\nabla\\phi-\\frac1c\\frac{\\partial\\mathbf A}{\\partial t}",
  "S = c(E × B)/(4π)":"\\mathbf S=\\frac{c}{4\\pi}\\mathbf E\\times\\mathbf B",
  "B = k̂ × E":"\\mathbf B=\\hat{\\mathbf k}\\times\\mathbf E",

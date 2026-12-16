@@ -527,6 +527,14 @@ function render(model,n){
   const a=Math.cos(n*Math.PI/180),s=86*a,d=Math.sign(s)*9;
   return result(a*a,line(180,125,420,125,axisColor)+line(300,18,300,232,axisColor)+line(300,125,300+s,125,mint)+line(300,125,300,125-s,gold)+(Math.abs(s)>10?line(300+s-d,119,300+s,125,mint)+line(300+s-d,131,300+s,125,mint)+line(294,125-s+d,300,125-s,gold)+line(306,125-s+d,300,125-s,gold):dot(300+s,125,mint)+dot(300,125-s,gold))+txt(485,132,'电场 x')+txt(220,38,'磁场 y'),'能流比 '+fmt(a*a)+' · 两场分量 '+fmt(a));
  }
+ if(model==='poyntingScale'){
+  const a=n/10,f=x=>x*x;
+  return result(f(a),chart2(0,3,0,9,'振幅比 · 平均能流比',(X,Y,c,m)=>'<g stroke-dasharray="6 5">'+c(x=>x,axisColor)+'</g>'+c(f)+m(a,f(a))),'能流比 '+fmt(f(a))+' · 平均能量密度比 '+fmt(a*a));
+ }
+ if(model==='gaussianGauge'){
+  const a=n/10,f=x=>1+a*x,g=x=>-a*x;
+  return result(f(1),chart2(-1,1,-2,3,'位置 · 电场两项与总和',(X,Y,c,m)=>c(f)+c(g,gold)+c(()=>1,'white')+m(1,f(1),mint)+m(1,g(1))),'右端标势项 '+fmt(f(1))+' · 矢势项 '+fmt(g(1))+' · 总场 1');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

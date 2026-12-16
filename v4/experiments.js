@@ -161,6 +161,14 @@ function render(model,n){
  if(model==='smallAngle'){
   return result(rad-Math.sin(rad),chart2(0,Math.PI/2,0,1.6,'弧度 → 正弦与一次近似',(X,Y,c,m)=>c(Math.sin)+c(t=>t,gold)+line(X(rad),Y(rad),X(rad),Y(Math.sin(rad)),'white')+m(rad,Math.sin(rad),mint)+m(rad,rad)),'绝对误差 '+(rad-Math.sin(rad)).toFixed(6));
  }
+ if(model==='geoTail'){
+  let s=0;for(let k=1;k<=n;k++)s+=.5**k;
+  return result(s,txt(300,54,'已取与剩余 · 总长 1')+line(50,112,550,112,gold)+line(50,112,50+500*s,112,mint)+dot(50+500*s,112,mint)+txt(300,177,'余量 '+(1-s).toExponential(4)),'部分和 '+Number(s.toFixed(8))+' · 余量 '+(1-s).toExponential(4));
+ }
+ if(model==='radiusTest'){
+  const x=n/10,s=[];let v=0;for(let i=0;i<12;i++){v+=x**i;s.push(v)}
+  return result(v,chart2(1,12,Math.floor(Math.min(0,...s)),Math.ceil(Math.max(2,...s)),'项数 → 部分和',(X,Y,c,m)=>s.map((y,i)=>m(i+1,y,i%2?gold:mint)).join('')),(n===-10?'交替':Math.abs(n)<10?'收敛':'发散')+' · 第 12 个部分和 '+fmt(v));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

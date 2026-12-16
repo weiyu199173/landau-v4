@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "Σ xᵏ = 1/(1−x) (abs(x)＜1)":"\\sum_{k=0}^{\\infty}x^k=\\frac{1}{1-x},\\quad \\lvert x\\rvert<1",
+ "Sₙ = 1 − 2⁻ⁿ":"S_n=1-2^{-n}",
  "sin x ≈ x":"\\sin x\\approx x",
  "Pₙ(1) = Σ 1/k!":"P_n(1)=\\sum_{k=0}^{n}\\frac{1}{k!}",
  "f′(a) = 0":"f'(a)=0",

@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "νᵣ/νₑ = √(fₑ/fᵣ)":"\\frac{\\nu_r}{\\nu_e}=\\sqrt{\\frac{f(r_e)}{f(r_r)}}",
+ "S′ = λ²S":"S'_{\\rm bulk}=\\lambda^2 S_{\\rm bulk}",
  "ε = λ/L":"\\varepsilon=\\frac{\\lambda}{L}",
  "ε = (a/r)²":"\\varepsilon=(a/r)^2",
  "dU/dt = −Pₒᵤₜ − Pₘ":"\\frac{dU}{dt}=-P_{\\rm out}-P_{\\rm matter}",

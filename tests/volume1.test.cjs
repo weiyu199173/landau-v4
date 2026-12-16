@@ -21,3 +21,5 @@ test('L0-13 · 把角放到圆上',()=>check('L0-13',n=>Math.sin((90-n)*Math.PI/
 test('L0-14 · 一条曲线，两个方向',()=>check('L0-14',n=>(Math.cos(n*Math.PI/180)+Math.sin(n*Math.PI/180))/Math.sqrt(2),2,0));
 test('L0-15 · 一列波，四个字母',()=>check('L0-15',n=>Math.sqrt(25+24*Math.cos(n*Math.PI/180)),1,2));
 test('L0-16 · 一条公式，所有三角形',()=>check('L0-16',n=>1+48*Math.sin(n*Math.PI/360)**2,0,1));
+test('L0-17 · 把位置写成两个数',()=>check('L0-17',n=>Math.sqrt(n*n/100+16),1,2));
+test('L0-18 · 一个焦点，一条准线',()=>check('L0-18',n=>5+3*Math.cos(n*Math.PI/180),0,1));

@@ -71,6 +71,14 @@ function render(model,n){
   const x=235+144*Math.cos(rad),y=199-144*Math.sin(rad),s=(427-x)**2/2304+(199-y)**2/2304;
   return result(s,line(235,199,427,199,mint)+line(235,199,x,y,gold)+line(x,y,427,199,'white')+dot(235,199,mint)+txt(330,230,'4 m')+txt(300,28,'金色 3 m · 白色对边'),'对边 '+fmt(Math.sqrt(s))+' m · 平方 '+fmt(s)+' m²');
  }
+ if(model==='distance'){
+  const x=n/10,u=300+34*x,d=Math.hypot(x,4);
+  return result(d,line(62,198,538,198,axis)+line(300,26,300,215,axis)+line(300,198,u,198,mint)+line(u,198,u,62,mint)+line(300,198,u,62,gold)+dot(u,62,gold)+txt(u,44,'('+x+', 4)')+txt(300,240,'原点 · 单位 m'),'直线 '+fmt(d)+' m · 沿直角边 '+fmt(Math.abs(x)+4)+' m');
+ }
+ if(model==='ellipse'){
+  const p=t=>[300+120*Math.cos(t),123-96*Math.sin(t)], [x,y]=p(rad),a=Math.hypot(x-228,y-123)/24,b=Math.hypot(x-372,y-123)/24;
+  return result(a,trace(p,0,2*Math.PI,'#9eacd4')+line(228,123,x,y,mint)+line(372,123,x,y,gold)+dot(228,123,mint)+dot(372,123,gold)+dot(x,y,'white')+txt(112,130,'左焦点')+txt(486,130,'右焦点'),'左 '+fmt(a)+' cm · 右 '+fmt(b)+' cm · 总和 '+fmt(a+b)+' cm');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

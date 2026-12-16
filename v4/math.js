@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "F(s) = 1/(s−1)":"F(s)=\\frac{1}{s-1},\\quad\\Re s>1",
+ "h(t) = max(0, 2 − abs(t))":"h(t)=\\max(0,2-\\lvert t\\rvert)",
  "F(ω) = 2 sin(aω)/ω":"F(\\omega)=\\frac{2\\sin(a\\omega)}{\\omega}",
  "Sₙ(x) = (4/π) ∑ sin((2k−1)x)/(2k−1)":"S_n(x)=\\frac4\\pi\\sum_{k=1}^n\\frac{\\sin((2k-1)x)}{2k-1}",
  "w = (z−i)/(z+i)":"w=\\frac{z-i}{z+i}",

@@ -511,6 +511,14 @@ function render(model,n){
   const t=n*Math.PI/180,x=Math.cos(t),y=Math.sin(t);
   return result(x,line(75,127,165,127,mint)+line(152,118,165,127,mint)+line(152,136,165,127,mint)+txt(120,165,'磁场')+line(310-97*y,127-97*x,310+97*y,127+97*x,'white')+line(310,127,310+82*x,127-82*y,gold)+dot(310+82*x,127-82*y,gold)+txt(485,135,'正法线'),'磁通 '+fmt(x)+' · 夹角 '+n+'°');
  }
+ if(model==='displacementDisk'){
+  const r=n/10,f=x=>Math.min(1,x)**2;
+  return result(f(r),chart2(0,2,0,1.1,'半径比 · 位移电流占比',(X,Y,c,m)=>c(f)+m(r,f(r))),'占比 '+fmt(f(r))+' · 覆盖 '+fmt(100*f(r))+'%');
+ }
+ if(model==='inducedLoop'){
+  const f=x=>Math.cos(x*Math.PI/180),g=x=>Math.sin(x*Math.PI/180);
+  return result(g(n),chart2(0,360,-1.1,1.1,'相位 (°) · 磁通与电动势',(X,Y,c,m)=>c(f)+c(g,gold)+m(n,f(n),mint)+m(n,g(n))),'电动势 '+fmt(g(n))+' · 磁通 '+fmt(f(n)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

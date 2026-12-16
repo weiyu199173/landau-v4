@@ -330,6 +330,14 @@ function render(model,n){
   const r=n/10,v=r>1?1/r:r;
   return result(v,txt(300,24,'复平面 · 单位圆与取样点')+line(175,174,425,174,axisColor)+line(300,40,300,229,axisColor)+trace(t=>[300+43*Math.cos(t),174-43*Math.sin(t)],0,Math.PI*2)+dot(343,174,'white')+dot(300,174-43*r,gold)+txt(377,182,'1'),(r===1?'边界 · 都发散':r>1?'负幂':'正幂')+' · 模比 '+fmt(v));
  }
+ if(model==='poleCount'){
+  const r=n/10,v=2*Number(r>.45)-Number(r>1.15);
+  return result(v,line(128,125,472,125,axisColor)+trace(t=>[300+68*r*Math.cos(t),125-68*r*Math.sin(t)],0,2*Math.PI)+dot(269.4,125,gold)+dot(378.2,125,gold)+txt(269,102,'+2')+txt(378,102,'−1'),'留数和 '+v);
+ }
+ if(model==='cayleyMap'){
+  const y=n/10,w=(y-1)/(y+1);
+  return result(w,line(65,204,225,204,axisColor)+line(145,35,145,204,mint)+dot(145,204-40*y,gold)+trace(t=>[435+80*Math.cos(t),122-80*Math.sin(t)],0,2*Math.PI)+line(345,122,525,122,axisColor)+dot(435+80*w,122,gold)+txt(145,235,'正虚轴')+txt(435,235,'单位圆'),'像的实部 '+fmt(w)+' · 模 '+fmt(Math.abs(w)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

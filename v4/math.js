@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "w = (z−i)/(z+i)":"w=\\frac{z-i}{z+i}",
+ "∮ f(z) dz = 2πi ∑ Res f":"\\oint_C f(z)\\,dz=2\\pi i\\sum_{z_j\\ \\mathrm{inside}}\\operatorname{Res}_{z_j}f",
  "1/(1−z) = −∑ₖ₌₁∞ z⁻ᵏ":"\\frac{1}{1-z}=-\\sum_{k=1}^{\\infty}z^{-k}\\quad(\\lvert z\\rvert>1)",
  "∫Ｃ z̄ dz = 1/2 − ia/3":"\\int_C\\bar z\\,dz=\\frac12-\\frac{ia}{3}",
  "J = ∮ p dq / (2π) = E/ω":"J=\\frac{1}{2\\pi}\\oint p\\,dq=\\frac{E}{\\omega}",

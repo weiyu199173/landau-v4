@@ -282,6 +282,14 @@ function render(model,n){
   const k=n/10,f=x=>x*2**2/2;
   return result(f(k),chart2(-2,2,-4,4,'刚度变化率 · 功率 (W)',(X,Y,c,m)=>c(f)+m(k,f(k))),'功率 '+fmt(f(k))+' W');
  }
+ if(model==='areaRate'){
+  const r=n/10,f=x=>4/x,v=f(r);
+  return result(v,chart2(.5,4,0,8,'距离 (m) · 横向速度 (m/s)',(X,Y,c,m)=>c(f)+m(r,v)),'横向速度 '+fmt(v)+' m/s · 面积速度 '+fmt(r*v/2)+' m²/s');
+ }
+ if(model==='tensionBottom'){
+  const v=n/10,f=x=>10+x*x/2;
+  return result(f(v),chart2(0,6,0,30,'速率 (m/s) · 张力 (N)',(X,Y,c,m)=>c(()=>10,axisColor)+c(f)+m(v,f(v))),'张力 '+fmt(f(v))+' N · 径向合力 '+fmt(f(v)-10)+' N');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

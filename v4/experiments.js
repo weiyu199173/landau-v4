@@ -487,6 +487,14 @@ function render(model,n){
   const a=n/10,f=x=>x*x;
   return result(f(a),chart2(-3,3,0,9,'加速度比 · 总辐射功率比',(X,Y,c,m)=>c(f)+m(a,f(a))),'功率比 '+fmt(f(a))+' · 加速度比 '+fmt(a));
  }
+ if(model==='pressureInertia'){
+  const r=n/10,f=x=>1/(1+x);
+  return result(f(r),chart2(0,1,0,2,'压强比 · 加速度比与惯性比',(X,Y,c,m)=>c(f,gold)+c(x=>1+x)+m(r,f(r))+m(r,1+r,mint)),'加速度比 '+fmt(f(r))+' · 惯性比 '+fmt(1+r));
+ }
+ if(model==='massReview'){
+  const b=n/10,e=x=>(5-3*x)/Math.sqrt(1-x*x),p=x=>(3-5*x)/Math.sqrt(1-x*x),mass=Math.sqrt(e(b)**2-p(b)**2);
+  return result(mass,chart2(-.8,.8,-2,13,'速度比 · 总能量、动量与质量',(X,Y,c,m)=>c(()=>4,'white')+c(e)+c(p,gold)+m(b,e(b),mint)+m(b,p(b))),'系统质量 '+fmt(mass)+' · 总能 '+fmt(e(b))+' · 总动量 '+fmt(p(b)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

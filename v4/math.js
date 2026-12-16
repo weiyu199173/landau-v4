@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "H(p) = pv − v² = p²/4":"H(p)=pv-v^2=\\frac{p^2}{4}",
+ "J₁ = I₁ω₁，J₂ = I₂ω₂":"J_1=I_1\\omega_1,\\quad J_2=I_2\\omega_2",
  "ω² = 2 + 2 cos θ":"\\omega^2=2+2\\cos\\theta",
  "Δφ = 2h/R":"\\Delta\\varphi=\\frac{2h}{R}",
  "T = mg + mv²/ℓ":"T=mg+\\frac{mv^2}{\\ell}",

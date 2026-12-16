@@ -298,6 +298,14 @@ function render(model,n){
   const t=n*Math.PI/180,x=300+80*Math.cos(t),y=160-80*Math.sin(t),v=Math.hypot(1+Math.cos(t),Math.sin(t));
   return result(v,txt(300,32,'进动 + 自转 · 白线为合向量')+line(220,160,x,y,'white')+line(220,160,300,160,mint)+line(300,160,x,y,gold)+dot(220,160,mint)+dot(x,y,gold)+txt(300,220,'每段长度代表 1 rad/s'),'总角速度 '+fmt(v)+' rad/s');
  }
+ if(model==='inertiaAxes'){
+  const t=n*Math.PI/180,x=Math.cos(t),y=Math.sin(t),a=(Math.atan2(2*y,x)-t)*180/Math.PI;
+  return result(a,txt(300,25,'水平轴 I₁ = 1 · 竖直轴 I₂ = 2')+line(235,210,430,210,axisColor)+line(235,210,235,40,axisColor)+line(235,210,235+80*x,210-80*y,mint)+line(235,210,235+80*x,210-160*y,gold)+dot(235+80*x,210-80*y,mint)+dot(235+80*x,210-160*y,gold),'方向差 '+fmt(a)+'°');
+ }
+ if(model==='legendreLine'){
+  const p=n/10,v=p/2,h=p*v-v*v;
+  return result(h,chart2(-2,2,-4,4,'速度 · 拉格朗日量与切线',(X,Y,c,m)=>c(x=>x*x)+c(x=>p*x-h,gold,...(p>0?[Math.max(-2,(h-4)/p),2]:p<0?[-2,Math.min(2,(h-4)/p)]:[-2,2]))+m(v,v*v)+m(0,-h)),'哈密顿量 '+fmt(h)+' · 切点速度 '+fmt(v));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

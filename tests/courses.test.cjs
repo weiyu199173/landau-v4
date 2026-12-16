@@ -64,3 +64,40 @@ test('外部引力平方反比',()=>assert.match(read('L6-11',4),/0\.0625/));
 test('细分守恒总质量',()=>{
  for(let n=2;n<=32;n++)assert.ok(Math.abs(n*Number(read('L7-01',n).split(' ')[1])-1)<.002);
 });
+
+test('L0-02 · 核对全部目标高度的交点、投影、时刻与迁移题',()=>{
+ const c=byKey('L0-02');
+ const height=t=>20*t-5*t*t;
+ for(let n=0;n<=25;n++){
+  const [svg,text]=LandauExperiments.render(c.model,n);
+  const roots=[...text.matchAll(/([\d.]+) s/g)].map(m=>Number(m[1]));
+  const expected=n>20?0:n===20?1:2;
+  assert.equal(roots.length,expected);
+  const points=[...svg.matchAll(/<circle cx="([^"]+)" cy="([^"]+)"/g)];
+  assert.equal(points.length,expected);
+  for(const [i,t] of roots.entries()){
+   assert.ok(t>=0&&t<=4);
+   assert.ok(Math.abs(height(t)-n)<=.011);
+   assert.ok(Math.abs((Number(points[i][1])-60)/120-t)<.00051);
+   assert.equal(Number(points[i][2]),210-7*n);
+  }
+  if(expected===2)assert.ok(roots[0]<roots[1]&&Math.abs(roots[0]+roots[1]-4)<1e-9);
+ }
+ assert.deepEqual([height(1),height(3)],[15,15]);
+ assert.equal(c.opts[c.correct],'在 1 s 和 3 s');
+ assert.deepEqual([height(.5),height(3.5)],[8.75,8.75]);
+ assert.equal(c.answers[c.right],(3.5-.5)+' s');
+});
+test('L0-03 · 全部 41 个位置逐点核验，左右端点和严格不等号分开处理',()=>{
+ const c=byKey('L0-03');
+ for(let n=4980;n<=5020;n++){
+  const [svg,text]=LandauExperiments.render(c.model,n);
+  assert.equal(text.endsWith('合格'),n>=4990&&n<=5010);
+  const x=Number([...svg.matchAll(/<circle cx="([^"]+)"/g)].at(-1)[1]);
+  assert.equal(x,60+(n-4980)*12);
+  assert.equal(text.split('距离 ')[1],read('L0-03',10000-n).split('距离 ')[1]);
+ }
+ assert.equal(c.opts[c.correct],'第一根和第二根');
+ assert.deepEqual([4990,5006,5011].map(n=>read(c.key,n).endsWith('合格')),[true,true,false]);
+ assert.deepEqual(c.answers.filter(a=>Math.abs(Math.round(parseFloat(a)*10)-200)<2),[c.answers[c.right]]);
+});

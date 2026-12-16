@@ -346,6 +346,14 @@ function render(model,n){
   const a=n/10,w=Math.PI/a,f=x=>x===0?1:Math.sin(a*x)/(a*x);
   return result(w,chart2(-8,8,-.4,1.1,'角频率 · 归一化频谱',(X,Y,c,m)=>c(f)+m(-w,0)+m(w,0)),'正首零点 '+fmt(w)+' rad/s · 原零频值 '+fmt(2*a));
  }
+ if(model==='boxOverlap'){
+  const t=n/10,l=Math.max(-1,t-1),r=Math.min(1,t+1),v=Math.max(0,r-l);
+  return result(v,chart2(-4,4,0,1.5,'积分变量 · 重叠区域',(X,Y,c,m)=>{const box=(x,k)=>line(X(x-1),Y(0),X(x-1),Y(1),k)+line(X(x-1),Y(1),X(x+1),Y(1),k)+line(X(x+1),Y(1),X(x+1),Y(0),k);return '<rect x="'+X(l)+'" y="'+Y(1)+'" width="'+(X(l+v)-X(l))+'" height="'+(Y(0)-Y(1))+'" fill="#448699"/>'+box(0,mint)+box(t,gold)}),'卷积值 '+fmt(v));
+ }
+ if(model==='laplaceDecay'){
+  const s=n/10,f=t=>Math.exp((1-s)*t),v=1/(s-1);
+  return result(v,chart2(0,8,0,1,'时间 · 加权信号',(X,Y,c,m)=>c(f)+m(5,f(5))),'总面积 '+fmt(v)+' · 时刻 5 高度 '+fmt(f(5)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

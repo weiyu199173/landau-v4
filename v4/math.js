@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "Mᵢ − M𝒻 = E光/c²":"M_i-M_f=\\frac{E_{\\rm rad}}{c^2}",
+ "E² = p²c² + m²c⁴":"E^2=p^2c^2+m^2c^4",
  "U⁰/c = γ，U¹/c = γβ":"\\frac{U^0}{c}=\\gamma,\\quad\\frac{U^1}{c}=\\gamma\\beta",
  "A₁ = −A¹，Aμ A^μ = 9 − (A¹)²":"A_1=-A^1,\\qquad A_\\mu A^\\mu=9-(A^1)^2",
  "s² = c²Δt² − Δx²":"s^2=c^2\\Delta t^2-\\Delta x^2",

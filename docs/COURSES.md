@@ -117,8 +117,8 @@
 |L4-07|5|[时空间隔与因果结构](../vol5/L4-07.html)|第五卷 03|[互动短课](../index.html#L4-07)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-08|5|[四维矢量与指标约定](../vol5/L4-08.html)|第五卷 04|[互动短课](../index.html#L4-08)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-09|5|[固有时与四维速度](../vol5/L4-09.html)|第五卷 04|[互动短课](../index.html#L4-09)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L4-10|5|[四维动量与相对论能量](../vol5/L4-10.html)|按章|—|待迁移|—|—|—|
-|L4-11|5|[质能关系的推导](../vol5/L4-11.html)|按章|—|待迁移|—|—|—|
+|L4-10|5|[四维动量与相对论能量](../vol5/L4-10.html)|第五卷 05|[互动短课](../index.html#L4-10)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L4-11|5|[质能关系的推导](../vol5/L4-11.html)|第五卷 05|[互动短课](../index.html#L4-11)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-12|5|[相对论碰撞、衰变与阈值](../vol5/L4-12.html)|按章|—|待迁移|—|—|—|
 |L4-13|5|[相对论力、加速与均匀加速](../vol5/L4-13.html)|按章|—|待迁移|—|—|—|
 |L4-14|5|[电磁场的相对性：场变换](../vol5/L4-14.html)|按章|—|待迁移|—|—|—|

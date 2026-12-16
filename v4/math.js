@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "c² = a² + b² − 2ab cos C":"c^2=a^2+b^2-2ab\\cos C",
+ "A² = 25 + 24 cos φ":"A^2=25+24\\cos\\varphi",
  "sin(a+b) = sin a cos b + cos a sin b":"\\sin(a+b)=\\sin a\\cos b+\\cos a\\sin b",
  "P = (cos θ, sin θ)":"P=(\\cos\\theta,\\sin\\theta)",
  "H = 2L/1.5":"H=\\frac{2L}{1.5}",

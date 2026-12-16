@@ -63,6 +63,14 @@ function render(model,n){
   const t=rad+Math.PI/4;
   return result(Math.sin(t),wheel(t,Math.PI/4),'总转角 '+(45+n)+'° · 高度 '+fmt(Math.sin(t)));
  }
+ if(model==='phasors'){
+  const x=252+128*Math.cos(rad),y=190-128*Math.sin(rad),A=Math.hypot(x-156,y-190)/32;
+  return result(A,line(156,190,252,190,mint)+line(252,190,x,y,gold)+line(156,190,x,y,'#f0f5ff')+dot(x,y,gold)+txt(305,32,'青 3 格 · 金 4 格 · 白色合成')+txt(300,228,'合振幅 '+fmt(A)+' 格'),'合振幅 '+fmt(A)+' 格');
+ }
+ if(model==='hinge'){
+  const x=235+144*Math.cos(rad),y=199-144*Math.sin(rad),s=(427-x)**2/2304+(199-y)**2/2304;
+  return result(s,line(235,199,427,199,mint)+line(235,199,x,y,gold)+line(x,y,427,199,'white')+dot(235,199,mint)+txt(330,230,'4 m')+txt(300,28,'金色 3 m · 白色对边'),'对边 '+fmt(Math.sqrt(s))+' m · 平方 '+fmt(s)+' m²');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

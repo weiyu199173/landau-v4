@@ -423,6 +423,14 @@ function render(model,n){
   const b=n/10,X=t=>(3-5*t)/Math.sqrt(1-t*t),T=t=>(5-3*t)/Math.sqrt(1-t*t),x=X(b),y=T(b);
   return result(x,chart2(-2,12,0,13,'位置与时间坐标 (光秒)',(A,B,c,m)=>trace(t=>[A(X(t)),B(T(t))],-.8,.8)+m(x,y)),'位置 '+fmt(x)+' 光秒 · 时刻 '+fmt(y)+' s · 平方差 '+fmt(y*y-x*x));
  }
+ if(model==='speedSum'){
+  const b=n/10,f=x=>(x+.6)/(1+.6*x);
+  return result(f(b),chart2(-1,1,-1.2,1.7,'车内速度比 · 地面速度比',(X,Y,c,m)=>c(x=>x+.6)+c(f,gold)+m(b,f(b))),'地面速度比 '+fmt(f(b))+' · 直接相加 '+fmt(b+.6));
+ }
+ if(model==='causalCone'){
+  const a=n/10,v=4-a*a;
+  return result(v,txt(300,23,'位置 · 光速乘时间')+line(75,210,525,210,axisColor)+line(300,210,300,38,axisColor)+line(140,50,460,50,'#50637b')+line(300,210,140,50,mint)+line(300,210,460,50,mint)+line(95,130,505,130,axisColor)+dot(300,210,'white')+dot(300+40*a,130,gold)+txt(300,240,'原点 · 第一事件'),(v>0?'类时':v<0?'类空':'类光')+' · 间隔平方 '+fmt(v));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

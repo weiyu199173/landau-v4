@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "P/P₀ = (a/a₀)²":"\\frac{P}{P_0}=\\left(\\frac{a}{a_0}\\right)^2",
+ "T⁰⁰ = (ρ+p)γ² − p":"T^{00}=(\\rho+p)\\gamma^2-p",
  "L/(mc²) = −√(1−β²) ≈ −1 + β²/2":"\\frac{L}{mc^2}=-\\sqrt{1-\\beta^2}\\approx-1+\\frac{\\beta^2}{2}",
  "dQ/dt = I左 − I右":"\\frac{dQ}{dt}=I_{\\rm L}-I_{\\rm R}",
  "I/B² = 1 − r²，r = E/(cB)":"\\frac{I}{B^2}=1-r^2,\\qquad r=\\frac{E}{cB}",

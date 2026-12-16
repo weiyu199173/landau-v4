@@ -87,8 +87,8 @@
 |L2-19|3|[正则变换与作用量–角变量](../vol3/L2-19.html)|第三卷 09|[互动短课](../index.html#L2-19)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-01|4|[复数、复平面与欧拉公式](../vol4/L3-01.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L3-01)|待迁移|Codex IV-local|—|仅短课，整课待审|
 |L3-02|4|[解析函数与柯西–黎曼条件](../vol4/L3-02.html)|试样|[短课](https://weiyu199173.github.io/landau-v4/#L3-02)|待迁移|Codex IV-local|—|仅短课，整课待审|
-|L3-03|4|[复积分与柯西定理](../vol4/L3-03.html)|按章|—|待迁移|—|—|—|
-|L3-04|4|[泰勒级数、洛朗级数与奇点分类](../vol4/L3-04.html)|按章|—|待迁移|—|—|—|
+|L3-03|4|[复积分与柯西定理](../vol4/L3-03.html)|第四卷 01|[互动短课](../index.html#L3-03)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L3-04|4|[泰勒级数、洛朗级数与奇点分类](../vol4/L3-04.html)|第四卷 01|[互动短课](../index.html#L3-04)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-05|4|[留数定理与实积分](../vol4/L3-05.html)|按章|—|待迁移|—|—|—|
 |L3-06|4|[共形映射](../vol4/L3-06.html)|按章|—|待迁移|—|—|—|
 |L3-07|4|[傅里叶级数与正交函数系](../vol4/L3-07.html)|按章|—|待迁移|—|—|—|

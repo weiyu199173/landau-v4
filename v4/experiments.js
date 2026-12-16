@@ -266,6 +266,14 @@ function render(model,n){
   const r=n/10,a=r>1?Math.acos(1/r**2)*180/Math.PI:0,f=x=>1-Math.cos(x*Math.PI/180)-r*r*Math.sin(x*Math.PI/180)**2/2;
   return result(a,chart2(-180,180,-4,2,'角度 (°) · 有效势',(X,Y,c,m)=>c(f)+m(a,f(a))+m(-a,f(-a))),'稳定角 '+(a?'±':'')+fmt(a)+'°');
  }
+ if(model==='varyPath'){
+  const a=n/10,f=t=>t+a*Math.sin(Math.PI*t);
+  return result(f(.5)-.5,chart2(0,1,-1,2,'时间 · 位置',(X,Y,c,m)=>c(t=>t)+c(f,gold)+line(X(.5),Y(.5),X(.5),Y(f(.5)),'white')+m(.5,f(.5))),'中点位置差 '+fmt(a));
+ }
+ if(model==='actionSign'){
+  const f=t=>(Math.PI**2/t-t)/4,t=n/10;
+  return result(f(t),chart2(1,8,-2,2.5,'历时 · 作用量差',(X,Y,c,m)=>c(f)+m(t,f(t))),'作用量差 '+fmt(f(t)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

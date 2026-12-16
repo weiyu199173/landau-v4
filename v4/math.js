@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "ΔS = (π²/T − T)/4":"\\Delta S=\\frac14\\left(\\frac{\\pi^2}{T}-T\\right)",
+ "qα(t) = t + α sin(πt)":"q_\\alpha(t)=t+\\alpha\\sin(\\pi t)",
  "U = 1 − cos θ − r² sin² θ / 2":"U=1-\\cos\\theta-\\frac{r^2}{2}\\sin^2\\theta",
  "d/dt (∂L/∂ẋ) = ∂L/∂x":"\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot x}=\\frac{\\partial L}{\\partial x}",
  "L = T − V ⇒ θ″ = −θ":"L=T-V\\quad\\Rightarrow\\quad\\theta^{\\prime\\prime}=-\\theta",

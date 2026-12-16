@@ -79,6 +79,14 @@ function render(model,n){
   const p=t=>[300+120*Math.cos(t),123-96*Math.sin(t)], [x,y]=p(rad),a=Math.hypot(x-228,y-123)/24,b=Math.hypot(x-372,y-123)/24;
   return result(a,trace(p,0,2*Math.PI,'#9eacd4')+line(228,123,x,y,mint)+line(372,123,x,y,gold)+dot(228,123,mint)+dot(372,123,gold)+dot(x,y,'white')+txt(112,130,'左焦点')+txt(486,130,'右焦点'),'左 '+fmt(a)+' cm · 右 '+fmt(b)+' cm · 总和 '+fmt(a+b)+' cm');
  }
+ if(model==='polar'){
+  const x=6*Math.cos(rad),y=6*Math.sin(rad);
+  return result(y,wheel(rad)+txt(79,126,'西')+txt(514,126,'东'),'东向 '+fmt(x)+' km · 北向 '+fmt(y)+' km');
+ }
+ if(model==='forceParts'){
+  const x=100*Math.cos(rad),y=100*Math.sin(rad),u=205+1.68*x,v=204-1.68*y;
+  return result(x,line(95,204,510,204,axis)+line(205,204,u,204,mint)+line(u,204,u,v,mint)+line(205,204,u,v,gold)+dot(u,v,gold)+txt(300,236,'水平向右')+txt(108,44,'100 N'),'水平 '+fmt(x)+' N · 竖直 '+fmt(y)+' N');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

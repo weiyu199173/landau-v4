@@ -26,8 +26,8 @@
 |L0-16|1|[一条公式，所有三角形](../sample/L0-16.html)|双课 07|[互动短课](../index.html#L0-16)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-17|1|[把位置写成两个数](../sample/L0-17.html)|双课 08|[互动短课](../index.html#L0-17)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-18|1|[一个焦点，一条准线](../sample/L0-18.html)|双课 08|[互动短课](../index.html#L0-18)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L0-19|1|[用两个数描述整条曲线](../sample/L0-19.html)|按章|—|待迁移|—|—|—|
-|L0-20|1|[有方向的量](../sample/L0-20.html)|按章|—|待迁移|—|—|—|
+|L0-19|1|[用两个数描述整条曲线](../sample/L0-19.html)|双课 09|[互动短课](../index.html#L0-19)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L0-20|1|[有方向的量](../sample/L0-20.html)|双课 09|[互动短课](../index.html#L0-20)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-21|1|[换个方向看同一个箭头](../sample/L0-21.html)|按章|—|待迁移|—|—|—|
 |L0-22|1|[顺着多少，绕着多少](../sample/L0-22.html)|按章|—|待迁移|—|—|—|
 |L0-23|1|[里程表与指针](../sample/L0-23.html)|按章|—|待迁移|—|—|—|

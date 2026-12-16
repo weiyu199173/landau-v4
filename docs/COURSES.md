@@ -22,8 +22,8 @@
 |L0-12|1|[直角三角形的三把尺](../sample/L0-12.html)|双课 05|[互动短课](../index.html#L0-12)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-13|1|[把角放到圆上](../sample/L0-13.html)|双课 06|[互动短课](../index.html#L0-13)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-14|1|[一条曲线，两个方向](../sample/L0-14.html)|双课 06|[互动短课](../index.html#L0-14)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L0-15|1|[一列波，四个字母](../sample/L0-15.html)|按章|—|待迁移|—|—|—|
-|L0-16|1|[一条公式，所有三角形](../sample/L0-16.html)|按章|—|待迁移|—|—|—|
+|L0-15|1|[一列波，四个字母](../sample/L0-15.html)|双课 07|[互动短课](../index.html#L0-15)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L0-16|1|[一条公式，所有三角形](../sample/L0-16.html)|双课 07|[互动短课](../index.html#L0-16)|待迁移|Codex 短课|—|[进度与验收](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L0-17|1|[把位置写成两个数](../sample/L0-17.html)|按章|—|待迁移|—|—|—|
 |L0-18|1|[一个焦点，一条准线](../sample/L0-18.html)|按章|—|待迁移|—|—|—|
 |L0-19|1|[用两个数描述整条曲线](../sample/L0-19.html)|按章|—|待迁移|—|—|—|

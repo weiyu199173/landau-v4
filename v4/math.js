@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "A = 1/√((1−ω²)² + 0.16ω²)":"A=\\frac{1}{\\sqrt{(1-\\omega^2)^2+0.16\\omega^2}}",
+ "y″ + y = 0，y = cos t + v₀ sin t":"y''+y=0,\\qquad y=\\cos t+v_0\\sin t",
  "y′ + y = 2 ⇒ (eᵗ y)′ = 2eᵗ":"y'+y=2\\quad\\Rightarrow\\quad(e^t y)'=2e^t",
  "y′ = −y，y(t) = y₀ e⁻ᵗ":"y'=-y,\\qquad y(t)=y_0 e^{-t}",
  "d/da ∫₀ᵃ (a+x) dx = a + 2a":"\\frac{d}{da}\\int_0^a(a+x)\\,dx=a+2a",

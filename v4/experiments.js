@@ -178,6 +178,14 @@ function render(model,n){
   const svg=chart2(0,1,0,1,'右端点矩形与平方曲线',(X,Y,c)=>{let r='';for(let k=1;k<=n;k++){const h=(k/n)**2;s+=h/n;r+='<rect x="'+X((k-1)/n)+'" y="'+Y(h)+'" width="'+458/n+'" height="'+154*h+'" fill="#ffbf7733" stroke="#ffbf77"/>'}return r+c(t=>t*t)});
   return result(s,svg,'右端点和 '+fmt(s)+' · 高估 '+fmt(s-1/3));
  }
+ if(model==='substitute'){
+  const b=n/100,u=b*b,v=Math.sin(u);
+  return result(v,chart2(0,4,-1,1,'新变量 u → cos(u)',(X,Y,c,m)=>Array.from({length:100},(_,j)=>{const t=u*(j+.5)/100,h=Math.cos(t);return line(X(t),Y(0),X(t),Y(h),h>=0?'#28675f':'#9c6838')}).join('')+c(Math.cos)+m(u,Math.cos(u))),'新上限 '+fmt(u)+' · 积分 '+fmt(v));
+ }
+ if(model==='parts'){
+  const b=n/10,A=t=>t*Math.exp(t),B=t=>A(t)-Math.expm1(t);
+  return result(B(b),chart2(0,2,0,15,'上限 b → 边界项与积分',(X,Y,c,m)=>c(A)+c(B,gold)+line(X(b),Y(A(b)),X(b),Y(B(b)),'white')+m(b,B(b))),'边界 '+fmt(A(b))+' · 扣除 '+fmt(Math.expm1(b))+' · 积分 '+fmt(B(b)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

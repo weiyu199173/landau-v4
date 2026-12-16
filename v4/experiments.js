@@ -19,6 +19,13 @@ function plot(x,lo,hi,bottom,top,fn,label,extra=''){
   (extra?extra(X,Y):'')+line(X(x),202,X(x),Y(fn(x)),'#b19a68')+dot(X(x),Y(fn(x)),gold);
 }
 const circle=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="#69849d" stroke-width="2" fill="none"/>';
+function wheel(a,b=0){
+ const X=t=>300+90*Math.cos(t),Y=t=>122-90*Math.sin(t);
+ return circle(300,122,90)+line(170,122,430,122,axisColor)+line(300,18,300,225,axisColor)+
+  line(300,122,X(b),Y(b),mint)+trace(t=>[300+40*Math.cos(t),122-40*Math.sin(t)],b,a,mint)+
+  line(300,122,X(a),Y(a),gold)+line(X(a),Y(a),X(a),122,'#936938')+dot(X(a),Y(a),gold)+txt(455,129,'x')+txt(328,26,'y');
+}
+const axisColor='#708694';
 function render(model,n){
  const rad=n*Math.PI/180,axis='#708694';
  if(model==='intersect'){
@@ -48,6 +55,13 @@ function render(model,n){
  if(model==='shadow'){
   const L=n/10,H=L*2/1.5,tri=(x,l,h,c)=>line(x,207,x,207-11*h,c)+line(x,207-11*h,x+11*l,207,c)+line(x,207,x+11*l,207,c);
   return result(H,tri(85,1.5,2,mint)+tri(290,L,H,gold)+txt(95,236,'标杆 2 m')+txt(360,236,'树影 '+L+' m')+txt(182,29,'树高 '+fmt(H)+' m'),'树高 '+fmt(H)+' m · 放大 '+fmt(L/1.5)+' 倍');
+ }
+ if(model==='quadrant'){
+  return result(Math.cos(rad),wheel(rad),'横坐标 '+fmt(Math.cos(rad)).replace('-','−')+' · 纵坐标 '+fmt(Math.sin(rad)));
+ }
+ if(model==='sumAngle'){
+  const t=rad+Math.PI/4;
+  return result(Math.sin(t),wheel(t,Math.PI/4),'总转角 '+(45+n)+'° · 高度 '+fmt(Math.sin(t)));
  }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.

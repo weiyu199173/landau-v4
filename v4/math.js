@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "d/da ∫₀ᵃ (a+x) dx = a + 2a":"\\frac{d}{da}\\int_0^a(a+x)\\,dx=a+2a",
+ "Φ = v S cos θ = 6 cos θ":"\\Phi=vS\\cos\\theta=6\\cos\\theta",
  "W = ∫Ｃ y dx = a":"W=\\int_C y\\,dx=a",
  "A = ∫₀²π ∫ᵣʳ⁺¹ ρ dρ dθ = π(2r+1)":"A=\\int_0^{2\\pi}\\int_r^{r+1}\\rho\\,d\\rho\\,d\\theta=\\pi(2r+1)",
  "dz/dt = y x′ + x y′ = 3t²":"\\frac{dz}{dt}=y\\,x'+x\\,y'=3t^2",

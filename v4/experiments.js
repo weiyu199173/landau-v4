@@ -290,6 +290,14 @@ function render(model,n){
   const v=n/10,f=x=>10+x*x/2;
   return result(f(v),chart2(0,6,0,30,'速率 (m/s) · 张力 (N)',(X,Y,c,m)=>c(()=>10,axisColor)+c(f)+m(v,f(v))),'张力 '+fmt(f(v))+' N · 径向合力 '+fmt(f(v)-10)+' N');
  }
+ if(model==='rollingDetour'){
+  const h=n/10,y=199-50*h,v=(4+2*h)/.5-8;
+  return result(v,txt(300,26,'俯视 · 同一起点和终点')+line(200,199,400,199,mint)+line(200,199,200,y,gold)+line(200,y,400,y,gold)+line(400,y,400,199,gold)+dot(200,199,mint)+dot(400,199,mint)+txt(300,235,'直行 4 m'),'多转 '+fmt(v)+' rad · '+fmt(v/(2*Math.PI))+' 圈');
+ }
+ if(model==='spinAxes'){
+  const t=n*Math.PI/180,x=300+80*Math.cos(t),y=160-80*Math.sin(t),v=Math.hypot(1+Math.cos(t),Math.sin(t));
+  return result(v,txt(300,32,'进动 + 自转 · 白线为合向量')+line(220,160,x,y,'white')+line(220,160,300,160,mint)+line(300,160,x,y,gold)+dot(220,160,mint)+dot(x,y,gold)+txt(300,220,'每段长度代表 1 rad/s'),'总角速度 '+fmt(v)+' rad/s');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

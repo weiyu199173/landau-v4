@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "ω² = 2 + 2 cos θ":"\\omega^2=2+2\\cos\\theta",
+ "Δφ = 2h/R":"\\Delta\\varphi=\\frac{2h}{R}",
  "T = mg + mv²/ℓ":"T=mg+\\frac{mv^2}{\\ell}",
  "dA/dt = r v⊥ / 2":"\\frac{dA}{dt}=\\frac{r v_\\perp}{2}",
  "dH/dt = −∂L/∂t = k̇x²/2":"\\frac{dH}{dt}=-\\frac{\\partial L}{\\partial t}=\\frac{\\dot k x^2}{2}",

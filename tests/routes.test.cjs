@@ -80,6 +80,18 @@ for(const key of keys){
  assert.ok(els.paper.innerHTML.includes(ctx.LandauCourses.find(c=>c.key===key).q));
  assert.equal(els.courseBack.href,'vol5/index.html?v=545#ch3');
 }
+const sixth=fs.readFileSync(path.join(__dirname,'../vol6/index.html'),'utf8');
+assert.equal(sixth.match(/paper[.]js[?]courses=([a-f0-9]+)/)[1],volume.match(/paper[.]js[?]courses=([a-f0-9]+)/)[1]);
+let chapter;
+for(const [,ch,key] of sixth.matchAll(/id="(ch[0-9]+)"|class="toc-item" href="(L5-\d+)[.]html"/g)){
+ if(ch){chapter=ch;continue}
+ const item=ctx.LandauCourses.find(c=>c.key===key);
+ assert.equal(ids.includes(key),!!item,key);
+ if(!item)continue;
+ visit('#'+key+'/'+chapter);
+ assert.ok(els.paper.innerHTML.includes(item.q),key);
+ assert.equal(els.courseBack.href,'vol6/index.html?v=545#'+chapter);
+}
 for(const c of ctx.LandauCourses){
  visit('#'+c.key);
  assert.ok(els.paper.innerHTML.includes(c.q));
@@ -140,6 +152,6 @@ test('原文顶部返回 · 直达、跨卷、从搜索和课堂进入、禁用�
  assert.equal(open(rel,{...entry,reader:'vol4/index.html'}).link.href,site+'vol4/index.html');
  assert.equal(open(rel,{...entry,reader:'https://other.invalid/',hash:'//other.invalid/'}).link.href,site+'index.html#L3-01');
  assert.equal(open('vol2/L1-14.html',entry,true).link.href,site+'index.html#L1-14');
- assert.equal(open('vol6/L5-02.html',entry,true).link.href,site+'vol6/index.html');
+ assert.equal(open('vol7/L6-02.html',entry,true).link.href,site+'vol7/index.html');
  assert.equal(open('vol4/index.html',null,true).link.href,site+'index.html#books');
 });

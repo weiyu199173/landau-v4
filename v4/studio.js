@@ -62,7 +62,7 @@ $('phase').oninput=wave;all('[data-p]').forEach(b=>b.onclick=()=>{$('phase').val
 const featured=globalThis.LandauCourses;
 // Carry the classroom release through the atlas and chapter return link.
 const volumeRelease=document.currentScript?.src?.match(/[?]v=\d+$/)?.[0]||'';
-const volumeHome=dir=>dir+'/index.html'+(dir==='vol5'?volumeRelease:'');
+const volumeHome=dir=>dir+'/index.html'+(['vol5','vol6'].includes(dir)?volumeRelease:'');
 const courses=[...featured].sort((a,b)=>a.key.localeCompare(b.key));
 const books=['从数轴到波','从极限到方程','从约束到相空间','从复平面到特殊函数','从光速到四维时空','从场到电磁波','从等效原理到弯曲时空','从作用量到场方程'];
 $('volumes').innerHTML=books.map((b,i)=>'<a class="reel" data-film="'+i+'" href="#finder" data-volume="'+i+'"><em>0'+(i+1)+'</em>　'+b+'　↗</a>').join('');

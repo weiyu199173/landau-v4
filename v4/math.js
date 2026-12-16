@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "E = −∇φ − (1/c)∂A/∂t":"\\mathbf E=-\\nabla\\phi-\\frac1c\\frac{\\partial\\mathbf A}{\\partial t}",
+ "S = c(E × B)/(4π)":"\\mathbf S=\\frac{c}{4\\pi}\\mathbf E\\times\\mathbf B",
  "B = k̂ × E":"\\mathbf B=\\hat{\\mathbf k}\\times\\mathbf E",
  "∂ρ/∂t + ∇·J = 0":"\\partial_t\\rho+\\nabla\\cdot\\mathbf J=0",
  "ε = −(1/c) dΦᵦ/dt":"\\mathcal E=-\\frac1c\\frac{d\\Phi_B}{dt}",

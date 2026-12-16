@@ -140,8 +140,8 @@
 |L5-07|6|[法拉第电磁感应：磁通变化率与涡旋电场](../vol6/L5-07.html)|第六卷 03|[互动短课](../index.html#L5-07)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L5-08|6|[麦克斯韦方程组的完整形式与自洽性](../vol6/L5-08.html)|第六卷 04|[互动短课](../index.html#L5-08)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L5-09|6|[真空中的电磁波与光速](../vol6/L5-09.html)|第六卷 04|[互动短课](../index.html#L5-09)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L5-10|6|[电磁波的能量与动量：坡印廷矢量](../vol6/L5-10.html)|按章|—|待迁移|—|—|—|
-|L5-11|6|[势与规范变换：A、φ 的多余自由度](../vol6/L5-11.html)|按章|—|待迁移|—|—|—|
+|L5-10|6|[电磁波的能量与动量：坡印廷矢量](../vol6/L5-10.html)|第六卷 05|[互动短课](../index.html#L5-10)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L5-11|6|[势与规范变换：A、φ 的多余自由度](../vol6/L5-11.html)|第六卷 05|[互动短课](../index.html#L5-11)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L5-12|6|[库仑规范与洛伦兹规范](../vol6/L5-12.html)|按章|—|待迁移|—|—|—|
 |L5-13|6|[恒定电流与欧姆定律的微观形式](../vol6/L5-13.html)|按章|—|待迁移|—|—|—|
 |L5-14|6|[毕奥–萨伐尔定律与磁场计算](../vol6/L5-14.html)|按章|—|待迁移|—|—|—|

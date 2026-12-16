@@ -126,8 +126,18 @@ async function runCase(html,width){
   // The router commits synchronously on hashchange. Check after its DOM updates
   // and math microtasks, even when background frames throttle animation.
   if(win.location.hash!=='#'+hash){
-   await new Promise(done=>{
-    win.addEventListener('hashchange',done,{once:true});
+   // Space out the 160+ same-document navigations and history updates per width.
+   await new Promise(done=>setTimeout(done,350));
+   await new Promise((done,fail)=>{
+    const changed=()=>{
+     if(win.location.hash!=='#'+hash)return;
+     clearTimeout(timer);win.removeEventListener('hashchange',changed);done();
+    };
+    const timer=setTimeout(()=>{
+     win.removeEventListener('hashchange',changed);
+     fail(Error('路由超时 '+win.location.hash+' → #'+hash));
+    },10000);
+    win.addEventListener('hashchange',changed);
     win.location.hash=hash;
    });
   }

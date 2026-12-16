@@ -679,6 +679,14 @@ function render(model,n){
   const a=n/10,f=x=>-1-x,lo=-20/10,hi=40/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
   return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'净流出功率 · 储能变化率',(X,Y,c,m)=>c(f)+m(a,f(a))),'储能变化率 '+fmt(f(a))+' · 净流出功率 '+fmt(a));
  }
+ if(model==='dipoleError'){
+  const a=n/1,f=x=>100/x**2,lo=2/1,hi=30/1,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'距离与半间距比 · 相对误差（百分数）',(X,Y,c,m)=>c(f)+m(a,f(a))),'相对误差（百分数） '+fmt(f(a))+' · 距离与半间距比 '+fmt(a));
+ }
+ if(model==='opticalScale'){
+  const a=n/1,f=x=>1/x,lo=1/1,hi=40/1,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'尺度与波长比 · 波长尺度比',(X,Y,c,m)=>c(f)+m(a,f(a))),'波长尺度比 '+fmt(f(a))+' · 尺度与波长比 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

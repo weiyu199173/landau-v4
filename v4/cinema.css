@@ -1,7 +1,7 @@
 @media screen{
  #home{overflow:clip}
- #home>section{position:relative;isolation:isolate;border:0;padding-block:clamp(76px,10vw,160px)}
- .backdrop{position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none}
+ #home>section{box-sizing:border-box;width:100%;padding-inline:max(6%,calc(50% - 660px));position:relative;isolation:isolate;border:0;padding-block:clamp(76px,10vw,160px)}
+ .backdrop{position:absolute;z-index:-1;inset:0;width:100%;overflow:hidden;pointer-events:none}
  .filmPlate{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 48%;pointer-events:none;z-index:-2}
  .backdrop .filmPlate{height:min(100%,1020px);object-position:30% center;opacity:.84;mask-image:linear-gradient(transparent,#000 23%,#000 62%,transparent)}
  .backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060c18ed,transparent 88%)}

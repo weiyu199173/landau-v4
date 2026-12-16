@@ -615,6 +615,14 @@ function render(model,n){
   const a=n/10,f=x=>.5-x,lo=0/10,hi=20/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
   return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'迹项系数 · 散度系数',(X,Y,c,m)=>c(f)+m(a,f(a))),'散度系数 '+fmt(f(a))+' · 迹项系数 '+fmt(a));
  }
+ if(model==='einsteinMatch'){
+  const a=n/1,f=x=>x/8,lo=0/1,hi=16/1,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'耦合系数倍数 · 牛顿源项倍数',(X,Y,c,m)=>c(f)+m(a,f(a))),'牛顿源项倍数 '+fmt(f(a))+' · 耦合系数倍数 '+fmt(a));
+ }
+ if(model==='schwarzFactor'){
+  const a=n/10,f=x=>1-1/x,lo=10/10,hi=100/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'半径与视界半径比 · 时间项因子',(X,Y,c,m)=>c(f)+m(a,f(a))),'时间项因子 '+fmt(f(a))+' · 半径与视界半径比 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

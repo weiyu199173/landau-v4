@@ -403,6 +403,10 @@ function render(model,n){
   const a=n/10,f=x=>Math.sin(Math.PI*x),g=x=>f(x)+a*f(2*x),v=(1+4*a*a)/(1+a*a);
   return result(v,chart2(0,1,-3,3,'相对位置 · 试探曲线',(X,Y,c,m)=>c(f)+c(g,gold)),'上界 '+fmt(v)+' · 超出 '+fmt(v-1));
  }
+ if(model==='stringEnergy'){
+  const k=x=>Math.sin(x*Math.PI/180)**2,u=x=>Math.cos(x*Math.PI/180)**2;
+  return result(k(n),chart2(0,360,0,1.1,'相位 (°) · 全弦能量占比',(X,Y,c,m)=>c(()=>1,'white')+c(k)+c(u,gold)+line(X(n),Y(0),X(n),Y(1),axisColor)+m(n,k(n),mint)+m(n,u(n))),'动能 '+fmt(100*k(n))+'% · 势能 '+fmt(100*u(n))+'% · 合计 '+fmt(100*(k(n)+u(n)))+'%');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

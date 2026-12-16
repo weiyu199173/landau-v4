@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "s = Rθ":"s=R\\theta",
+ "Γᶿᵣθ = 1/r":"\\Gamma^\\theta_{r\\theta}=1/r",
  "ω(v) = ωᵢvⁱ":"\\omega(v)=\\omega_i v^i",
  "ds² = dr² + r²dθ²":"ds^2=dr^2+r^2d\\theta^2",
  "θᶜ ≈ 1/γ":"\\theta_{\\rm c}\\sim\\frac{1}{\\gamma}",

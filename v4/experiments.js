@@ -591,6 +591,14 @@ function render(model,n){
   const a=n/10,f=x=>6/x,lo=5/10,hi=40/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
   return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'基矢伸长倍数 · 矢量分量',(X,Y,c,m)=>c(f)+m(a,f(a))),'矢量分量 '+fmt(f(a))+' · 基矢伸长倍数 '+fmt(a));
  }
+ if(model==='polarConnection'){
+  const a=n/10,f=x=>1/x,lo=5/10,hi=40/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'半径 · 联络系数',(X,Y,c,m)=>c(f)+m(a,f(a))),'联络系数 '+fmt(f(a))+' · 半径 '+fmt(a));
+ }
+ if(model==='greatCircle'){
+  const a=n/1,f=x=>x*Math.PI/180-2*Math.sin(x*Math.PI/360),lo=0/1,hi=90/1,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'圆心角（度） · 弧弦差',(X,Y,c,m)=>c(f)+m(a,f(a))),'弧弦差 '+fmt(f(a))+' · 圆心角（度） '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

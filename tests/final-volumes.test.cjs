@@ -14,3 +14,5 @@ function check(key,reference,pre,post,expect){
 }
 test('L6-02 · 极坐标度规',()=>check('L6-02',n=>n/50,1,0,'弧长（米） 0.4'));
 test('L6-03 · 对偶配对',()=>check('L6-03',n=>60/n,2,1,'矢量分量 3'));
+test('L6-04 · 极坐标联络',()=>check('L6-04',n=>10/n,0,2,'联络系数 0.5'));
+test('L6-05 · 大圆测地线',()=>check('L6-05',n=>Math.PI*n/180-Math.sqrt(2-2*Math.cos(n*Math.PI/180)),1,0,'弧弦差 0.0472'));

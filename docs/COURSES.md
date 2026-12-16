@@ -91,8 +91,8 @@
 |L3-04|4|[泰勒级数、洛朗级数与奇点分类](../vol4/L3-04.html)|第四卷 01|[互动短课](../index.html#L3-04)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-05|4|[留数定理与实积分](../vol4/L3-05.html)|第四卷 02|[互动短课](../index.html#L3-05)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-06|4|[共形映射](../vol4/L3-06.html)|第四卷 02|[互动短课](../index.html#L3-06)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L3-07|4|[傅里叶级数与正交函数系](../vol4/L3-07.html)|按章|—|待迁移|—|—|—|
-|L3-08|4|[傅里叶变换](../vol4/L3-08.html)|按章|—|待迁移|—|—|—|
+|L3-07|4|[傅里叶级数与正交函数系](../vol4/L3-07.html)|第四卷 03|[互动短课](../index.html#L3-07)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L3-08|4|[傅里叶变换](../vol4/L3-08.html)|第四卷 03|[互动短课](../index.html#L3-08)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L3-09|4|[狄拉克 δ 函数与卷积](../vol4/L3-09.html)|按章|—|待迁移|—|—|—|
 |L3-10|4|[拉普拉斯变换](../vol4/L3-10.html)|按章|—|待迁移|—|—|—|
 |L3-11|4|[用变换法解微分方程](../vol4/L3-11.html)|按章|—|待迁移|—|—|—|

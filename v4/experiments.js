@@ -439,6 +439,14 @@ function render(model,n){
   const b=n/100,g=x=>1/Math.sqrt(1-x*x),u=x=>g(x)*x;
   return result(u(b),chart2(-.95,.95,-3.5,3.5,'速度比 · 四维速度分量',(X,Y,c,m)=>c(g)+c(u,gold)+m(b,g(b),mint)+m(b,u(b))),'空间 '+fmt(u(b))+' · 时间 '+fmt(g(b))+' · 平方差 '+fmt(g(b)**2-u(b)**2));
  }
+ if(model==='energyShell'){
+  const p=n/10,f=x=>Math.hypot(1,x),e=f(p);
+  return result(e,chart2(-4,4,0,4.5,'归一化动量 · 能量',(X,Y,c,m)=>c(f)+c(Math.abs,gold)+m(p,e,mint)),'总能 '+fmt(e)+' · 动能 '+fmt(e-1));
+ }
+ if(model==='photonBalance'){
+  const a=n/100,x=205*a;
+  return result(1-a,txt(300,55,'初始静能 = 1')+line(95,126,505,126,gold)+line(95+x,126,505-x,126,mint)+dot(95+x,126,mint)+dot(505-x,126,mint)+txt(300,190,'两束光各占 '+fmt(a/2)),'剩余质量 '+fmt(1-a)+' · 辐射总能 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

@@ -2,6 +2,11 @@
 (function(){
  const tex=String.raw;
  const exact={
+ 'N = 100 × 2ⁿ':tex`N=100\times 2^n`,
+ '2ⁿ = 10':'2^n=10',
+ 'n = log₂ 10 ≈ 3.322':tex`n=\log_2 10\approx3.322`,
+ '(x³ − 1)/(x − 1) = x² + x + 1，x ≠ 1':tex`\frac{x^3-1}{x-1}=x^2+x+1,\quad x\ne1`,
+ '1/x':tex`\frac{1}{x}`,
  'h(t) = 20 − 5(t − 2)²':'h(t)=20-5(t-2)^2',
  '|L − 500| ≤ 1':tex`\lvert L-500\rvert\le 1`,
  's = v₀² / (2a)':tex`s=\frac{v_0^2}{2a}`,

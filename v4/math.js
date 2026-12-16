@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "sin(a+b) = sin a cos b + cos a sin b":"\\sin(a+b)=\\sin a\\cos b+\\cos a\\sin b",
+ "P = (cos θ, sin θ)":"P=(\\cos\\theta,\\sin\\theta)",
  "H = 2L/1.5":"H=\\frac{2L}{1.5}",
  "R = 2ˣ/x²":"R=\\frac{2^x}{x^2}",
  "E = 400/r²":"E=\\frac{400}{r^2}",

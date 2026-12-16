@@ -17,3 +17,5 @@ test('L0-09 · 最高点在对称轴上',()=>check('L0-09',n=>n<20?2*n-n*n/20:20
 test('L0-10 · 距离加倍，效应四分之一',()=>check('L0-10',n=>40000/(n*n),1,2));
 test('L0-11 · 底数固定，指数在变',()=>check('L0-11',n=>Math.pow(2,n)/(n*n),2,0));
 test('L0-12 · 直角三角形的三把尺',()=>check('L0-12',n=>n/7.5,1,2));
+test('L0-13 · 把角放到圆上',()=>check('L0-13',n=>Math.sin((90-n)*Math.PI/180),0,1));
+test('L0-14 · 一条曲线，两个方向',()=>check('L0-14',n=>(Math.cos(n*Math.PI/180)+Math.sin(n*Math.PI/180))/Math.sqrt(2),2,0));

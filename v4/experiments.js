@@ -687,6 +687,14 @@ function render(model,n){
   const a=n/1,f=x=>1/x,lo=1/1,hi=40/1,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
   return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'尺度与波长比 · 波长尺度比',(X,Y,c,m)=>c(f)+m(a,f(a))),'波长尺度比 '+fmt(f(a))+' · 尺度与波长比 '+fmt(a));
  }
+ if(model==='actionScale'){
+  const a=n/10,f=x=>x*x,lo=5/10,hi=30/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'长度缩放倍数 · 体作用量比',(X,Y,c,m)=>c(f)+m(a,f(a))),'体作用量比 '+fmt(f(a))+' · 长度缩放倍数 '+fmt(a));
+ }
+ if(model==='twoClocks'){
+  const a=n/10,f=x=>Math.sqrt(.5/(1-1/x)),lo=20/10,hi=100/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'接收半径比 · 接收频率比',(X,Y,c,m)=>c(f)+m(a,f(a))),'接收频率比 '+fmt(f(a))+' · 接收半径比 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

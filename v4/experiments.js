@@ -274,6 +274,14 @@ function render(model,n){
   const f=t=>(Math.PI**2/t-t)/4,t=n/10;
   return result(f(t),chart2(1,8,-2,2.5,'历时 · 作用量差',(X,Y,c,m)=>c(f)+m(t,f(t))),'作用量差 '+fmt(f(t)));
  }
+ if(model==='testDirection'){
+  const a=n/10,r=t=>2*t-1,h=t=>t*(1-t)*(1+a*r(t)),v=a/30;
+  return result(v,chart2(0,1,-1,1,'时间 · 残差与扰动',(X,Y,c,m)=>c(r)+c(h,gold)),'加权积分 '+fmt(v));
+ }
+ if(model==='energyDrift'){
+  const k=n/10,f=x=>x*2**2/2;
+  return result(f(k),chart2(-2,2,-4,4,'刚度变化率 · 功率 (W)',(X,Y,c,m)=>c(f)+m(k,f(k))),'功率 '+fmt(f(k))+' W');
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

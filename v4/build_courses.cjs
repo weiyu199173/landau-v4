@@ -61,7 +61,7 @@ const nextPaper=paper.replace(marker,'  var SHORT_COURSES = '+JSON.stringify([..
 // Keep the volume's lightweight map and classroom entry on one cache key.
 const version=require('node:crypto').createHash('sha256').update(output).update(nextPaper).digest('hex').slice(0,12);
 const volumeScript=/paper[.]js[?]courses=[a-f0-9]+/;
-for(const dir of ['vol5','vol6']){
+for(const dir of ['vol5','vol6','vol7','vol8']){
  const volumePath=at('..',dir,'index.html');
  const volume=fs.readFileSync(volumePath,'utf8');
  assert.ok(volumeScript.test(volume),dir+' 缺少版本化入口');

@@ -583,6 +583,14 @@ function render(model,n){
   const a=1/n,y=420*Math.tan(a);
   return result(a,txt(300,25,'瞬时速度方向与特征半角')+line(82,135,502,135,mint)+line(82,135,502,135-y,gold)+line(82,135,502,135+y,gold)+dot(82,135,mint),'半角约 '+fmt(a)+' rad · 全角约 '+fmt(2*a)+' rad');
  }
+ if(model==='polarArc'){
+  const a=n/10,f=x=>x*.2,lo=1/10,hi=50/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'半径（米） · 弧长（米）',(X,Y,c,m)=>c(f)+m(a,f(a))),'弧长（米） '+fmt(f(a))+' · 半径（米） '+fmt(a));
+ }
+ if(model==='dualScale'){
+  const a=n/10,f=x=>6/x,lo=5/10,hi=40/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'基矢伸长倍数 · 矢量分量',(X,Y,c,m)=>c(f)+m(a,f(a))),'矢量分量 '+fmt(f(a))+' · 基矢伸长倍数 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

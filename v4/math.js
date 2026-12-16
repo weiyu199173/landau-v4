@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "ω(v) = ωᵢvⁱ":"\\omega(v)=\\omega_i v^i",
+ "ds² = dr² + r²dθ²":"ds^2=dr^2+r^2d\\theta^2",
  "θᶜ ≈ 1/γ":"\\theta_{\\rm c}\\sim\\frac{1}{\\gamma}",
  "⟨P⟩ = q²A²ω⁴/(3c³)":"\\langle P\\rangle=\\frac{q^2 A^2\\omega^4}{3c^3}",
  "⟨Sₓ⟩/(c⟨u⟩) = (1−r²)/(1+r²)":"\\frac{\\langle S_x\\rangle}{c\\langle u\\rangle}=\\frac{1-r^2}{1+r^2}",

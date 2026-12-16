@@ -663,6 +663,14 @@ function render(model,n){
   const a=n/10,f=x=>Math.PI*x*x/2,lo=5/10,hi=40/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
   return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'球半径 · 三角形面积',(X,Y,c,m)=>c(f)+m(a,f(a))),'三角形面积 '+fmt(f(a))+' · 球半径 '+fmt(a));
  }
+ if(model==='intervalClass'){
+  const a=n/10,f=x=>4-x*x,lo=0/10,hi=40/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'空间间距 · 间隔平方',(X,Y,c,m)=>c(f)+m(a,f(a))),'间隔平方 '+fmt(f(a))+' · 空间间距 '+fmt(a));
+ }
+ if(model==='kgPacket'){
+  const a=n/10,f=x=>x/Math.hypot(2,x),lo=0/10,hi=50/10,ys=Array.from({length:201},(_,i)=>f(lo+(hi-lo)*i/200)),bottom=Math.min(0,...ys),top=Math.max(0,...ys);
+  return result(f(a),chart2(lo,hi,bottom-.05*(top-bottom),top+.05*(top-bottom),'波数 · 群速度',(X,Y,c,m)=>c(f)+m(a,f(a))),'群速度 '+fmt(f(a))+' · 波数 '+fmt(a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

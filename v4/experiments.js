@@ -338,6 +338,14 @@ function render(model,n){
   const y=n/10,w=(y-1)/(y+1);
   return result(w,line(65,204,225,204,axisColor)+line(145,35,145,204,mint)+dot(145,204-40*y,gold)+trace(t=>[435+80*Math.cos(t),122-80*Math.sin(t)],0,2*Math.PI)+line(345,122,525,122,axisColor)+dot(435+80*w,122,gold)+txt(145,235,'正虚轴')+txt(435,235,'单位圆'),'像的实部 '+fmt(w)+' · 模 '+fmt(Math.abs(w)));
  }
+ if(model==='squareSeries'){
+  const f=x=>{let s=0;for(let j=1;j<2*n;j+=2)s+=Math.sin(j*x)/j;return 4*s/Math.PI},x=Math.PI/(2*n);
+  return result(f(x),chart2(-1.6,1.6,-1.5,1.5,'相位 · 方波与部分和',(X,Y,c,m)=>c(()=>-1,mint,-1.6,0)+c(()=>1,mint,0,1.6)+c(f,gold)+m(0,0,'white')+m(x,f(x))),'第一峰值 '+fmt(f(x))+' · 位置 '+fmt(x));
+ }
+ if(model==='rectSpectrum'){
+  const a=n/10,w=Math.PI/a,f=x=>x===0?1:Math.sin(a*x)/(a*x);
+  return result(w,chart2(-8,8,-.4,1.1,'角频率 · 归一化频谱',(X,Y,c,m)=>c(f)+m(-w,0)+m(w,0)),'正首零点 '+fmt(w)+' rad/s · 原零频值 '+fmt(2*a));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "F(ω) = 2 sin(aω)/ω":"F(\\omega)=\\frac{2\\sin(a\\omega)}{\\omega}",
+ "Sₙ(x) = (4/π) ∑ sin((2k−1)x)/(2k−1)":"S_n(x)=\\frac4\\pi\\sum_{k=1}^n\\frac{\\sin((2k-1)x)}{2k-1}",
  "w = (z−i)/(z+i)":"w=\\frac{z-i}{z+i}",
  "∮ f(z) dz = 2πi ∑ Res f":"\\oint_C f(z)\\,dz=2\\pi i\\sum_{z_j\\ \\mathrm{inside}}\\operatorname{Res}_{z_j}f",
  "1/(1−z) = −∑ₖ₌₁∞ z⁻ᵏ":"\\frac{1}{1-z}=-\\sum_{k=1}^{\\infty}z^{-k}\\quad(\\lvert z\\rvert>1)",

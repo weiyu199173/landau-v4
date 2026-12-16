@@ -146,8 +146,8 @@
 |L5-13|6|[恒定电流与欧姆定律的微观形式](../vol6/L5-13.html)|第六卷 06|[互动短课](../index.html#L5-13)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L5-14|6|[毕奥–萨伐尔定律与磁场计算](../vol6/L5-14.html)|第六卷 07|[互动短课](../index.html#L5-14)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L5-15|6|[安培环路定理及其适用边界](../vol6/L5-15.html)|第六卷 07|[互动短课](../index.html#L5-15)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L5-16|6|[电感与磁场能量](../vol6/L5-16.html)|按章|—|待迁移|—|—|—|
-|L5-17|6|[推迟势：场的因果传播](../vol6/L5-17.html)|按章|—|待迁移|—|—|—|
+|L5-16|6|[电感与磁场能量](../vol6/L5-16.html)|第六卷 08|[互动短课](../index.html#L5-16)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L5-17|6|[推迟势：场的因果传播](../vol6/L5-17.html)|第六卷 08|[互动短课](../index.html#L5-17)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L5-18|6|[偶极辐射：1/r 场与 sin²θ](../vol6/L5-18.html)|按章|—|待迁移|—|—|—|
 |L5-19|6|[电磁场的四维形式：张量与规范](../vol6/L5-19.html)|按章|—|待迁移|—|—|—|
 |L5-20|6|[电磁场的拉格朗日量与作用量](../vol6/L5-20.html)|按章|—|待迁移|—|—|—|

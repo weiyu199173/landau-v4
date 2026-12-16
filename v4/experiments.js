@@ -551,6 +551,14 @@ function render(model,n){
   const a=n/10,f=x=>x<=1?x:1/x;
   return result(f(a),chart2(0,3,0,1.1,'径向距离比 · 场强比',(X,Y,c,m)=>c(f,mint,0,1)+c(f,gold,1,3)+m(a,f(a))),'场强比 '+fmt(f(a))+' · 电流占比 '+fmt(Math.min(1,a*a)));
  }
+ if(model==='coilEnergy'){
+  const a=n/10,f=x=>x*x;
+  return result(f(a),chart2(-3,3,0,9,'电流比 · 储能比',(X,Y,c,m)=>c(f)+m(a,f(a))),'储能比 '+fmt(f(a)));
+ }
+ if(model==='sourceDelay'){
+  const a=5-n/10,f=x=>Math.exp(-2*(x-2)**2);
+  return result(a,chart2(0,5,0,1.1,'源时间 / s · 源强',(X,Y,c,m)=>c(f)+line(X(a),Y(0),X(a),Y(f(a)),gold)+m(a,f(a))),'源时刻 '+fmt(a)+' s · 源强 '+fmt(f(a)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

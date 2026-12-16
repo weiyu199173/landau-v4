@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "dU/dt = −Pₒᵤₜ − Pₘ":"\\frac{dU}{dt}=-P_{\\rm out}-P_{\\rm matter}",
+ "Eₓ = −∂ₓφ − ∂ₜAₓ":"E_x=-\\partial_x\\phi-\\partial_t A_x",
  "vᵍ = k/√(k²+m²)":"v_g=\\frac{k}{\\sqrt{k^2+m^2}}",
  "Δs² = Δt² − Δx²":"\\Delta s^2=\\Delta t^2-\\Delta x^2",
  "S = R²(α+β+γ−π)":"S=R^2(\\alpha+\\beta+\\gamma-\\pi)",

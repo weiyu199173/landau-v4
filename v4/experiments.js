@@ -455,6 +455,14 @@ function render(model,n){
   const u=n/10,f=x=>x/Math.hypot(1,x);
   return result(f(u),chart2(0,5,0,1.2,'实验室时间 · 速度比',(X,Y,c,m)=>c(()=>1,'white')+c(x=>x,gold,0,1.2)+c(f)+m(u,f(u),mint)),'速度比 '+fmt(f(u))+' · 距光速 '+fmt(1-f(u)));
  }
+ if(model==='fieldMix'){
+  const b=n/100,g=x=>1/Math.sqrt(1-x*x),e=x=>-x*g(x);
+  return result(e(b),chart2(-.9,.9,-2.5,2.5,'速度比 · 归一化场分量',(X,Y,c,m)=>c(g)+c(e,gold)+m(b,g(b),mint)+m(b,e(b))),'电场 '+fmt(e(b))+' · 磁场 '+fmt(g(b))+' · 平方差 '+fmt(g(b)**2-e(b)**2));
+ }
+ if(model==='chargeVolume'){
+  const b=n/100,v=x=>Math.sqrt(1-x*x),d=x=>1/v(x);
+  return result(d(b),chart2(0,.95,0,3.5,'速度比 · 密度与体积比',(X,Y,c,m)=>c(d)+c(v,gold)+c(()=>1,'white')+m(b,d(b),mint)+m(b,v(b))),'密度比 '+fmt(d(b))+' · 体积比 '+fmt(v(b))+' · 总量比 '+fmt(d(b)*v(b)));
+ }
  if(model==='doubling'){
   // Vertical distance is measured in doublings, not in point counts.
   const x=i=>116+43*i,y=i=>211-17*i;

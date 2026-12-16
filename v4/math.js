@@ -2,6 +2,8 @@
 (function(){
  const tex=String.raw;
  const exact={
+ "ρ = γρ₀，V = V₀/γ，Q = ρ₀V₀":"\\rho=\\gamma\\rho_0,\\quad V=V_0/\\gamma,\\quad Q=\\rho_0 V_0",
+ "E′ᵧ = −γvB，B′𝓏 = γB":"E'_y=-\\gamma vB,\\qquad B'_z=\\gamma B",
  "v/c = u/√(1+u²)，u = αt/c":"\\frac vc=\\frac{u}{\\sqrt{1+u^2}},\\qquad u=\\frac{\\alpha t}{c}",
  "M = 2γm":"M=2\\gamma m",
  "Mᵢ − M𝒻 = E光/c²":"M_i-M_f=\\frac{E_{\\rm rad}}{c^2}",

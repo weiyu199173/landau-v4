@@ -121,8 +121,8 @@
 |L4-11|5|[质能关系的推导](../vol5/L4-11.html)|第五卷 05|[互动短课](../index.html#L4-11)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-12|5|[相对论碰撞、衰变与阈值](../vol5/L4-12.html)|第五卷 06|[互动短课](../index.html#L4-12)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-13|5|[相对论力、加速与均匀加速](../vol5/L4-13.html)|第五卷 06|[互动短课](../index.html#L4-13)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
-|L4-14|5|[电磁场的相对性：场变换](../vol5/L4-14.html)|按章|—|待迁移|—|—|—|
-|L4-15|5|[四维电流与电荷守恒](../vol5/L4-15.html)|按章|—|待迁移|—|—|—|
+|L4-14|5|[电磁场的相对性：场变换](../vol5/L4-14.html)|第五卷 07|[互动短课](../index.html#L4-14)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
+|L4-15|5|[四维电流与电荷守恒](../vol5/L4-15.html)|第五卷 07|[互动短课](../index.html#L4-15)|待迁移|Codex 短课|—|[批次记录](https://github.com/weiyu199173/landau-v4/issues/3)|
 |L4-16|5|[四维势、规范与波动方程](../vol5/L4-16.html)|按章|—|待迁移|—|—|—|
 |L4-17|5|[场强张量与两个不变量](../vol5/L4-17.html)|按章|—|待迁移|—|—|—|
 |L4-18|5|[麦克斯韦方程的四维形式](../vol5/L4-18.html)|按章|—|待迁移|—|—|—|

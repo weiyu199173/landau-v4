@@ -58,11 +58,20 @@ const paper=fs.readFileSync(paperPath,'utf8');
 const marker=/^  var SHORT_COURSES = .*;$/m;
 assert.ok(marker.test(paper),'原文入口映射标记缺失');
 const nextPaper=paper.replace(marker,'  var SHORT_COURSES = '+JSON.stringify([...lessons.keys()].sort())+';');
+// Keep the volume's lightweight map and classroom entry on one cache key.
+const volumePath=at('..','vol5','index.html');
+const volume=fs.readFileSync(volumePath,'utf8');
+const version=require('node:crypto').createHash('sha256').update(output).update(nextPaper).digest('hex').slice(0,12);
+const volumeScript=/paper[.]js[?]courses=[a-f0-9]+/;
+assert.ok(volumeScript.test(volume),'第五卷缺少版本化目录入口');
+const updatedVolume=volume.replace(volumeScript,'paper.js?courses='+version);
 if(process.argv.includes('--check')){
+ assert.ok(volume===updatedVolume,'第五卷目录版本未同步，请重建课程');
  assert.equal(fs.readFileSync(at('courses.js'),'utf8'),output,'请重建 courses.js');
  assert.ok(paper===nextPaper,'请重建原文短课入口');
 }else{
  fs.writeFileSync(at('courses.js'),output);
+ if(volume!==updatedVolume)fs.writeFileSync(volumePath,updatedVolume);
  if(paper!==nextPaper)fs.writeFileSync(paperPath,nextPaper);
 }
 console.log(sorted.length+' 课 · '+sorted.reduce((sum,c)=>sum+c.max-c.min+1,0)+' 个实验参数通过');

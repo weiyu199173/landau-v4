@@ -60,6 +60,9 @@ function wave(){
 $('phase').oninput=wave;all('[data-p]').forEach(b=>b.onclick=()=>{$('phase').value=b.dataset.p;wave()});wave();
 // The home page keeps its three featured samples. Reading order follows book / lesson.
 const featured=globalThis.LandauCourses;
+// Carry the classroom release through the atlas and chapter return link.
+const volumeRelease=document.currentScript?.src?.match(/[?]v=\d+$/)?.[0]||'';
+const volumeHome=dir=>dir+'/index.html'+(dir==='vol5'?volumeRelease:'');
 const courses=[...featured].sort((a,b)=>a.key.localeCompare(b.key));
 const books=['从数轴到波','从极限到方程','从约束到相空间','从复平面到特殊函数','从光速到四维时空','从场到电磁波','从等效原理到弯曲时空','从作用量到场方程'];
 $('volumes').innerHTML=books.map((b,i)=>'<a class="reel" data-film="'+i+'" href="#finder" data-volume="'+i+'"><em>0'+(i+1)+'</em>　'+b+'　↗</a>').join('');
@@ -85,7 +88,7 @@ function mountAtlas(){
   keys.forEach((key,j)=>key.setAttribute('aria-pressed',String(i===j)));
   $('atlasView').dataset.film=String(i);
   $('atlasView').innerHTML=sceneImage(i)+'<small>第 '+(i+1)+' 卷　/　'+places[i]+'</small><h3>'+books[i]+'</h3><div>'+
-   (entry?'<a href="#'+entry.key+'">体验短课 ↗</a>':'')+'<a href="'+dir+'/index.html">分卷开场 ↗</a><a href="#finder" id="filterBook">本卷课程 ↓</a></div>';
+   (entry?'<a href="#'+entry.key+'">体验短课 ↗</a>':'')+'<a href="'+volumeHome(dir)+'">分卷开场 ↗</a><a href="#finder" id="filterBook">本卷课程 ↓</a></div>';
   $('filterBook').onclick=()=>{
    $('volume').value=String(i);$('query').value='';$('only').setAttribute('aria-pressed','false');
    $('volume').dispatchEvent(new Event('change'));$('query').focus({preventScroll:true});
@@ -393,7 +396,7 @@ function route(){
   const from=part?.match(/^ch([0-9]+)$/);
   if(from){
    const back=$('courseBack');
-   back.href=(key[1]==='0'?'sample':'vol'+(+key[1]+1))+'/index.html#'+part;
+   back.href=volumeHome(key[1]==='0'?'sample':'vol'+(+key[1]+1))+'#'+part;
    back.textContent='← 返回本卷';back.onclick=null;
   }
  }
